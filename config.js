@@ -3,5 +3,5 @@
 window.MINTO_CONFIG = {
   SUPABASE_URL: 'https://vsjslpfqzhokdociupbo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_rTANWgOvyU7X0l1ekU3qPQ_xQLobGru',
-  PUBLIC_URL: 'https://minterra-design-studio.github.io/minto'
+  PUBLIC_URL: 'https://www.mintstudio.in'
 };
