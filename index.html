@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINTO — Live polls, Q&amp;A and quizzes for events</title>
+<meta name="description" content="MINTO makes events interactive: live polls, quizzes, Q&amp;A, word clouds and surveys. Your audience joins from any phone with a code.">
+<meta name="theme-color" content="#364330">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+:root{
+  --bg:#F8F8F5; --sage:#EDEEE9; --line:#D3D5CE; --forest:#364330; --deep:#243020;
+  --gold:#C8A96E; --gold-d:#A88B52; --gold-l:#F3ECDD; --muted:#5A6452; --ink:#1C1C1C; --white:#fff;
+  --ok:#4F7A43; --bad:#A4513F;
+  --r:14px; --shadow:0 1px 2px rgba(36,48,32,.06),0 8px 28px rgba(36,48,32,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{color:var(--forest);line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:12px 22px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold:hover{background:var(--gold-d);color:#fff}
+.btn-green{background:var(--forest);color:#fff}
+.btn-green:hover{background:var(--deep)}
+.btn-ghost{background:transparent;color:var(--forest);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--forest)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:7px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--sage);color:var(--forest);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.muted{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+input[type=text],input[type=number],input:not([type]),textarea,select{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:11px 14px;font-size:15px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:84px}
+label.lbl{display:block;font-size:13px;font-weight:600;color:var(--forest);margin:14px 0 6px}
+.hidden{display:none!important}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(248,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--forest)}
+.wm{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1;display:inline-flex;align-items:baseline}
+.wm-i{position:relative;display:inline-block}
+.wm-i:after{content:"";position:absolute;left:50%;top:.01em;width:.21em;height:.21em;margin-left:-.105em;border-radius:50%;background:var(--gold)}
+.foot .wm,.present .wm{font-size:28px}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--forest)}
+.nav-links a{text-decoration:none;cursor:pointer;opacity:.85}
+.nav-links a:hover{opacity:1;color:var(--gold-d)}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.menu-btn{display:none;background:none;border:0;font-size:24px;color:var(--forest);cursor:pointer;margin-left:auto}
+.mode-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gold-l);color:var(--gold-d)}
+.mode-badge.live{background:#E4EEDF;color:var(--ok)}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:54px;font-weight:700;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold-d)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px}
+.hero-ctas{display:flex;gap:12px;margin:28px 0 22px;flex-wrap:wrap}
+.joinbox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 6px 14px;max-width:420px}
+.joinbox span{font-weight:700;color:var(--gold-d)}
+.joinbox input{border:0;padding:8px 4px;font-size:15px}
+.joinbox input:focus{border:0}
+.hero-note{font-size:13px;color:var(--muted);margin-top:10px}
+.mock{position:relative}
+.mock-screen{background:var(--deep);border-radius:18px;padding:28px;margin-right:110px;color:#fff;box-shadow:0 30px 60px rgba(36,48,32,.25)}
+.mock-top{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-bottom:18px;letter-spacing:.05em}
+.mock-screen h3{color:#fff;font-size:22px;margin-bottom:18px;font-weight:600}
+.mbar{margin-bottom:12px}
+.mbar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.mbar .trk{height:12px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+.mbar .fill{height:100%;background:var(--gold);border-radius:6px;transition:width 1s ease}
+.mock-phone{position:absolute;right:0;bottom:-40px;width:180px;background:#fff;border-radius:22px;border:6px solid var(--forest);padding:14px 12px;box-shadow:var(--shadow);color:var(--ink)}
+.mock-phone .q{font-size:12px;font-weight:600;color:var(--forest);margin-bottom:8px}
+.mock-phone .o{font-size:11px;border:1.5px solid var(--line);border-radius:7px;padding:6px 8px;margin-bottom:5px}
+.mock-phone .o.sel{border-color:var(--gold);background:var(--gold-l)}
+.mock-phone .sb{font-size:11px;font-weight:700;text-align:center;background:var(--gold);color:var(--deep);border-radius:7px;padding:6px;margin-top:6px}
+
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#fff}
+.strip .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center}
+.strip .t{font-size:13px;color:var(--muted);font-weight:500}
+.strip b{font-weight:600;color:var(--forest);font-size:15px;opacity:.8}
+
+section.blk{padding:88px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.sec-head h2{font-size:38px;margin:12px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:84px}
+.feature:last-child{margin-bottom:0}
+.feature.rev .ftext{order:2}
+.feature h3{font-size:30px;margin:10px 0 14px}
+.feature p{color:var(--muted);font-size:16px;margin-bottom:16px}
+.feature ul{list-style:none;display:grid;gap:8px;margin-bottom:22px}
+.feature li{display:flex;gap:10px;font-size:15px}
+.feature li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--gold-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23A88B52' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.fvis{background:var(--sage);border-radius:20px;padding:36px;min-height:320px;display:flex;align-items:center;justify-content:center}
+.fvis .card{width:100%;max-width:420px;padding:22px}
+.fvis h4{font-size:16px;margin-bottom:14px}
+.qa-mini{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--sage)}
+.qa-mini:last-child{border:0}
+.qa-mini .up{flex:none;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;color:var(--gold-d);background:var(--gold-l);border-radius:8px;padding:6px 9px}
+.qa-mini .tx{font-size:14px}
+.qa-mini .who{font-size:12px;color:var(--muted)}
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:14px}
+.lb-row .rk{width:26px;height:26px;border-radius:50%;background:var(--forest);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lb-row:first-child .rk{background:var(--gold);color:var(--deep)}
+.lb-row .pts{margin-left:auto;font-weight:700;color:var(--forest)}
+.cloud{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding:10px}
+.cloud span{font-weight:700;line-height:1.1}
+.stars{color:var(--gold);font-size:22px;letter-spacing:3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg);border-radius:10px;padding:14px}
+.tile b{display:block;font-size:26px;color:var(--forest)}
+.tile span{font-size:12px;color:var(--muted)}
+
+.high{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.high .card{padding:30px}
+.high .ic{width:48px;height:48px;border-radius:12px;background:var(--gold-l);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--gold-d)}
+.high h3{font-size:19px;margin-bottom:8px}
+.high p{color:var(--muted);font-size:15px}
+
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.use{border-radius:var(--r);padding:26px;background:#fff;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
+.use:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.use .n{font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:28px;letter-spacing:.15em}
+.use h3{font-size:18px;margin-bottom:8px}
+.use p{font-size:14px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{padding:28px;border-left:2px solid var(--gold)}
+.step:before{counter-increment:s;content:counter(s);display:block;font-size:40px;font-weight:800;color:var(--gold);opacity:.6;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+.cta-band{background:var(--deep);color:#fff;border-radius:24px;padding:64px;text-align:center}
+.cta-band h2{color:#fff;font-size:38px;margin-bottom:14px}
+.cta-band p{opacity:.8;margin-bottom:28px;font-size:17px}
+
+footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32px;margin-top:88px}
+.foot .grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+.foot a{display:block;text-decoration:none;font-size:14px;margin-bottom:10px;cursor:pointer}
+.foot a:hover{color:var(--gold)}
+.foot .logo{color:#fff;margin-bottom:14px}
+.foot .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.plan{padding:28px;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--gold);position:relative}
+.plan.pop:before{content:"Most popular";position:absolute;top:-13px;left:24px;background:var(--gold);color:var(--deep);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .price{font-size:36px;font-weight:800;color:var(--forest);margin:14px 0 2px}
+.plan .price small{font-size:14px;font-weight:500;color:var(--muted)}
+.plan .sub{font-size:13px;color:var(--muted);margin-bottom:20px;min-height:40px}
+.plan ul{list-style:none;display:grid;gap:9px;font-size:14px;margin-bottom:26px;flex:1}
+.plan li:before{content:"✓";color:var(--gold-d);font-weight:700;margin-right:8px}
+.toggle{display:inline-flex;background:var(--sage);border-radius:999px;padding:4px;margin-bottom:36px}
+.toggle button{border:0;background:none;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--forest);cursor:pointer}
+.toggle button.on{background:#fff;box-shadow:var(--shadow)}
+.faq{max-width:780px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:600;color:var(--forest);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:var(--gold-d);font-size:20px}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* app shared */
+.app-top{background:#fff;border-bottom:1px solid var(--line)}
+.app-top .wrap{display:flex;align-items:center;height:62px;gap:16px}
+.code-badge{font-weight:700;color:var(--gold-d);background:var(--gold-l);padding:5px 12px;border-radius:8px;font-size:14px;letter-spacing:.05em}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{background:none;border:0;padding:12px 16px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--forest);border-color:var(--gold)}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty .big{font-size:40px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* participant */
+.pv{max-width:560px;margin:0 auto;padding:24px 18px 60px}
+.pv h2{font-size:22px;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font-size:15px;font-weight:500;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--gold);background:var(--gold-l)}
+.opt.right{border-color:var(--ok);background:#E4EEDF}
+.opt.wrong{border-color:var(--bad);background:#F5E4DF}
+.star-row{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.star-row button{background:none;border:0;font-size:40px;cursor:pointer;color:var(--line);transition:transform .1s}
+.star-row button.on{color:var(--gold)}
+.star-row button:hover{transform:scale(1.1)}
+.qa-item{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+.qa-item.pinned{border:2px solid var(--gold)}
+.qa-item.answered{opacity:.6}
+.vote-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-weight:700;color:var(--forest);font-size:14px;padding:6px}
+.vote-btn.on{border-color:var(--gold);background:var(--gold-l);color:var(--gold-d)}
+.qa-item .body{flex:1;min-width:0}
+.qa-item .tx{font-size:15px;word-wrap:break-word}
+.qa-item .meta{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--forest)}
+.tag.gold{background:var(--gold-l);color:var(--gold-d)}
+.tag.ok{background:#E4EEDF;color:var(--ok)}
+.linkbtn{background:none;border:0;color:var(--gold-d);font-weight:600;cursor:pointer;font-size:12px;padding:0}
+.done-box{text-align:center;padding:18px;border-radius:12px;background:#E4EEDF;color:var(--ok);font-weight:600;margin-bottom:18px}
+
+/* results */
+.res-bar{margin-bottom:14px}
+.res-bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px;font-weight:500}
+.res-bar .lab b{color:var(--forest)}
+.res-bar .trk{height:14px;background:var(--sage);border-radius:7px;overflow:hidden}
+.res-bar .fill{height:100%;background:var(--gold);border-radius:7px;transition:width .6s ease}
+.res-bar.correct .fill{background:var(--ok)}
+.res-bar.correct .lab{color:var(--ok)}
+.rating-big{text-align:center;margin-bottom:16px}
+.rating-big b{font-size:48px;color:var(--forest);font-weight:800}
+.open-list{display:grid;gap:8px;max-height:420px;overflow:auto}
+.open-list div{background:var(--bg);border-radius:9px;padding:10px 14px;font-size:14px;word-wrap:break-word}
+.resp-count{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* host */
+.host-grid{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+.poll-row{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;cursor:pointer}
+.poll-row.sel{border-color:var(--gold)}
+.poll-row.active{box-shadow:0 0 0 3px rgba(200,169,110,.25)}
+.poll-row .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;color:var(--forest)}
+.poll-row.active .ic{background:var(--gold);color:var(--deep)}
+.poll-row .nm{flex:1;min-width:0}
+.poll-row .nm b{display:block;font-size:14px;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poll-row .nm span{font-size:12px;color:var(--muted)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D9534F;margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.res-panel{padding:26px}
+.res-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.res-head h3{font-size:22px}
+.act-row{display:flex;gap:8px;flex-wrap:wrap}
+.ev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ev-card{padding:22px;cursor:pointer;transition:transform .15s}
+.ev-card:hover{transform:translateY(-2px)}
+.ev-card h3{font-size:18px;margin:10px 0 4px}
+.stat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-tiles .card{padding:20px}
+.stat-tiles b{display:block;font-size:30px;color:var(--forest);font-weight:800}
+.stat-tiles span{font-size:13px;color:var(--muted)}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--sage)}
+.modal-bg{position:fixed;inset:0;background:rgba(36,48,32,.45);display:flex;align-items:flex-start;justify-content:center;z-index:60;padding:40px 16px;overflow:auto}
+.modal{width:100%;max-width:620px;padding:28px;position:relative}
+.modal h3{font-size:22px;margin-bottom:4px}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.type-card{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;text-align:left}
+.type-card:hover,.type-card.on{border-color:var(--gold);background:var(--gold-l)}
+.type-card b{display:block;font-size:14px;color:var(--forest);margin-top:6px}
+.type-card span{font-size:12px;color:var(--muted)}
+.opt-edit{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.opt-edit input[type=radio]{width:18px;height:18px;accent-color:var(--gold-d);flex:none}
+.x-btn{flex:none;background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer;width:32px}
+.sq{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.sq .r{display:flex;gap:8px;margin-bottom:8px}
+.sq select{width:150px;flex:none}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--gold-d)}
+
+/* present */
+.present{min-height:100vh;background:var(--deep);color:#fff;display:flex;flex-direction:column}
+.present .pbar{display:flex;justify-content:space-between;align-items:center;padding:22px 40px;font-size:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.present .pbar b{color:var(--gold)}
+.present .pmain{flex:1;padding:48px 64px;max-width:1200px;width:100%;margin:0 auto}
+.present h1{color:#fff;font-size:44px;margin-bottom:36px;font-weight:700}
+.present .res-bar .lab{font-size:22px}
+.present .res-bar .lab b{color:#fff}
+.present .res-bar .trk{height:26px;background:rgba(255,255,255,.1);border-radius:13px}
+.present .res-bar .fill{border-radius:13px}
+.present .res-bar.correct .lab{color:#9FD08F}
+.present .res-bar.correct .fill{background:#7FB36D}
+.present .resp-count{color:rgba(255,255,255,.6);font-size:18px}
+.present .rating-big b{color:#fff;font-size:96px}
+.present .open-list div{background:rgba(255,255,255,.08);font-size:20px;color:#fff}
+.present .lb-row{background:rgba(255,255,255,.08);font-size:22px;padding:16px 20px}
+.present .lb-row .pts{color:var(--gold)}
+.present .muted{color:rgba(255,255,255,.65)}
+.present .qa-item{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.present .qa-item .tx{font-size:24px;color:#fff}
+.present .qa-item .meta{color:rgba(255,255,255,.6);font-size:15px}
+.present .vote-btn{background:transparent;color:var(--gold);border-color:rgba(255,255,255,.2);font-size:20px;min-width:70px}
+
+@media (max-width:980px){
+  .hero .wrap,.feature,.host-grid{grid-template-columns:1fr}
+  .feature.rev .ftext{order:0}
+  .hero h1{font-size:40px}
+  .uses,.plans,.stat-tiles{grid-template-columns:1fr 1fr}
+  .high,.steps{grid-template-columns:1fr}
+  .foot .grid{grid-template-columns:1fr 1fr}
+  .mock-phone{display:none}.mock-screen{margin-right:0}
+  .nav-links,.nav-right .hide-m{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:18px 24px;border-bottom:1px solid var(--line)}
+  .present .pmain{padding:28px}
+  .present h1{font-size:30px}
+}
+@media (max-width:600px){
+  .uses,.plans,.stat-tiles,.type-grid{grid-template-columns:1fr}
+  .cta-band{padding:40px 24px}
+  .sec-head h2,.cta-band h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
+const DOMAIN = 'mintstudio.in';
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
+function go(h){ location.hash = h; }
+
+const WORDMARK = '<span class="wm" aria-label="minto">m<span class="wm-i">ı</span>nto</span>';
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 22.5c0-7.5 5-12.5 13-12.5 0 7.8-5 12.5-12.3 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 22.5l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const I = {
+  choice:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h7"/></svg>',
+  quiz:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5h3M16 5h3v1a3 3 0 0 1-3 3M8 9a3 3 0 0 1-3-3V5M12 13v4M8 20h8"/></svg>',
+  wordcloud:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg>',
+  rating:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  open:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  survey:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  qa:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.5 1.9V12M12 14.2v.1" stroke-linecap="round"/></svg>',
+  bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+  phone:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2" stroke-linecap="round"/></svg>',
+  gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>'
+};
+const TYPES = {
+  choice:{name:'Multiple choice', desc:'Classic live poll'},
+  quiz:{name:'Quiz', desc:'Right answers & leaderboard'},
+  wordcloud:{name:'Word cloud', desc:'Words grow as they repeat'},
+  rating:{name:'Rating', desc:'1–5 star score'},
+  open:{name:'Open text', desc:'Free-form answers'},
+  survey:{name:'Survey', desc:'Several questions at once'}
+};
+
+/* ---------- backend (Supabase) ---------- */
+const CFG = window.MINTO_CONFIG || {};
+let sb = null;
+try {
+  if (window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-/.test(CFG.SUPABASE_URL)) {
+    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  }
+} catch(e) { console.error(e); sb = null; }
+
+const Store = {
+  mode: sb ? 'live' : 'off', subs: new Set(),
+  on(fn){ this.subs.add(fn); return () => this.subs.delete(fn); },
+  emit(){ this.subs.forEach(f => { try { f(); } catch(e) { console.error(e); } }); },
+  init(){
+    if (!sb) return;
+    sb.auth.onAuthStateChange((evt) => {
+      if (evt === 'SIGNED_IN' && /access_token|type=signup/.test(location.hash)) go('#host');
+      this.emit();
+    });
+  }
+};
+async function getSession(){ if (!sb) return null; const { data } = await sb.auth.getSession(); return data.session; }
+const isPermanent = s => !!(s && s.user && !s.user.is_anonymous);
+async function ensureGuest(){
+  let s = await getSession();
+  if (!s) { const { data, error } = await sb.auth.signInAnonymously(); if (error) throw error; s = data.session; }
+  return s;
+}
+function errMsg(e){ return (e && (e.message || e.error_description)) || 'Something went wrong'; }
+async function must(p){ const r = await p; if (r && r.error) throw r.error; return r ? r.data : null; }
+
+/* live channel: receives the state the host's screen publishes; refreshes itself if the host goes quiet */
+function liveFeed(code, onState){
+  let last = 0, ch = null, alive = true, timer = null, lastKey = '';
+  const emit = d => { const k = d ? JSON.stringify(Object.assign({}, d, { at: 0 })) : 'null'; if (k !== lastKey) { lastKey = k; onState(d); } };
+  const pull = async () => {
+    try { const d = await must(sb.rpc('event_state', { p_code: code, p_host: false })); if (alive) { last = Date.now(); emit(d); } }
+    catch(e) { console.warn(e); }
+  };
+  (async () => {
+    await pull();
+    try {
+      await sb.realtime.setAuth();
+      ch = sb.channel('event:' + code, { config: { private: true } })
+        .on('broadcast', { event: 'state' }, msg => {
+          const d = msg && msg.payload && msg.payload.event ? msg.payload : (msg && msg.payload && msg.payload.payload) || null;
+          if (d && alive) { last = Date.now(); emit(d); }
+        })
+        .subscribe();
+    } catch(e) { console.warn(e); }
+    const jitter = Math.random() * 5000;
+    timer = setInterval(() => { if (Date.now() - last > 15000 + jitter) pull(); }, 5000);
+  })();
+  return { refresh: pull, stop(){ alive = false; clearInterval(timer); if (ch) sb.removeChannel(ch); } };
+}
+
+/* host loop: publishes state to everyone and returns the full host view */
+function hostLoop(code, onState, onError){
+  let alive = true, n = 0, busy = false, failures = 0, lastKey = '';
+  const tick = async (force) => {
+    if (busy || !alive) return; busy = true;
+    try { const d = await must(sb.rpc('host_tick', { p_code: code, p_force: !!force || (n++ % 8 === 0) })); failures = 0; const k = d ? JSON.stringify(Object.assign({}, d, { at: 0 })) : 'null'; if (alive && (k !== lastKey || force)) { lastKey = k; onState(d); } }
+    catch(e) { failures++; if (failures === 1 || failures % 10 === 0) onError(e); }
+    finally { busy = false; }
+  };
+  tick(true);
+  const t = setInterval(() => tick(false), 2500);
+  return { now: () => tick(true), stop(){ alive = false; clearInterval(t); } };
+}
+
+/* ---------- results rendering ---------- */
+const CLOUD_COLORS = ['#364330','#A88B52','#C8A96E','#5A6452','#243020'];
+function barsHTML(labels, counts, total, correct){
+  return labels.map((l,i) => {
+    const c = counts[i] || 0, pct = total ? Math.round(c / total * 100) : 0;
+    return '<div class="res-bar' + (correct === i ? ' correct' : '') + '"><div class="lab"><span>' + (correct === i ? '✓ ' : '') + esc(l) + '</span><b>' + pct + '% · ' + c + '</b></div><div class="trk"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+  }).join('');
+}
+function cloudHTML(freq, big){
+  const arr = Object.entries(freq || {}).sort((a,b) => b[1] - a[1]).slice(0, 60);
+  if (!arr.length) return '<p class="muted">No words yet.</p>';
+  const max = arr[0][1], lo = big ? 22 : 14, hi = big ? 84 : 48;
+  const shuffled = arr.map((x,i) => [x, (i*7919) % arr.length]).sort((a,b) => a[1] - b[1]).map(x => x[0]);
+  return '<div class="cloud">' + shuffled.map(([w,c],i) => '<span title="' + c + '" style="font-size:' + Math.round(lo + (hi-lo) * (max === 1 ? .4 : (c-1)/(max-1))) + 'px;color:' + (big ? ['#fff','#C8A96E','#E8DCC0','#A9B39F'][i%4] : CLOUD_COLORS[i % CLOUD_COLORS.length]) + '">' + esc(w) + '</span>').join('') + '</div>';
+}
+function ratingHTML(counts){
+  counts = counts || [0,0,0,0,0];
+  const n = counts.reduce((a,b) => a+b, 0), avg = n ? counts.reduce((s,c,i) => s + c*(i+1), 0) / n : 0;
+  return '<div class="rating-big"><b>' + avg.toFixed(1) + '</b><div class="stars">' + '★★★★★'.slice(0, Math.round(avg)) + '<span style="opacity:.25">' + '★★★★★'.slice(Math.round(avg)) + '</span></div></div>' + barsHTML(['5 ★','4 ★','3 ★','2 ★','1 ★'], counts.slice().reverse(), n);
+}
+function openHTML(vals){ return vals && vals.length ? '<div class="open-list">' + vals.map(v => '<div>' + esc(v) + '</div>').join('') + '</div>' : '<p class="muted">No answers yet.</p>'; }
+function resultsHTML(p, r, opts){
+  opts = opts || {}; r = r || {n:0};
+  const n = r.n || 0;
+  let h = '<div class="resp-count">' + n + ' response' + (n === 1 ? '' : 's') + '</div>';
+  if (p.type === 'choice' || p.type === 'quiz') {
+    if (p.type === 'quiz' && !opts.host && !p.reveal) return h;
+    h += barsHTML(p.options || [], r.counts || [], n, (p.type === 'quiz' && (p.reveal || opts.host)) ? p.correct : -1);
+  } else if (p.type === 'rating') h += ratingHTML(r.counts);
+  else if (p.type === 'wordcloud') h += cloudHTML(r.words, opts.big);
+  else if (p.type === 'open') h += openHTML(r.texts);
+  else if (p.type === 'survey') {
+    (p.questions || []).forEach((q,qi) => {
+      const a = (r.survey || [])[qi] || {};
+      h += '<div style="margin:18px 0 8px;font-weight:700;color:inherit">' + (qi+1) + '. ' + esc(q.q) + '</div>';
+      if (q.kind === 'rating') h += ratingHTML(a.counts);
+      else if (q.kind === 'choice') { const c = a.counts || []; h += barsHTML(q.options || [], c, c.reduce((x,y) => x+y, 0)); }
+      else h += openHTML(a.texts);
+    });
+  }
+  return h;
+}
+function boardHTML(b){ return b && b.length ? b.slice(0, 10).map((r,i) => '<div class="lb-row"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + ' <span class="muted" style="font-size:.8em">' + r.right + ' correct</span><span class="pts">' + r.pts + '</span></div>').join('') : '<p class="muted">No scores yet.</p>'; }
+const notConnectedHTML = '<div class="card empty" style="max-width:560px;margin:40px auto"><b style="color:var(--forest)">MINTO isn’t connected to its database yet</b><p style="margin-top:8px">Add your Supabase URL and key to <code>config.js</code> (see README) to turn on events, polls and Q&amp;A.</p></div>';
+
+/* ---------- chrome ---------- */
+function modeBadge(){ return sb ? '' : '<span class="mode-badge" title="Add your Supabase keys to config.js">Not connected</span>'; }
+function navHTML(){
+  return '<nav class="nav"><div class="wrap">' +
+    '<a class="logo" href="#home">' + WORDMARK + '</a>' +
+    '<div class="nav-links" id="navlinks"><a data-scroll="features">Product</a><a data-scroll="uses">Solutions</a><a href="#pricing">Pricing</a><a href="#join">Join event</a><a href="#host">My events</a></div>' +
+    '<div class="nav-right"><span class="hide-m" id="modeb">' + modeBadge() + '</span><a class="btn btn-ghost btn-sm hide-m" href="#join">Join as participant</a><a class="btn btn-gold btn-sm" href="#host">Get started free</a></div>' +
+    '<button class="menu-btn" id="menubtn" aria-label="Menu">☰</button>' +
+  '</div></nav>';
+}
+function footHTML(){
+  return '<footer class="foot"><div class="wrap"><div class="grid">' +
+    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls, Q&amp;A, quizzes and word clouds that turn any event into a conversation. A Minterra Craft studio product.</p></div>' +
+    '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Audience Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a><a data-scroll="features">Analytics</a></div>' +
+    '<div><h4>Solutions</h4><a data-scroll="uses">Conferences</a><a data-scroll="uses">Workshops &amp; classes</a><a data-scroll="uses">Town halls</a><a data-scroll="uses">Webinars</a></div>' +
+    '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO · ' + DOMAIN + '</span><span>Made in India by Minterra Craft</span></div></div></footer>';
+}
+function wireChrome(root){
+  $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
+    const id = a.dataset.scroll;
+    const doScroll = () => { const t = document.getElementById(id); if (t) t.scrollIntoView({behavior:'smooth'}); };
+    if (!document.getElementById(id)) { go('#home'); setTimeout(doScroll, 80); } else doScroll();
+    const nl = $('#navlinks'); nl && nl.classList.remove('open');
+  }));
+  const mb = $('#menubtn', root); if (mb) mb.onclick = () => $('#navlinks').classList.toggle('open');
+}
+
+/* ---------- views ---------- */
+let current = null;
+const views = {};
+
+views.home = () => {
+  const el = document.createElement('div');
+  el.innerHTML = navHTML() +
+  '<header class="hero"><div class="wrap"><div>' +
+    '<span class="pill">✦ Audience interaction for events &amp; conferences</span>' +
+    '<h1>The easiest way to make your events <em>interactive</em></h1>' +
+    '<p class="lead">Run live polls, quizzes, Q&amp;A and word clouds in seconds. Your audience joins from any phone with a code — no app, no sign-up.</p>' +
+    '<div class="hero-ctas"><a class="btn btn-gold" href="#host">Get started for free</a><a class="btn btn-ghost" href="#pricing">See pricing</a></div>' +
+    '<form class="joinbox" id="hjoin"><span>#</span><input id="hcode" inputmode="numeric" maxlength="6" placeholder="Enter event code" aria-label="Event code"><button class="btn btn-green btn-sm" type="submit">Join</button></form>' +
+    '<p class="hero-note">Attending an event? Enter the code shown on screen.</p>' +
+  '</div><div class="mock"><div class="mock-screen"><div class="mock-top"><span>Join at ' + DOMAIN + '</span><span>#284 517</span></div>' +
+    '<h3>Which session are you most excited about?</h3><div id="mockbars"></div><div style="font-size:12px;opacity:.6;margin-top:10px" id="mockn">128 votes</div></div>' +
+    '<div class="mock-phone"><div class="q">Which session are you most excited about?</div><div class="o">Opening keynote</div><div class="o sel">Design for impact</div><div class="o">Panel: Future of work</div><div class="sb">Send</div></div></div>' +
+  '</div></header>' +
+  '<div class="strip"><div class="wrap"><span class="t">Works alongside the tools you present with</span><b>PowerPoint</b><b>Google Slides</b><b>Keynote</b><b>Zoom</b><b>Microsoft Teams</b><b>Google Meet</b></div></div>' +
+
+  '<section class="blk" id="features"><div class="wrap">' +
+    '<div class="sec-head"><span class="eyebrow">Everything in one place</span><h2>One platform for every kind of audience interaction</h2><p>Mix polls, quizzes, Q&amp;A and surveys in a single event and watch results update live as people respond.</p><p style="font-size:13px;margin-top:8px">Illustrations below show sample data.</p></div>' +
+    feat('Live polls','Know what your audience thinks, instantly','Launch a multiple-choice poll and see the bars move in real time. Great for icebreakers, opinion checks and quick decisions.',['Multiple choice, rating and open text','Results on screen or kept private','Launch and stop with one click'], '<div class="card"><h4>How should we spend Friday’s workshop?</h4>' + barsHTML(['Hands-on labs','Expert panel','Networking'],[46,31,23],100) + '</div>', false) +
+    feat('Audience Q&A','Let the best questions rise to the top','Attendees ask questions from their phones and upvote the ones they care about most. Moderate, pin and mark questions answered.',['Anonymous or named questions','Upvoting and sorting by popularity','Pin, hide and mark as answered'], '<div class="card"><h4>Top questions</h4><div class="qa-mini"><div class="up">▲<span>42</span></div><div><div class="tx">How will this change the way small teams work?</div><div class="who">Anika · 3 min ago</div></div></div><div class="qa-mini"><div class="up">▲<span>27</span></div><div><div class="tx">Can we get the slides after the session?</div><div class="who">Anonymous · 5 min ago</div></div></div><div class="qa-mini"><div class="up">▲<span>15</span></div><div><div class="tx">What was the biggest surprise in your research?</div><div class="who">Rahul · 8 min ago</div></div></div></div>', true) +
+    feat('Quizzes','Turn learning into friendly competition','Score correct answers, reward fast responders and reveal a live leaderboard to build energy in the room.',['Points for accuracy and speed','Reveal the right answer when you’re ready','Live leaderboard for the big screen'], '<div class="card"><h4>Leaderboard</h4><div class="lb-row"><span class="rk">1</span>Meera<span class="pts">440</span></div><div class="lb-row"><span class="rk">2</span>Arjun<span class="pts">395</span></div><div class="lb-row"><span class="rk">3</span>Team Sage<span class="pts">360</span></div><div class="lb-row"><span class="rk">4</span>Kabir<span class="pts">310</span></div></div>', false) +
+    feat('Word cloud','See the mood of the room at a glance','Ask an open question and watch the most common answers grow bigger. Perfect for kick-offs and retrospectives.',['Up to three words per person','Updates live as answers arrive','Beautiful on any big screen'], '<div class="card"><h4>One word for today’s session?</h4>' + cloudHTML('inspiring inspiring inspiring insightful insightful fun fun fun fun practical energising clear clear thoughtful bold fresh inspiring practical useful useful useful creative'.split(' ')) + '</div>', true) +
+    feat('Surveys','Collect richer feedback in one go','Bundle several rating, choice and text questions into one survey — ideal for end-of-session feedback.',['Mix rating, choice and text questions','Participants answer at their own pace','Per-question summaries'], '<div class="card"><h4>Session feedback</h4><p style="font-size:14px;margin-bottom:4px">How useful was this session?</p><div class="stars">★★★★<span style="opacity:.25">★</span></div><p style="font-size:14px;margin:12px 0 4px">What should we cover next?</p><div style="background:var(--bg);border-radius:8px;padding:10px;font-size:13px" class="muted">More case studies, please…</div></div>', false) +
+    feat('Analytics','Measure engagement after every event','Track participation, responses and questions for each interaction, then export results to share with your team.',['Participants, responses and upvotes','Per-interaction participation','CSV export'], '<div class="card"><h4>Event summary</h4><div class="tiles"><div class="tile"><b>312</b><span>Participants</span></div><div class="tile"><b>87%</b><span>Participation</span></div><div class="tile"><b>1,048</b><span>Poll responses</span></div><div class="tile"><b>64</b><span>Questions asked</span></div></div></div>', true) +
+  '</div></section>' +
+
+  '<section class="blk" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">' +
+    '<div class="sec-head"><span class="eyebrow">Why MINTO</span><h2>Built to be effortless</h2></div>' +
+    '<div class="high">' +
+      '<div class="card"><div class="ic">' + I.bolt + '</div><h3>Ready in seconds</h3><p>Create an event, add a poll and share the code. No training needed.</p></div>' +
+      '<div class="card"><div class="ic">' + I.phone + '</div><h3>No app or login for guests</h3><p>Participants join from any browser with a 6-digit code.</p></div>' +
+      '<div class="card"><div class="ic">' + I.gift + '</div><h3>Free to start</h3><p>Run small events for free and upgrade when your audience grows.</p></div>' +
+    '</div></div></section>' +
+
+  '<section class="blk"><div class="wrap"><div class="sec-head"><span class="eyebrow">How it works</span><h2>Three steps to a livelier event</h2></div>' +
+    '<div class="steps"><div class="step"><h3>Create your event</h3><p>Name it, get a code and prepare polls, quizzes and surveys ahead of time.</p></div><div class="step"><h3>Share the code</h3><p>Show the code on your slides. Attendees join at ' + DOMAIN + ' from their phones.</p></div><div class="step"><h3>Engage live</h3><p>Launch interactions, present results on screen and answer the top questions.</p></div></div>' +
+  '</div></section>' +
+
+  '<section class="blk" id="uses" style="padding-top:0"><div class="wrap"><div class="sec-head"><span class="eyebrow">Solutions</span><h2>Made for every room</h2><p>From 20-person workshops to multi-day conferences.</p></div>' +
+    '<div class="uses">' +
+      '<div class="use"><h3>Conferences</h3><p>Crowd-source questions for speakers and keep every session lively.</p></div>' +
+      '<div class="use"><h3>Workshops &amp; classes</h3><p>Check understanding with quizzes and gather ideas with word clouds.</p></div>' +
+      '<div class="use"><h3>Town halls</h3><p>Give everyone a voice with anonymous Q&amp;A and pulse polls.</p></div>' +
+      '<div class="use"><h3>Webinars &amp; hybrid</h3><p>Engage remote and in-room audiences through the same link.</p></div>' +
+    '</div></div></section>' +
+
+  '<section style="padding:0 0 0"><div class="wrap"><div class="cta-band"><h2>Ready to hear from your audience?</h2><p>Create your first interactive event in under a minute.</p><a class="btn btn-gold" href="#host">Get started for free</a></div></div></section>' +
+  footHTML();
+
+  function feat(eyebrow, title, body, bullets, vis, rev){
+    return '<div class="feature' + (rev ? ' rev' : '') + '"><div class="ftext"><span class="eyebrow">' + eyebrow + '</span><h3>' + title + '</h3><p>' + body + '</p><ul>' + bullets.map(b => '<li>' + b + '</li>').join('') + '</ul><a class="btn btn-green btn-sm" href="#host">Try it free</a></div><div class="fvis">' + vis + '</div></div>';
+  }
+  wireChrome(el);
+  $('#hjoin', el).onsubmit = e => { e.preventDefault(); const c = $('#hcode', el).value.replace(/\D/g, ''); if (c.length === 6) go('#e-' + c); else toast('Enter the 6-digit event code'); };
+  const labels = ['Opening keynote','Design for impact','Panel: Future of work','Closing workshop'];
+  let base = [34, 41, 28, 25];
+  const draw = () => {
+    base = base.map(v => v + Math.floor(Math.random() * 4));
+    const tot = base.reduce((a,b) => a+b, 0);
+    const box = $('#mockbars', el); if (!box) return;
+    if (!box.children.length) box.innerHTML = labels.map(l => '<div class="mbar"><div class="lab"><span>' + l + '</span><span class="p"></span></div><div class="trk"><div class="fill" style="width:0"></div></div></div>').join('');
+    $$('.mbar', box).forEach((m,i) => { const p = Math.round(base[i] / tot * 100); $('.p', m).textContent = p + '%'; $('.fill', m).style.width = p + '%'; });
+    $('#mockn', el).textContent = tot + ' votes';
+  };
+  setTimeout(draw, 50);
+  const iv = setInterval(draw, 1800);
+  return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }, destroy(){ clearInterval(iv); }};
+};
+
+views.pricing = () => {
+  const el = document.createElement('div');
+  const P = {
+    m:['₹0','₹999','₹2,499','Custom'], y:['₹0','₹799','₹1,999','Custom']
+  };
+  el.innerHTML = navHTML() + '<section class="blk"><div class="wrap" style="text-align:center">' +
+    '<div class="sec-head"><span class="eyebrow">Pricing</span><h2>Simple plans for events of every size</h2><p>Start free. Upgrade when you need bigger audiences and more features.</p></div>' +
+    '<div class="toggle"><button class="on" data-b="m">Monthly</button><button data-b="y">Annual · save 20%</button></div>' +
+    '<div class="plans" style="text-align:left">' +
+      plan('Basic','Forever free for small sessions', 0, ['Up to 100 participants','3 polls per event','Unlimited Q&amp;A','Word clouds'], 'Start free', false) +
+      plan('Engage','For regular meetings & classes', 1, ['Up to 1,000 participants','Unlimited polls','Quizzes with leaderboard','Surveys','Export results'], 'Choose Engage', true) +
+      plan('Professional','For conferences & events', 2, ['Up to 5,000 participants','Everything in Engage','Q&amp;A moderation','Custom branding','Priority support'], 'Choose Professional', false) +
+      plan('Enterprise','For organisations at scale', 3, ['Unlimited participants','Single sign-on','Multiple team accounts','Dedicated success manager'], 'Contact sales', false) +
+    '</div><p class="muted" style="font-size:13px;margin-top:22px">Prices in INR, excluding GST.</p></div></section>' +
+    '<section class="blk" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Frequently asked questions</h2></div><div class="faq">' +
+      faq('Do participants need an account?','No. Attendees join from any browser by entering your 6-digit event code at ' + DOMAIN + '.') +
+      faq('Can I use MINTO with my slides?','Yes. Open Present mode in a browser tab and switch to it during your talk, or share the screen in Zoom, Teams or Meet.') +
+      faq('Is there a one-time plan for a single event?','Yes — contact us for single-event pricing for conferences and festivals.') +
+      faq('Can participants stay anonymous?','Yes. Names are optional, and questions can be posted anonymously.') +
+    '</div></div></section>' + footHTML();
+  function plan(n, sub, i, feats, cta, pop){ return '<div class="card plan' + (pop ? ' pop' : '') + '"><h3>' + n + '</h3><div class="price" data-i="' + i + '">' + P.m[i] + (i && i < 3 ? '<small> /month</small>' : '') + '</div><div class="sub">' + sub + '</div><ul>' + feats.map(f => '<li>' + f + '</li>').join('') + '</ul><a class="btn ' + (pop ? 'btn-gold' : 'btn-ghost') + '" href="#host">' + cta + '</a></div>'; }
+  function faq(q, a){ return '<details><summary>' + q + '</summary><p>' + a + '</p></details>'; }
+  wireChrome(el);
+  $$('.toggle button', el).forEach(b => b.onclick = () => {
+    $$('.toggle button', el).forEach(x => x.classList.toggle('on', x === b));
+    $$('.price', el).forEach(p => { const i = +p.dataset.i; p.innerHTML = P[b.dataset.b][i] + (i && i < 3 ? '<small> /month' + (b.dataset.b === 'y' ? ', billed yearly' : '') + '</small>' : ''); });
+  });
+  return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
+};
+
+views.join = () => {
+  const el = document.createElement('div');
+  el.innerHTML = navHTML() + '<section class="blk"><div class="wrap" style="max-width:520px;text-align:center"><span class="eyebrow">Join an event</span><h2 style="font-size:34px;margin:12px 0 10px">Enter your event code</h2><p class="muted" style="margin-bottom:26px">You’ll find it on the presenter’s screen.</p>' +
+    '<form id="jf" class="card" style="padding:26px;text-align:left"><label class="lbl" for="jc">Event code</label><input id="jc" inputmode="numeric" maxlength="6" placeholder="e.g. 284517" style="font-size:22px;letter-spacing:.2em;text-align:center"><label class="lbl" for="jn">Your name (optional)</label><input id="jn" maxlength="40" placeholder="Anonymous"><button class="btn btn-gold" style="width:100%;margin-top:18px" type="submit">Join event</button></form></div></section>' + footHTML();
+  wireChrome(el);
+  $('#jn', el).value = lsGet('minto_name') || '';
+  $('#jf', el).onsubmit = e => {
+    e.preventDefault();
+    const c = $('#jc', el).value.replace(/\D/g, ''), n = $('#jn', el).value.trim().slice(0, 40);
+    if (c.length !== 6) return toast('Enter the 6-digit event code');
+    lsSet('minto_name', n);
+    go('#e-' + c);
+  };
+  return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
+};
+
+/* participant */
+views.e = code => {
+  const el = document.createElement('div');
+  el.innerHTML = '<div class="app-top"><div class="wrap"><a class="logo" href="#home">' + WORDMARK + '</a><span class="code-badge">#' + esc(code) + '</span><span id="pv-conn" class="mode-badge" style="margin-left:auto">Connecting…</span></div></div>' +
+    '<div class="pv"><div id="pv-missing"></div><div id="pv-main" class="hidden">' +
+      '<h2 id="pv-name"></h2><p class="muted" style="font-size:13px;margin-bottom:16px">Joined as <b id="pv-me"></b> · <button class="linkbtn" id="pv-rename">change name</button></p>' +
+      '<div id="pv-rename-box" class="hidden" style="display:flex;gap:8px;margin-bottom:16px"><input id="pv-rename-in" maxlength="40" placeholder="Your name"><button class="btn btn-green btn-sm" id="pv-rename-ok">Save</button></div>' +
+      '<div class="tabs"><button class="on" data-t="polls">Polls</button><button data-t="qa">Q&amp;A <span id="pv-qn"></span></button></div>' +
+      '<div data-p="polls"><div id="pv-form"></div><div id="pv-res"></div></div>' +
+      '<div data-p="qa" class="hidden"><div id="qa-closed" class="hidden card empty">The host has closed Q&amp;A for now.</div><div id="qa-ask" class="card" style="padding:16px;margin-bottom:18px"><textarea id="qa-text" maxlength="280" placeholder="Type your question"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap"><label class="switch"><input type="checkbox" id="qa-anon"> Ask anonymously</label><button class="btn btn-gold btn-sm" id="qa-send">Send question</button></div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="color:var(--forest)" id="qa-count"></b><select id="qa-sort" style="width:auto;padding:6px 10px;font-size:13px"><option value="pop">Popular</option><option value="new">Recent</option></select></div><div id="qa-list"></div></div>' +
+    '</div></div>';
+  if (!sb) { $('#pv-missing', el).innerHTML = notConnectedHTML; $('#pv-conn', el).textContent = 'Offline'; return {el}; }
+  $('#pv-missing', el).innerHTML = '<div class="empty">Joining event…</div>';
+  let S = null, feed = null, uid = null, formSig = '', sel = null, ratingSel = 0, surveyState = {}, sending = false;
+  const my = { answers: {}, likes: new Set(), qids: new Set(), name: lsGet('minto_name') || '' };
+
+  $$('.tabs button', el).forEach(b => b.onclick = () => { $$('.tabs button', el).forEach(x => x.classList.toggle('on', x === b)); $$('[data-p]', el).forEach(p => p.classList.toggle('hidden', p.dataset.p !== b.dataset.t)); });
+  $('#pv-rename', el).onclick = () => { $('#pv-rename-box', el).classList.toggle('hidden'); $('#pv-rename-in', el).value = my.name; };
+  $('#pv-rename-ok', el).onclick = async () => {
+    my.name = $('#pv-rename-in', el).value.trim().slice(0, 40); lsSet('minto_name', my.name);
+    $('#pv-rename-box', el).classList.add('hidden'); render();
+    try { await must(sb.from('participants').update({ name: my.name || null }).eq('event', code).eq('user_id', uid)); } catch(e) { toast(errMsg(e)); }
+  };
+  $('#qa-sort', el).onchange = () => render();
+  $('#qa-send', el).onclick = async () => {
+    const tx = $('#qa-text', el).value.trim();
+    if (!tx) return toast('Type a question first');
+    if (sending) return; sending = true;
+    try {
+      const anon = $('#qa-anon', el).checked;
+      const id = crypto.randomUUID();
+      await must(sb.from('questions').insert({ id, event: code, body: tx.slice(0, 280), name: anon ? null : (my.name || null) }));
+      my.qids.add(id); $('#qa-text', el).value = ''; toast('Question sent — it will appear in a moment');
+    } catch(e) { toast(errMsg(e)); } finally { sending = false; }
+  };
+  $('#qa-list', el).addEventListener('click', async e => {
+    const b = e.target.closest('[data-like]'), del = e.target.closest('[data-del]');
+    try {
+      if (b) {
+        const k = b.dataset.like;
+        if (my.likes.has(k)) { my.likes.delete(k); render(); await must(sb.from('question_likes').delete().eq('question', k).eq('user_id', uid)); }
+        else { my.likes.add(k); render(); await must(sb.from('question_likes').insert({ question: k })); }
+      }
+      if (del) { await must(sb.from('questions').delete().eq('id', del.dataset.del)); toast('Question deleted'); feed && feed.refresh(); }
+    } catch(err) { toast(errMsg(err)); }
+  });
+
+  function buildForm(p, mine){
+    const box = $('#pv-form', el);
+    sel = null; ratingSel = 0; surveyState = {};
+    if (!p) { box.innerHTML = '<div class="empty"><b style="color:var(--forest)">No active poll right now</b><p>Hang tight — the host will launch one soon. Meanwhile, ask a question in Q&amp;A.</p></div>'; return; }
+    let h = '<span class="tag gold">' + TYPES[p.type].name + '</span><h2 style="margin:10px 0 16px">' + esc(p.title) + '</h2>';
+    if (mine !== undefined) {
+      if (p.type === 'quiz') {
+        if (p.reveal && p.correct !== null && p.correct !== undefined) {
+          h += (mine === p.correct ? '<div class="done-box">✓ Correct! Nice one.</div>' : '<div class="done-box" style="background:#F5E4DF;color:var(--bad)">Not quite — the right answer is highlighted.</div>');
+          h += (p.options||[]).map((o,i) => '<div class="opt ' + (i === p.correct ? 'right' : (i === mine ? 'wrong' : '')) + '">' + esc(o) + '</div>').join('');
+        } else h += '<div class="done-box">Answer locked in! Wait for the host to reveal the result.</div>';
+      } else h += '<div class="done-box">✓ Thanks! Your response was recorded.</div>';
+      box.innerHTML = h; return;
+    }
+    if (p.type === 'choice' || p.type === 'quiz') h += (p.options||[]).map((o,i) => '<button class="opt" data-o="' + i + '">' + esc(o) + '</button>').join('');
+    else if (p.type === 'rating') h += '<div class="star-row">' + [1,2,3,4,5].map(s => '<button data-s="' + s + '" aria-label="' + s + ' stars">★</button>').join('') + '</div>';
+    else if (p.type === 'wordcloud') { const n = Math.min(3, Math.max(1, p.max_words || 1)); for (let i = 0; i < n; i++) h += '<input class="wc" maxlength="30" placeholder="Word ' + (i+1) + '" style="margin-bottom:8px">'; }
+    else if (p.type === 'open') h += '<textarea id="op" maxlength="500" placeholder="Type your answer"></textarea>';
+    else if (p.type === 'survey') (p.questions||[]).forEach((q,qi) => {
+      h += '<div class="card" style="padding:16px;margin-bottom:12px"><b style="color:var(--forest);display:block;margin-bottom:10px">' + (qi+1) + '. ' + esc(q.q) + '</b>';
+      if (q.kind === 'rating') h += '<div class="star-row" data-q="' + qi + '" style="justify-content:flex-start;margin:0">' + [1,2,3,4,5].map(s => '<button data-qs="' + s + '" style="font-size:30px">★</button>').join('') + '</div>';
+      else if (q.kind === 'choice') h += (q.options||[]).map((o,i) => '<button class="opt" data-qo="' + qi + ':' + i + '">' + esc(o) + '</button>').join('');
+      else h += '<textarea data-qt="' + qi + '" maxlength="500" placeholder="Your answer" style="min-height:64px"></textarea>';
+      h += '</div>';
+    });
+    h += '<button class="btn btn-gold" id="pv-send" style="width:100%;margin-top:8px">Send</button>';
+    box.innerHTML = h;
+    box.onclick = e => {
+      const o = e.target.closest('[data-o]'); if (o) { sel = +o.dataset.o; $$('[data-o]', box).forEach(x => x.classList.toggle('sel', x === o)); }
+      const s = e.target.closest('[data-s]'); if (s) { ratingSel = +s.dataset.s; $$('[data-s]', box).forEach(x => x.classList.toggle('on', +x.dataset.s <= ratingSel)); }
+      const qs = e.target.closest('[data-qs]'); if (qs) { const row = qs.parentElement, qi = +row.dataset.q, v = +qs.dataset.qs; surveyState[qi] = v; $$('[data-qs]', row).forEach(x => x.classList.toggle('on', +x.dataset.qs <= v)); }
+      const qo = e.target.closest('[data-qo]'); if (qo) { const [qi, i] = qo.dataset.qo.split(':').map(Number); surveyState[qi] = i; $$('[data-qo^="' + qi + ':"]', box).forEach(x => x.classList.toggle('sel', x === qo)); }
+      if (e.target.id === 'pv-send') submit(p, e.target);
+    };
+  }
+  async function submit(p, btn){
+    let v;
+    if (p.type === 'choice' || p.type === 'quiz') { if (sel === null) return toast('Pick an option'); v = sel; }
+    else if (p.type === 'rating') { if (!ratingSel) return toast('Choose a rating'); v = ratingSel; }
+    else if (p.type === 'wordcloud') { v = $$('.wc', el).map(i => i.value.trim()).filter(Boolean); if (!v.length) return toast('Enter at least one word'); }
+    else if (p.type === 'open') { v = $('#op', el).value.trim(); if (!v) return toast('Type your answer'); }
+    else if (p.type === 'survey') {
+      v = (p.questions||[]).map((q,qi) => q.kind === 'text' ? ($('[data-qt="' + qi + '"]', el).value.trim() || null) : (surveyState[qi] ?? null));
+      if (v.every(x => x === null)) return toast('Answer at least one question');
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try { await must(sb.from('responses').insert({ poll: p.id, value: v })); my.answers[p.id] = v; render(); }
+    catch(e) {
+      if (/duplicate|unique/i.test(errMsg(e))) { my.answers[p.id] = v; render(); }
+      else { toast(errMsg(e)); btn.disabled = false; btn.textContent = 'Send'; }
+    }
+  }
+  function render(){
+    if (!S) return;
+    $('#pv-missing', el).innerHTML = ''; $('#pv-main', el).classList.remove('hidden');
+    const e = S.event;
+    $('#pv-name', el).textContent = e.name;
+    $('#pv-me', el).textContent = my.name || 'Anonymous';
+    const p = e.active ? (S.polls || []).find(x => x.id === e.active) : null;
+    const mine = p ? my.answers[p.id] : undefined;
+    const sig = (p ? p.id + ':' + p.title + ':' + (p.reveal ? 1 : 0) + ':' + p.correct : 'none') + ':' + (mine !== undefined ? 1 : 0);
+    if (sig !== formSig) { formSig = sig; buildForm(p, mine); }
+    const r = p && S.results ? S.results[p.id] : null;
+    $('#pv-res', el).innerHTML = (p && mine !== undefined && p.show_results !== false && p.type !== 'quiz' && r) ? '<div class="card" style="padding:20px"><b style="color:var(--forest);display:block;margin-bottom:8px">Live results</b>' + resultsHTML(p, r) + '</div>' : '';
+    const open = e.qa_open !== false;
+    $('#qa-closed', el).classList.toggle('hidden', open); $('#qa-ask', el).classList.toggle('hidden', !open);
+    const qs = (S.questions || []).slice();
+    if ($('#qa-sort', el).value === 'new') qs.sort((a,b) => (b.pinned - a.pinned) || (new Date(b.ts) - new Date(a.ts)));
+    $('#pv-qn', el).textContent = qs.length ? '(' + qs.length + ')' : '';
+    $('#qa-count', el).textContent = qs.length + ' question' + (qs.length === 1 ? '' : 's');
+    $('#qa-list', el).innerHTML = qs.length ? qs.map(q => '<div class="qa-item' + (q.pinned ? ' pinned' : '') + (q.answered ? ' answered' : '') + '"><button class="vote-btn' + (my.likes.has(q.id) ? ' on' : '') + '" data-like="' + esc(q.id) + '" aria-label="Upvote">▲<span>' + (+q.likes || 0) + '</span></button><div class="body"><div class="tx">' + esc(q.body) + '</div><div class="meta"><span>' + esc(q.name || 'Anonymous') + '</span>' + (q.pinned ? '<span class="tag gold">Pinned</span>' : '') + (q.answered ? '<span class="tag ok">Answered</span>' : '') + (my.qids.has(q.id) ? '<button class="linkbtn" data-del="' + esc(q.id) + '">Delete</button>' : '') + '</div></div></div>').join('') : '<div class="empty">No questions yet — be the first to ask!</div>';
+  }
+  (async () => {
+    try {
+      const s = await ensureGuest(); uid = s.user.id;
+      const ev = await must(sb.from('events').select('code,name').eq('code', code).maybeSingle());
+      if (!ev) { $('#pv-missing', el).innerHTML = '<div class="empty"><b style="color:var(--forest)">No event found with code #' + esc(code) + '</b><p style="margin:8px 0 18px">Check the code on the presenter’s screen and try again.</p><a class="btn btn-gold" href="#join">Try another code</a></div>'; $('#pv-conn', el).textContent = 'Not found'; return; }
+      const [pa, rs, lk, qq] = await Promise.all([
+        must(sb.from('participants').select('name').eq('event', code).eq('user_id', uid).maybeSingle()),
+        must(sb.from('responses').select('poll,value').eq('event', code).eq('user_id', uid)),
+        must(sb.from('question_likes').select('question').eq('user_id', uid)),
+        must(sb.from('questions').select('id').eq('event', code).eq('user_id', uid))
+      ]);
+      if (!pa) await must(sb.from('participants').insert({ event: code, name: my.name || null }));
+      else if (pa.name && !my.name) my.name = pa.name;
+      else if (my.name && pa.name !== my.name) sb.from('participants').update({ name: my.name }).eq('event', code).eq('user_id', uid).then(() => {});
+      (rs || []).forEach(r => { my.answers[r.poll] = r.value; });
+      (lk || []).forEach(r => my.likes.add(r.question));
+      (qq || []).forEach(r => my.qids.add(r.id));
+      const c = $('#pv-conn', el); c.textContent = '● Live'; c.classList.add('live');
+      feed = liveFeed(code, d => { if (d) { S = d; render(); } });
+    } catch(e) {
+      console.error(e);
+      $('#pv-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Couldn’t join right now</b><p style="margin:8px 0 18px">' + esc(errMsg(e)) + '</p><button class="btn btn-gold" onclick="location.reload()">Try again</button></div>';
+    }
+  })();
+  return { el, destroy(){ feed && feed.stop(); } };
+};
+
+/* host: sign-in + events list */
+views.host = () => {
+  const el = document.createElement('div');
+  el.innerHTML = navHTML() + '<section class="blk" style="padding-top:48px"><div class="wrap" id="hb"></div></section>' + footHTML();
+  wireChrome(el);
+  const hb = $('#hb', el);
+  if (!sb) { hb.innerHTML = notConnectedHTML; return {el}; }
+  let mode = 'in';
+  async function show(){
+    const s = await getSession();
+    if (!isPermanent(s)) return loginForm();
+    hb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px"><div><span class="eyebrow">Host dashboard</span><h2 style="font-size:34px;margin-top:8px">Your events</h2><p class="muted" style="font-size:14px;margin-top:4px">Signed in as ' + esc(s.user.email || '') + ' · <button class="linkbtn" id="so">Sign out</button></p></div></div>' +
+      '<form class="card" id="newev" style="padding:22px;margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:12px;align-items:end"><div><label class="lbl" style="margin-top:0" for="evn">Event name</label><input id="evn" maxlength="80" placeholder="e.g. Design Summit 2027 — Day 1"></div><div><label class="lbl" style="margin-top:0" for="evd">Date</label><input id="evd" type="date"></div><button class="btn btn-gold" type="submit">Create event</button></form><div id="evlist"><div class="empty">Loading your events…</div></div>';
+    if (window.innerWidth < 700) $('#newev', hb).style.gridTemplateColumns = '1fr';
+    $('#so', hb).onclick = async () => { await sb.auth.signOut(); show(); };
+    $('#newev', hb).onsubmit = async e => {
+      e.preventDefault();
+      const name = $('#evn', hb).value.trim(); if (!name) return toast('Give your event a name');
+      try { const code = await must(sb.rpc('create_event', { p_name: name, p_date: $('#evd', hb).value || null })); go('#host-' + code); }
+      catch(err) { toast(errMsg(err)); }
+    };
+    try {
+      const list = await must(sb.from('events').select('code,name,event_date,created_at').eq('host', s.user.id).order('created_at', { ascending: false }));
+      $('#evlist', hb).innerHTML = list.length ? '<div class="ev-list">' + list.map(e => '<a class="card ev-card" href="#host-' + esc(e.code) + '" style="text-decoration:none"><span class="code-badge">#' + esc(e.code) + '</span><h3>' + esc(e.name) + '</h3><p class="muted" style="font-size:13px">' + (e.event_date ? esc(e.event_date) : 'Created ' + esc(new Date(e.created_at).toLocaleDateString())) + '</p></a>').join('') + '</div>' : '<div class="card empty"><b style="color:var(--forest)">No events yet</b><p>Create your first event above — it takes a few seconds.</p></div>';
+    } catch(err) { $('#evlist', hb).innerHTML = '<div class="card empty">' + esc(errMsg(err)) + '</div>'; }
+  }
+  function loginForm(){
+    hb.innerHTML = '<div style="max-width:440px;margin:0 auto;text-align:center"><span class="eyebrow">Host dashboard</span><h2 style="font-size:32px;margin:12px 0 8px">' + (mode === 'in' ? 'Sign in to MINTO' : 'Create your free account') + '</h2><p class="muted" style="margin-bottom:24px">Hosts need an account. Participants never do.</p>' +
+      '<form class="card" id="lf" style="padding:26px;text-align:left"><label class="lbl" style="margin-top:0" for="le">Email</label><input id="le" type="email" autocomplete="email" required><label class="lbl" for="lp">Password</label><input id="lp" type="password" autocomplete="' + (mode === 'in' ? 'current-password' : 'new-password') + '" minlength="8" required><button class="btn btn-gold" style="width:100%;margin-top:18px" type="submit">' + (mode === 'in' ? 'Sign in' : 'Create account') + '</button>' +
+      '<p style="text-align:center;margin-top:14px;font-size:14px">' + (mode === 'in' ? 'New to MINTO? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Create an account</button>' : 'Already have an account? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Sign in</button>') + '</p>' +
+      (mode === 'in' ? '<p style="text-align:center;font-size:13px"><button type="button" class="linkbtn" id="fp">Forgot password?</button></p>' : '') + '</form></div>';
+    $('#sw', hb).onclick = () => { mode = mode === 'in' ? 'up' : 'in'; loginForm(); };
+    const fp = $('#fp', hb); if (fp) fp.onclick = async () => {
+      const em = $('#le', hb).value.trim(); if (!em) return toast('Enter your email first');
+      const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname + '#host' });
+      toast(error ? errMsg(error) : 'Password reset email sent');
+    };
+    $('#lf', hb).onsubmit = async e => {
+      e.preventDefault();
+      const email = $('#le', hb).value.trim(), password = $('#lp', hb).value;
+      const btn = $('#lf button[type=submit]', hb); btn.disabled = true;
+      try {
+        const cur = await getSession(); if (cur && !isPermanent(cur)) await sb.auth.signOut();
+        if (mode === 'in') { await must(sb.auth.signInWithPassword({ email, password })); show(); }
+        else {
+          const d = await must(sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname + '#host' } }));
+          if (d.session) show(); else { toast('Check your email to confirm your account, then sign in'); mode = 'in'; loginForm(); }
+        }
+      } catch(err) { toast(errMsg(err)); btn.disabled = false; }
+    };
+  }
+  show();
+  return {el};
+};
+
+/* host: event admin */
+views.hostEvent = code => {
+  const el = document.createElement('div');
+  el.innerHTML = '<div class="app-top"><div class="wrap"><a class="logo" href="#host">' + WORDMARK + '</a><span class="code-badge">#' + esc(code) + '</span><b id="ad-name" style="color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><span id="ad-conn" class="mode-badge hide-m">Connecting…</span><button class="btn btn-ghost btn-sm" id="ad-copy">Copy join link</button><a class="btn btn-ghost btn-sm hide-m" href="#e-' + esc(code) + '" target="_blank" rel="noopener">Participant view</a><a class="btn btn-green btn-sm" href="#present-' + esc(code) + '" target="_blank" rel="noopener">▶ Present</a></span></div></div>' +
+    '<div class="wrap" style="padding-top:22px;padding-bottom:60px"><div id="ad-missing"><div class="empty">Loading event…</div></div><div id="ad-main" class="hidden">' +
+      '<div class="tabs"><button class="on" data-t="int">Interactions</button><button data-t="qa">Q&amp;A <span id="ad-qn"></span></button><button data-t="an">Analytics</button></div>' +
+      '<div data-p="int"><div class="host-grid"><div><button class="btn btn-gold" id="ad-new" style="width:100%;margin-bottom:14px">+ New interaction</button><div id="ad-list"></div></div><div class="card res-panel" id="ad-res"></div></div></div>' +
+      '<div data-p="qa" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap"><label class="switch"><input type="checkbox" id="ad-qaopen"> Accept questions from the audience</label><select id="ad-qasort" style="width:auto;padding:6px 10px;font-size:13px"><option value="pop">Popular</option><option value="new">Recent</option></select></div><div id="ad-qalist"></div></div>' +
+      '<div data-p="an" class="hidden"><div id="ad-an"></div></div>' +
+    '</div></div><div id="ad-modal"></div>';
+  if (!sb) { $('#ad-missing', el).innerHTML = notConnectedHTML; return {el}; }
+  let H = null, selId = null, loop = null;
+  const joinUrl = (CFG.PUBLIC_URL || (location.origin + location.pathname)).replace(/\/$/, '') + '/#e-' + code;
+  $$('.tabs button', el).forEach(b => b.onclick = () => { $$('.tabs button', el).forEach(x => x.classList.toggle('on', x === b)); $$('[data-p]', el).forEach(p => p.classList.toggle('hidden', p.dataset.p !== b.dataset.t)); });
+  $('#ad-copy', el).onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(joinUrl) : Promise.reject()).then(() => toast('Copied: ' + joinUrl), () => toast('Join link: ' + joinUrl)); };
+  $('#ad-qasort', el).onchange = () => render();
+  const act = async (fn, msg) => { try { await fn(); if (msg) toast(msg); loop && loop.now(); } catch(e) { toast(errMsg(e)); } };
+  $('#ad-qaopen', el).onchange = e => act(() => must(sb.from('events').update({ qa_open: e.target.checked }).eq('code', code)));
+  $('#ad-new', el).onclick = () => openModal();
+
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) { const r = e.target.closest('[data-sel]'); if (r) { selId = r.dataset.sel; render(); } return; }
+    e.stopPropagation();
+    const id = b.dataset.id, a = b.dataset.act, p = H && H.polls.find(x => x.id === id);
+    if (a === 'launch') { selId = id; act(() => must(sb.rpc('launch_poll', { p_poll: id }))); }
+    if (a === 'stop') act(() => must(sb.from('events').update({ active: null }).eq('code', code)));
+    if (a === 'results' && p) act(() => must(sb.from('polls').update({ show_results: !p.show_results }).eq('id', id)));
+    if (a === 'reveal' && p) act(() => must(sb.from('polls').update({ reveal: !p.reveal }).eq('id', id)));
+    if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions })), 'Duplicated'); }
+    if (a === 'delete') { if (!confirmInline(b)) return; if (selId === id) selId = null; act(() => must(sb.from('polls').delete().eq('id', id)), 'Deleted'); }
+    if (a === 'clear') { if (!confirmInline(b)) return; act(() => must(sb.from('questions').update({ hidden: true }).eq('event', code)), 'All questions hidden'); }
+    if (a === 'qa-a' || a === 'qa-p' || a === 'qa-h') {
+      const q = H.questions.find(x => x.id === id); if (!q) return;
+      if (a === 'qa-a') act(() => must(sb.from('questions').update({ answered: !q.answered }).eq('id', id)));
+      if (a === 'qa-h') act(() => must(sb.from('questions').update({ hidden: !q.hidden }).eq('id', id)));
+      if (a === 'qa-p') act(async () => { if (!q.pinned) await must(sb.from('questions').update({ pinned: false }).eq('event', code).eq('pinned', true)); await must(sb.from('questions').update({ pinned: !q.pinned }).eq('id', id)); });
+    }
+    if (a === 'csv') exportCSV();
+  });
+  function confirmInline(b){ if (b.dataset.armed) return true; b.dataset.armed = '1'; const t = b.textContent; b.textContent = 'Click again to confirm'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t; } }, 3000); return false; }
+
+  function openModal(){
+    let type = 'choice';
+    const host = $('#ad-modal', el);
+    host.innerHTML = '<div class="modal-bg"><div class="card modal"><button class="x-btn" style="position:absolute;right:14px;top:14px" id="m-x" aria-label="Close">×</button><h3>New interaction</h3><p class="muted" style="font-size:14px">Choose a type, then write your question.</p>' +
+      '<div class="type-grid">' + Object.entries(TYPES).map(([k,t]) => '<button class="type-card' + (k === type ? ' on' : '') + '" data-ty="' + k + '">' + I[k] + '<b>' + t.name + '</b><span>' + t.desc + '</span></button>').join('') + '</div>' +
+      '<div id="m-body"></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn btn-ghost" id="m-cancel">Cancel</button><button class="btn btn-gold" id="m-save">Create</button></div></div></div>';
+    const close = () => { host.innerHTML = ''; };
+    $('#m-x', host).onclick = close; $('#m-cancel', host).onclick = close;
+    $('.modal-bg', host).onclick = e => { if (e.target.classList.contains('modal-bg')) close(); };
+    $$('[data-ty]', host).forEach(b => b.onclick = () => { type = b.dataset.ty; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x === b)); body(); });
+    function optRow(i, quiz){ return '<div class="opt-edit">' + (quiz ? '<input type="radio" name="corr" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' title="Correct answer">' : '') + '<input class="m-opt" maxlength="120" placeholder="Option ' + (i+1) + '"><button class="x-btn" data-rm aria-label="Remove">×</button></div>'; }
+    function sqRow(){ return '<div class="sq"><div class="r"><input class="sq-q" maxlength="200" placeholder="Question"><select class="sq-k"><option value="rating">Rating 1–5</option><option value="choice">Multiple choice</option><option value="text">Text answer</option></select><button class="x-btn" data-rmq aria-label="Remove">×</button></div><input class="sq-o hidden" maxlength="300" placeholder="Options, separated by commas"></div>'; }
+    function body(){
+      const b = $('#m-body', host);
+      let h = '<label class="lbl" for="m-title">' + (type === 'survey' ? 'Survey title' : 'Question') + '</label><input id="m-title" maxlength="200" placeholder="' + ({choice:'What would you like to discuss next?', quiz:'Which planet is closest to the sun?', wordcloud:'Describe today in one word', rating:'How would you rate this session?', open:'What’s one thing you’ll try after today?', survey:'Session feedback'})[type] + '">';
+      if (type === 'choice' || type === 'quiz') h += '<label class="lbl">Options' + (type === 'quiz' ? ' — select the correct answer' : '') + '</label><div id="m-opts">' + [0,1,2].map(i => optRow(i, type === 'quiz')).join('') + '</div><button class="linkbtn" id="m-addopt" style="font-size:14px">+ Add option</button>';
+      if (type === 'wordcloud') h += '<label class="lbl" for="m-mw">Words per participant</label><select id="m-mw"><option>1</option><option selected>2</option><option>3</option></select>';
+      if (type === 'survey') h += '<label class="lbl">Questions</label><div id="m-sqs">' + sqRow() + sqRow() + '</div><button class="linkbtn" id="m-addq" style="font-size:14px">+ Add question</button>';
+      b.innerHTML = h;
+      const ao = $('#m-addopt', b); if (ao) ao.onclick = () => { const n = $$('.m-opt', b).length; if (n >= 8) return toast('Up to 8 options'); $('#m-opts', b).insertAdjacentHTML('beforeend', optRow(n, type === 'quiz')); };
+      const aq = $('#m-addq', b); if (aq) aq.onclick = () => { if ($$('.sq', b).length >= 10) return toast('Up to 10 questions'); $('#m-sqs', b).insertAdjacentHTML('beforeend', sqRow()); };
+      b.onclick = e => {
+        if (e.target.matches('[data-rm]')) { if ($$('.m-opt', b).length <= 2) return toast('At least 2 options'); e.target.parentElement.remove(); $$('input[name=corr]', b).forEach((r,i) => r.value = i); }
+        if (e.target.matches('[data-rmq]')) { if ($$('.sq', b).length <= 1) return; e.target.closest('.sq').remove(); }
+      };
+      b.onchange = e => { if (e.target.matches('.sq-k')) e.target.closest('.sq').querySelector('.sq-o').classList.toggle('hidden', e.target.value !== 'choice'); };
+      setTimeout(() => $('#m-title', b).focus(), 30);
+    }
+    body();
+    $('#m-save', host).onclick = async () => {
+      const b = $('#m-body', host);
+      const title = $('#m-title', b).value.trim(); if (!title) return toast('Write your question');
+      const p = { id: crypto.randomUUID(), event: code, type, title };
+      if (type === 'choice' || type === 'quiz') {
+        const rows = $$('.opt-edit', b).map(r => ({ v: $('.m-opt', r).value.trim(), c: !!(r.querySelector('input[type=radio]') && r.querySelector('input[type=radio]').checked) }));
+        const kept = rows.filter(r => r.v); if (kept.length < 2) return toast('Add at least 2 options');
+        p.options = kept.map(r => r.v);
+        if (type === 'quiz') { const ci = kept.findIndex(r => r.c); if (ci < 0) return toast('Select the correct answer'); p.correct = ci; }
+      }
+      if (type === 'wordcloud') p.max_words = +$('#m-mw', b).value;
+      if (type === 'survey') {
+        p.questions = $$('.sq', b).map(s => ({ q: $('.sq-q', s).value.trim(), kind: $('.sq-k', s).value, options: $('.sq-o', s).value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 8) })).filter(q => q.q);
+        if (!p.questions.length) return toast('Add at least one question');
+        if (p.questions.some(q => q.kind === 'choice' && q.options.length < 2)) return toast('Choice questions need 2+ comma-separated options');
+      }
+      const sv = $('#m-save', host); sv.disabled = true;
+      try { await must(sb.from('polls').insert(p)); selId = p.id; close(); toast('Interaction created'); loop && loop.now(); }
+      catch(e) { toast(errMsg(e)); sv.disabled = false; }
+    };
+  }
+
+  function exportCSV(){
+    const rows = [['Interaction','Type','Answer','Count']];
+    H.polls.forEach(p => {
+      const r = H.results[p.id] || {};
+      if (p.type === 'choice' || p.type === 'quiz') (p.options||[]).forEach((o,i) => rows.push([p.title, TYPES[p.type].name, o + (p.type === 'quiz' && i === p.correct ? ' (correct)' : ''), (r.counts||[])[i] || 0]));
+      else if (p.type === 'rating') [1,2,3,4,5].forEach(s => rows.push([p.title, 'Rating', s + ' stars', (r.counts||[])[s-1] || 0]));
+      else if (p.type === 'wordcloud') Object.entries(r.words || {}).forEach(([w,c]) => rows.push([p.title, 'Word cloud', w, c]));
+      else if (p.type === 'open') (r.texts || []).forEach(t => rows.push([p.title, 'Open text', t, 1]));
+      else if (p.type === 'survey') (p.questions||[]).forEach((q,qi) => { const a = (r.survey||[])[qi] || {};
+        if (q.kind === 'rating') (a.counts||[]).forEach((c,i) => rows.push([p.title + ' — ' + q.q, 'Survey rating', (i+1) + ' stars', c]));
+        else if (q.kind === 'choice') (q.options||[]).forEach((o,i) => rows.push([p.title + ' — ' + q.q, 'Survey choice', o, (a.counts||[])[i] || 0]));
+        else (a.texts||[]).forEach(t => rows.push([p.title + ' — ' + q.q, 'Survey text', t, 1])); });
+    });
+    H.questions.forEach(q => rows.push(['Q&A', 'Question', q.body, q.likes]));
+    const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+    try {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'minto-' + code + '.csv';
+      document.body.appendChild(a); a.click(); a.remove(); toast('CSV downloaded');
+    } catch(e) { navigator.clipboard && navigator.clipboard.writeText(csv).then(() => toast('CSV copied to clipboard')); }
+  }
+
+  function render(){
+    if (!H) return;
+    const e = H.event, ps = H.polls;
+    $('#ad-missing', el).innerHTML = ''; $('#ad-main', el).classList.remove('hidden');
+    $('#ad-name', el).textContent = e.name;
+    if (!selId || !ps.find(p => p.id === selId)) selId = e.active || (ps[0] && ps[0].id) || null;
+    $('#ad-list', el).innerHTML = ps.length ? ps.map(p => {
+      const n = (H.results[p.id] || {}).n || 0, live = e.active === p.id;
+      return '<div class="poll-row' + (p.id === selId ? ' sel' : '') + (live ? ' active' : '') + '" data-sel="' + esc(p.id) + '"><div class="ic">' + I[p.type] + '</div><div class="nm"><b>' + esc(p.title) + '</b><span>' + (live ? '<span class="live-dot"></span>Live · ' : '') + TYPES[p.type].name + ' · ' + n + ' response' + (n === 1 ? '' : 's') + '</span></div>' +
+        (live ? '<button class="btn btn-ghost btn-sm" data-act="stop" data-id="' + esc(p.id) + '">Stop</button>' : '<button class="btn btn-green btn-sm" data-act="launch" data-id="' + esc(p.id) + '">Launch</button>') + '</div>';
+    }).join('') : '<div class="card empty" style="padding:30px 16px">No interactions yet.<br>Create a poll, quiz or survey to get started.</div>';
+    const p = ps.find(x => x.id === selId), rp = $('#ad-res', el);
+    if (!p) rp.innerHTML = '<div class="empty">Live results appear here.<p style="margin-top:6px;font-size:14px">Share <b>' + esc(joinUrl.replace(/^https?:\/\//, '')) + '</b> so people can join.</p></div>';
+    else {
+      const live = e.active === p.id;
+      rp.innerHTML = '<div class="res-head"><div><span class="tag gold">' + TYPES[p.type].name + '</span>' + (live ? ' <span class="tag" style="background:#FBE3E1;color:#B5413B"><span class="live-dot"></span>Live</span>' : '') + '<h3 style="margin-top:8px">' + esc(p.title) + '</h3></div><div class="act-row">' +
+        (live ? '<button class="btn btn-ghost btn-sm" data-act="stop" data-id="' + esc(p.id) + '">■ Stop</button>' : '<button class="btn btn-green btn-sm" data-act="launch" data-id="' + esc(p.id) + '">▶ Launch</button>') +
+        (p.type === 'quiz' ? '<button class="btn btn-gold btn-sm" data-act="reveal" data-id="' + esc(p.id) + '">' + (p.reveal ? 'Hide answer' : 'Reveal answer') + '</button>' : '<button class="btn btn-ghost btn-sm" data-act="results" data-id="' + esc(p.id) + '">' + (p.show_results === false ? 'Show results to audience' : 'Hide results from audience') + '</button>') +
+        '<button class="btn btn-ghost btn-sm" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button><button class="btn btn-ghost btn-sm" data-act="delete" data-id="' + esc(p.id) + '" style="color:var(--bad)">Delete</button></div></div>' + resultsHTML(p, H.results[p.id], { host: true }) +
+        (p.type === 'quiz' ? '<h4 style="margin:24px 0 10px">Quiz leaderboard</h4>' + boardHTML(H.board) : '');
+    }
+    $('#ad-qaopen', el).checked = e.qa_open !== false;
+    const qs = H.questions.slice();
+    if ($('#ad-qasort', el).value === 'new') qs.sort((a,b) => (b.pinned - a.pinned) || (new Date(b.ts) - new Date(a.ts)));
+    else qs.sort((a,b) => (b.pinned - a.pinned) || (a.hidden - b.hidden) || (a.answered - b.answered) || (b.likes - a.likes));
+    const vis = qs.filter(q => !q.hidden).length;
+    $('#ad-qn', el).textContent = vis ? '(' + vis + ')' : '';
+    $('#ad-qalist', el).innerHTML = qs.length ? qs.map(q => '<div class="qa-item' + (q.pinned ? ' pinned' : '') + (q.answered || q.hidden ? ' answered' : '') + '"><div class="vote-btn" style="cursor:default">▲<span>' + q.likes + '</span></div><div class="body"><div class="tx">' + esc(q.body) + '</div><div class="meta"><span>' + esc(q.name || 'Anonymous') + ' · ' + new Date(q.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</span>' + (q.hidden ? '<span class="tag">Hidden</span>' : '') + '</div><div class="act-row" style="margin-top:10px"><button class="btn btn-sm ' + (q.pinned ? 'btn-gold' : 'btn-ghost') + '" data-act="qa-p" data-id="' + esc(q.id) + '">' + (q.pinned ? 'Unpin' : 'Pin to screen') + '</button><button class="btn btn-sm btn-ghost" data-act="qa-a" data-id="' + esc(q.id) + '">' + (q.answered ? 'Mark unanswered' : 'Mark answered') + '</button><button class="btn btn-sm btn-ghost" data-act="qa-h" data-id="' + esc(q.id) + '">' + (q.hidden ? 'Unhide' : 'Hide') + '</button></div></div></div>').join('') + '<div style="text-align:right;margin-top:10px"><button class="btn btn-ghost btn-sm" data-act="clear">Hide all questions</button></div>' : '<div class="card empty">No questions yet. They’ll appear here live as your audience asks.</div>';
+    const st = H.stats || {};
+    $('#ad-an', el).innerHTML = '<div class="stat-tiles"><div class="card"><b>' + (st.participants || 0) + '</b><span>Participants</span></div><div class="card"><b>' + (st.responses || 0) + '</b><span>Responses</span></div><div class="card"><b>' + (st.questions || 0) + '</b><span>Questions asked</span></div><div class="card"><b>' + (st.likes || 0) + '</b><span>Q&amp;A upvotes</span></div></div>' +
+      '<div class="card" style="padding:22px;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:18px">Interactions</h3><button class="btn btn-gold btn-sm" data-act="csv">Export CSV</button></div><table class="tbl"><thead><tr><th>Interaction</th><th>Type</th><th>Responses</th><th>Participation</th></tr></thead><tbody>' +
+      (ps.length ? ps.map(p => { const n = (H.results[p.id] || {}).n || 0; return '<tr><td>' + esc(p.title) + '</td><td>' + TYPES[p.type].name + '</td><td>' + n + '</td><td>' + (st.participants ? Math.min(100, Math.round(n / st.participants * 100)) : 0) + '%</td></tr>'; }).join('') : '<tr><td colspan="4" class="muted">No interactions yet.</td></tr>') + '</tbody></table></div>' +
+      (ps.some(p => p.type === 'quiz') ? '<div class="card" style="padding:22px;margin-top:18px"><h3 style="font-size:18px;margin-bottom:12px">Quiz leaderboard</h3>' + boardHTML(H.board) + '</div>' : '');
+  }
+  (async () => {
+    const s = await getSession();
+    if (!isPermanent(s)) { $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Sign in to manage this event</b><p style="margin:8px 0 18px">Only the host’s account can open the dashboard.</p><a class="btn btn-gold" href="#host">Sign in</a></div>'; return; }
+    loop = hostLoop(code, d => {
+      if (!d) { $('#ad-missing', el).innerHTML = '<div class="empty"><b style="color:var(--forest)">Event not found</b><p style="margin:8px 0 18px">It may have been removed.</p><a class="btn btn-gold" href="#host">Back to my events</a></div>'; loop.stop(); return; }
+      H = d; const c = $('#ad-conn', el); c.textContent = '● Live'; c.className = 'mode-badge live hide-m'; render();
+    }, e => {
+      const c = $('#ad-conn', el); c.textContent = 'Reconnecting…'; c.className = 'mode-badge hide-m';
+      if (!H) $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Can’t open this event</b><p style="margin:8px 0 18px">' + esc(/host/i.test(errMsg(e)) ? 'This event belongs to another host account.' : errMsg(e)) + '</p><a class="btn btn-gold" href="#host">Back to my events</a></div>';
+    });
+  })();
+  return { el, destroy(){ loop && loop.stop(); } };
+};
+
+/* present mode */
+views.present = code => {
+  const el = document.createElement('div');
+  el.className = 'present';
+  const joinHost = (CFG.PUBLIC_URL || location.host).replace(/^https?:\/\//, '').replace(/\/$/, '');
+  el.innerHTML = '<div class="pbar"><a class="logo" href="#host-' + esc(code) + '" style="color:#fff">' + WORDMARK + '</a><span>Join at <b>' + esc(joinHost) + '</b> &nbsp;·&nbsp; code <b>#' + esc(code) + '</b></span></div><div class="pmain" id="pm"><h1>Connecting…</h1></div>';
+  if (!sb) { $('#pm', el).innerHTML = notConnectedHTML; return {el}; }
+  let src = null;
+  function draw(S){
+    const pm = $('#pm', el);
+    if (!S) { pm.innerHTML = '<h1>Event not found</h1>'; return; }
+    const e = S.event, p = e.active ? (S.polls || []).find(x => x.id === e.active) : null, r = p ? (S.results || {})[p.id] : null;
+    if (p) {
+      let h = '<h1>' + esc(p.title) + '</h1>';
+      if (p.type === 'quiz' && !p.reveal) h += '<div class="resp-count">' + ((r && r.n) || 0) + ' answers locked in…</div>' + (p.options||[]).map((o,i) => '<div class="lb-row"><span class="rk">' + String.fromCharCode(65+i) + '</span>' + esc(o) + '</div>').join('');
+      else if (p.show_results === false && p.type !== 'quiz') h += '<div class="resp-count">' + ((r && r.n) || 0) + ' responses — results hidden</div>';
+      else h += resultsHTML(p, r, { big: true });
+      if (p.type === 'quiz' && p.reveal) h += '<h2 style="color:var(--gold);margin:40px 0 16px;font-size:28px">Leaderboard</h2>' + boardHTML((S.board || []).slice(0, 5));
+      pm.innerHTML = h; return;
+    }
+    const qs = (S.questions || []).filter(q => !q.hidden && !q.answered);
+    const pin = qs.find(q => q.pinned);
+    if (pin) { pm.innerHTML = '<p class="muted" style="font-size:18px;margin-bottom:12px">Question from ' + esc(pin.name || 'the audience') + '</p><h1 style="font-size:56px">' + esc(pin.body) + '</h1><p style="color:var(--gold);font-size:24px">▲ ' + pin.likes + ' upvotes</p>'; return; }
+    pm.innerHTML = '<h1>' + esc(e.name) + '</h1>' + (qs.length ? '<p class="muted" style="font-size:20px;margin-bottom:20px">Top questions from the audience</p>' + qs.slice(0, 5).map(q => '<div class="qa-item"><div class="vote-btn">▲<span>' + q.likes + '</span></div><div class="body"><div class="tx">' + esc(q.body) + '</div><div class="meta">' + esc(q.name || 'Anonymous') + '</div></div></div>').join('') : '<p class="muted" style="font-size:26px;margin-top:10vh;text-align:center">Join at <b style="color:var(--gold)">' + esc(joinHost) + '</b> with code</p><p style="text-align:center;font-size:120px;font-weight:800;color:#fff;letter-spacing:.08em">#' + esc(code) + '</p>');
+  }
+  (async () => {
+    try {
+      const s = await getSession();
+      if (isPermanent(s)) {
+        // host's own screen: also keeps everyone's phones updated
+        src = hostLoop(code, d => { if (d) { d = Object.assign({}, d, { questions: (d.questions || []).filter(q => !q.hidden) }); } draw(d); }, e => { if (/host/i.test(errMsg(e)) && src) { src.stop(); src = liveFeed(code, draw); } });
+      } else { await ensureGuest(); src = liveFeed(code, draw); }
+    } catch(e) { $('#pm', el).innerHTML = '<h1>Couldn’t connect</h1><p class="muted">' + esc(errMsg(e)) + '</p>'; }
+  })();
+  return { el, destroy(){ src && src.stop(); } };
+};
+
+/* ---------- router ---------- */
+let unsub = null;
+function route(){
+  const h = location.hash.replace(/^#/, '');
+  const m = h.match(/^(e|host|present)-(\d{6})$/);
+  let v, a = h;
+  if (m) v = m[1] === 'e' ? views.e(m[2]) : m[1] === 'host' ? views.hostEvent(m[2]) : views.present(m[2]);
+  else if (h === 'pricing') v = views.pricing();
+  else if (h === 'join') v = views.join();
+  else if (h === 'host') v = views.host();
+  else { v = views.home(); a = ''; }
+  if (current && current.destroy) current.destroy();
+  if (unsub) unsub();
+  current = v;
+  const app = $('#app'); app.innerHTML = ''; app.appendChild(v.el);
+  if (v.update) { v.update(); unsub = Store.on(v.update); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+Store.init();
+})();
+</script>
+</body>
+</html>
