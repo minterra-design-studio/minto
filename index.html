@@ -379,7 +379,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 @keyframes cf{0%{transform:translateY(-6px) rotate(0)}100%{transform:translateY(8px) rotate(160deg)}}
 .slb h1{color:var(--deep);font-size:clamp(28px,3vw,52px);font-weight:800;text-align:center;margin:4px 0 22px}
 .slb .rows{width:100%;display:grid;gap:10px}
-.slb .row{display:grid;grid-template-columns:4.2em 1fr 6.5em 6.5em 6.5em;align-items:center;background:var(--sage);color:var(--deep);border-radius:10px;padding:12px 22px;font-size:clamp(16px,1.6vw,26px);animation:rowIn .45s ease both}
+.slb .row{display:grid;grid-template-columns:4.2em 1fr 7em 7em;align-items:center;background:var(--sage);color:var(--deep);border-radius:10px;padding:12px 22px;font-size:clamp(16px,1.6vw,26px);animation:rowIn .45s ease both}
 .slb .row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slb .row .c{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--muted);font-weight:600}
 .slb .row .c svg{width:.9em;height:.9em}
@@ -602,7 +602,7 @@ function resultsHTML(p, r, opts){
   }
   return h;
 }
-function boardHTML(b){ return b && b.length ? b.slice(0, 10).map((r,i) => '<div class="lb-row"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + ' <span class="muted" style="font-size:.8em">' + r.right + ' correct</span><span class="pts">' + r.pts + '</span></div>').join('') : '<p class="muted">No scores yet.</p>'; }
+function boardHTML(b){ return b && b.length ? b.slice(0, 10).map((r,i) => '<div class="lb-row"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + ' <span class="muted" style="font-size:.8em">' + r.right + ' correct</span></div>').join('') : '<p class="muted">No scores yet.</p>'; }
 const notConnectedHTML = '<div class="card empty" style="max-width:560px;margin:40px auto"><b style="color:var(--forest)">MINTO isn’t connected to its database yet</b><p style="margin-top:8px">Add your Supabase URL and key to <code>config.js</code> (see README) to turn on events, polls and Q&amp;A.</p></div>';
 
 /* ---------- chrome ---------- */
@@ -876,7 +876,7 @@ views.e = code => {
       if (pendingQuiz) { const n = pendingQuiz; pendingQuiz = null; sendQuiz(n.p, n.i); }
     }
   }
-  function scoreBoxes(st){ return st ? '<div class="qz-score"><div><b>' + (st.points || 0) + '</b><span>points</span></div><div><b>' + (st.rank ? '#' + st.rank : '–') + '</b><span>rank of ' + (st.players || 0) + '</span></div></div>' : '<p class="muted" style="margin:14px 0">Loading your score…</p>'; }
+  function scoreBoxes(st){ return st ? '<div class="qz-score"><div><b>' + (st.right || 0) + '</b><span>correct</span></div><div><b>' + (st.rank ? '#' + st.rank : '–') + '</b><span>rank of ' + (st.players || 0) + '</span></div></div>' : '<p class="muted" style="margin:14px 0">Loading your score…</p>'; }
   function renderQuiz(){
     const q = quizInfo(S), ph = q.phase, p = q.p, box = $('#pv-form', el);
     const mine = p ? my.answers[p.id] : undefined;
@@ -912,7 +912,7 @@ views.e = code => {
     } else if (ph === 'reveal' && p) {
       const ok = mine !== undefined && mine === p.correct;
       h += top + '<h2>' + esc(p.title) + '</h2><div class="qz-opts">' + (p.options || []).map((o,i) => '<div class="qz-opt c' + i + (i === p.correct ? ' right' : (i === mine ? ' wrong' : ' dim')) + '"><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</div>').join('') + '</div>';
-      h += mine === undefined ? '<div class="qz-msg bad">You didn’t answer this one.</div>' : ok ? '<div class="qz-msg ok">✓ Correct!' + (st && st.last ? ' +' + st.last.points + ' points' : '') + '</div>' : '<div class="qz-msg bad">✗ Not quite.</div>';
+      h += mine === undefined ? '<div class="qz-msg bad">You didn’t answer this one.</div>' : ok ? '<div class="qz-msg ok">✓ Correct!</div>' : '<div class="qz-msg bad">✗ Not quite.</div>';
       h += scoreBoxes(st);
     } else if (ph === 'leaderboard' || ph === 'final') {
       h += '<div class="qz-big" style="margin-top:10px">' + (ph === 'final' ? 'Quiz finished!' : 'Leaderboard') + '</div>';
@@ -1143,7 +1143,7 @@ views.hostEvent = code => {
       // ---- settings
       h += '<div class="set-box"><div class="set-h">⚙ Settings</div>';
       if (type === 'quiz') h += '<div class="set-row"><label for="m-tl">⏱ Timer</label><select id="m-tl">' + [10,15,20,30,45,60,90,120].map(t => '<option value="' + t + '"' + (t === 20 ? ' selected' : '') + '>' + t + ' seconds</option>').join('') + '</select></div>' +
-        '<div class="set-row"><label for="m-pt">⭐ Points</label><select id="m-pt"><option value="1" selected>Standard (up to 1000)</option><option value="2">Double points (up to 2000)</option><option value="0">No points (just for fun)</option></select></div>';
+        '<div class="set-row"><label for="m-pt">⭐ Leaderboard weight</label><select id="m-pt"><option value="1" selected>Normal</option><option value="2">Counts double on the leaderboard</option><option value="0">Does not count (just for fun)</option></select></div>';
       h += sw('m-sb', '🏆 Show leaderboard after this question', type === 'quiz' ? 'Shows the ranking before moving on.' : 'Shows the quiz ranking so far before moving on.', type === 'quiz');
       if (type === 'choice' || type === 'quiz') h += sw('m-ac', '🔁 Let people change their answer', type === 'quiz' ? 'Until the timer ends. Off = first tap is final.' : 'Until you close the vote. Off = first tap is final.', true);
       if (type !== 'quiz') h += sw('m-sr', '📊 Show live results while voting', 'Off = % stay hidden until you close the vote.', true);
@@ -1236,7 +1236,7 @@ views.hostEvent = code => {
     if (!selId || !ps.find(p => p.id === selId)) selId = e.active || (ps[0] && ps[0].id) || null;
     $('#ad-list', el).innerHTML = ps.length ? ps.map((p, i) => {
       const n = (H.results[p.id] || {}).n || 0, live = e.active === p.id;
-      const kind = (p.type === 'quiz' ? 'Quiz · ' + (p.time_limit || 20) + ' sec' + (p.points_mult === 2 ? ' · 2× points' : p.points_mult === 0 ? ' · no points' : '') : p.type === 'choice' ? 'Vote' : TYPES[p.type].name) + (p.show_board ? ' · 🏆' : '') + (p.allow_change === false ? ' · 🔒' : '');
+      const kind = (p.type === 'quiz' ? 'Quiz · ' + (p.time_limit || 20) + ' sec' + (p.points_mult === 2 ? ' · counts double' : p.points_mult === 0 ? ' · just for fun' : '') : p.type === 'choice' ? 'Vote' : TYPES[p.type].name) + (p.show_board ? ' · 🏆' : '') + (p.allow_change === false ? ' · 🔒' : '');
       return '<div class="poll-row' + (p.id === selId ? ' sel' : '') + (live ? ' active' : '') + '" data-sel="' + esc(p.id) + '"><div class="ord"><button class="x-btn" data-act="up" data-id="' + esc(p.id) + '" title="Move up"' + (i === 0 ? ' disabled' : '') + '>▲</button><b>' + (i + 1) + '</b><button class="x-btn" data-act="down" data-id="' + esc(p.id) + '" title="Move down"' + (i === ps.length - 1 ? ' disabled' : '') + '>▼</button></div><div class="ic">' + I[p.type] + '</div><div class="nm"><b>' + esc(p.title) + '</b><span>' + (live ? '<span class="live-dot"></span>Live · ' : '') + kind + ' · ' + n + ' response' + (n === 1 ? '' : 's') + '</span></div>' +
         (live ? '<button class="btn btn-ghost btn-sm" data-act="stop" data-id="' + esc(p.id) + '">Stop</button>' : '<button class="btn btn-green btn-sm" data-act="launch" data-id="' + esc(p.id) + '">Launch</button>') + '</div>';
     }).join('') : '<div class="card empty" style="padding:30px 16px">No interactions yet.<br>Create a poll, quiz or survey to get started.</div>';
@@ -1353,10 +1353,10 @@ views.present = code => {
       return '<div class="pz-res' + (ok ? ' ok' : (reveal ? ' dim' : '')) + '"><div class="nm">' + esc(o) + (ok ? ' <span class="pz-chk">✓</span>' : '') + '</div><div class="row"><div class="trk"><div class="fill" style="width:' + pct + '%"></div></div><span class="pc">' + pct + '%</span></div></div>';
     }).join('');
   }
-  function boardRows(b){ return (b || []).slice(0, 10).map((r,i) => '<div class="r"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + '<span class="pt">' + r.pts + '</span></div>').join(''); }
+  function boardRows(b){ return (b || []).slice(0, 10).map((r,i) => '<div class="r"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + '</div>').join(''); }
   function podium(b){
     b = b || []; if (!b.length) return '';
-    const slot = (r, k) => r ? '<div class="c p' + k + '"><div class="nm">' + esc(r.name) + '</div><div class="pt">' + r.pts + ' pts</div><div class="blk">' + k + '</div></div>' : '<div class="c p' + k + '" style="visibility:hidden"><div class="blk"></div></div>';
+    const slot = (r, k) => r ? '<div class="c p' + k + '"><div class="nm">' + esc(r.name) + '</div><div class="blk">' + k + '</div></div>' : '<div class="c p' + k + '" style="visibility:hidden"><div class="blk"></div></div>';
     return '<div class="pz-pod">' + slot(b[1], 2) + slot(b[0], 1) + slot(b[2], 3) + '</div>';
   }
   const cloud = { pos: new Map(), W: 0, H: 0, first: true };
@@ -1411,7 +1411,7 @@ views.present = code => {
   }
   function slidoBoard(b, fin, total){
     if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, fin ? 5 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span><span class="pts">' + r.pts + '</span></div>').join('');
+    const rows = b.slice(0, fin ? 5 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
     return '<div class="slb">' + (fin ? trophy() + '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<div style="height:8px"></div>') + '<div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
