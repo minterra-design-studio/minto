@@ -892,13 +892,13 @@ views.e = code => {
     const top = p && q.idx >= 0 ? '<div class="qz-top"><span>Question ' + (q.idx + 1) + ' of ' + q.total + '</span><span>' + esc(S.event.name) + '</span></div>' : '';
     let h = '<div class="qz">';
     if (ph === 'lobby' || (!p && ph !== 'leaderboard' && ph !== 'final')) {
-      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Keep your eyes on the big screen. For quiz questions: correct + fastest wins — you can change your answer until the timer ends.</div>';
+      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Keep your eyes on the big screen. Your first tap is your final answer — for quiz questions, correct + fastest wins!</div>';
     } else if (vote && p && (ph === 'question' || ph === 'results')) {
       const open = ph === 'question';
       const lockedV = p.allow_change === false && mine !== undefined;
       const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (mine === i ? ' mine' : (mine !== undefined ? ' dim' : '')) + '" data-qz="' + i + '"' + (open && !lockedV ? '' : ' disabled') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
       h += top + '<h2>' + esc(p.title) + '</h2>' + (open || mine === undefined ? '<div class="qz-opts">' + opts + '</div>' : '');
-      if (open) h += mine !== undefined ? '<div class="qz-msg">✓ You voted ' + LETTERS[mine] + (lockedV ? ' — your vote is locked in' : ' — tap another option to change your vote') + '</div>' : '<div class="qz-msg">Tap an option to vote</div>';
+      if (open) h += mine !== undefined ? '<div class="qz-msg">✓ You voted ' + LETTERS[mine] + (lockedV ? ' — your vote is locked in' : ' — tap another option to change your vote') + '</div>' : '<div class="qz-msg">' + (p.allow_change === false ? 'Tap an option to vote — your first tap is final' : 'Tap an option to vote') + '</div>';
       else h += '<div class="qz-msg">' + (mine !== undefined ? '✓ You voted ' + LETTERS[mine] + ' · ' : '') + 'Voting closed</div>';
       if ((mine !== undefined || !open) && p.show_results !== false && vr) h += '<div class="card" style="padding:16px;margin-top:14px;text-align:left">' + resultsHTML(p, vr) + '</div>';
     } else if (ph === 'question' && p) {
@@ -906,7 +906,7 @@ views.e = code => {
       h += top + '<div class="qz-timer" id="qz-t">' + Math.max(0, Math.ceil(remainingSec(S, p))) + '</div><h2>' + esc(p.title) + '</h2><div class="qz-opts">' + opts + '</div>';
       if (expired) h += mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + '</div>' : '<div class="qz-msg bad">Time’s up!</div>';
       else if (mine !== undefined) h += '<div class="qz-msg">✓ Answer ' + LETTERS[mine] + (p.allow_change === false ? ' locked in' : ' saved — you can change it until time runs out') + '</div>';
-      else h += '<div class="qz-msg">Tap an answer. Correct + fastest wins!</div>';
+      else h += '<div class="qz-msg">Tap carefully — your first tap is final. Correct + fastest wins!</div>';
     } else if (ph === 'results' && p) {
       h += top + '<h2>' + esc(p.title) + '</h2>' + (mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + ' — waiting for the correct answer…</div>' : '<div class="qz-msg bad">You didn’t answer this one.</div>');
     } else if (ph === 'reveal' && p) {
@@ -1101,7 +1101,7 @@ views.hostEvent = code => {
     if (a === 'results' && p) act(() => must(sb.from('polls').update({ show_results: !p.show_results }).eq('id', id)));
     if (a === 'reveal' && p) act(() => !p.reveal && H.event.active === id ? must(sb.rpc('quiz_control', { p_code: code, p_action: 'reveal' })) : must(sb.from('polls').update({ reveal: !p.reveal }).eq('id', id)));
     if (a === 'edit' && p) { openModal(p); return; }
-    if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions, time_limit: p.time_limit || 20, show_board: !!p.show_board, allow_change: p.allow_change !== false, show_results: p.show_results !== false, points_mult: p.points_mult == null ? 1 : p.points_mult })), 'Duplicated'); }
+    if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions, time_limit: p.time_limit || 20, show_board: !!p.show_board, allow_change: p.allow_change === true, show_results: p.show_results !== false, points_mult: p.points_mult == null ? 1 : p.points_mult })), 'Duplicated'); }
     if ((a === 'up' || a === 'down') && p) {
       const ps = H.polls, i = ps.indexOf(p), j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ps.length) return;
       const o = ps[j], pa = p.position || i + 1, pb = o.position || j + 1;
@@ -1145,7 +1145,7 @@ views.hostEvent = code => {
       if (type === 'quiz') h += '<div class="set-row"><label for="m-tl">⏱ Timer</label><select id="m-tl">' + [10,15,20,30,45,60,90,120].map(t => '<option value="' + t + '"' + (t === 20 ? ' selected' : '') + '>' + t + ' seconds</option>').join('') + '</select></div>' +
         '<div class="set-row"><label for="m-pt">⭐ Leaderboard weight</label><select id="m-pt"><option value="1" selected>Normal</option><option value="2">Counts double on the leaderboard</option><option value="0">Does not count (just for fun)</option></select></div>';
       h += sw('m-sb', '🏆 Show leaderboard after this question', type === 'quiz' ? 'Shows the ranking before moving on.' : 'Shows the quiz ranking so far before moving on.', type === 'quiz');
-      if (type === 'choice' || type === 'quiz') h += sw('m-ac', '🔁 Let people change their answer', type === 'quiz' ? 'Until the timer ends. Off = first tap is final.' : 'Until you close the vote. Off = first tap is final.', true);
+      if (type === 'choice' || type === 'quiz') h += sw('m-ac', '🔁 Let people change their answer', type === 'quiz' ? 'Off = first tap is final (locked). On = can switch until the timer ends.' : 'Off = first tap is final (locked). On = can switch until you close the vote.', false);
       if (type !== 'quiz') h += sw('m-sr', '📊 Show live results while voting', 'Off = % stay hidden until you close the vote.', true);
       h += '</div>';
       b.innerHTML = h;
@@ -1156,7 +1156,7 @@ views.hostEvent = code => {
         if (e.target.matches('[data-rmq]')) { if ($$('.sq', b).length <= 1) return; e.target.closest('.sq').remove(); }
       };
       b.onchange = e => {
-        if (e.target.id === 'm-isq') { const keep = { t: $('#m-title', b).value, o: $$('.m-opt', b).map(x => x.value), ac: $('#m-ac', b) ? $('#m-ac', b).checked : true }; type = e.target.checked ? 'quiz' : 'choice'; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x.dataset.ty === type)); body(); $('#m-title', b).value = keep.t; while ($$('.m-opt', b).length < keep.o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz')); $$('.m-opt', b).forEach((x,i) => x.value = keep.o[i] || ''); if ($('#m-ac', b)) $('#m-ac', b).checked = keep.ac; return; }
+        if (e.target.id === 'm-isq') { const keep = { t: $('#m-title', b).value, o: $$('.m-opt', b).map(x => x.value), ac: $('#m-ac', b) ? $('#m-ac', b).checked : false }; type = e.target.checked ? 'quiz' : 'choice'; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x.dataset.ty === type)); body(); $('#m-title', b).value = keep.t; while ($$('.m-opt', b).length < keep.o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz')); $$('.m-opt', b).forEach((x,i) => x.value = keep.o[i] || ''); if ($('#m-ac', b)) $('#m-ac', b).checked = keep.ac; return; }
         if (e.target.matches('.sq-k')) e.target.closest('.sq').querySelector('.sq-o').classList.toggle('hidden', e.target.value !== 'choice'); };
       setTimeout(() => $('#m-title', b).focus(), 30);
     }
@@ -1170,7 +1170,7 @@ views.hostEvent = code => {
         if (type === 'quiz') { const r = $$('input[name=corr]', b)[editP.correct || 0]; if (r) r.checked = true; const tl = $('#m-tl', b); if (tl) tl.value = String(editP.time_limit || 20); const pt = $('#m-pt', b); if (pt) pt.value = String(editP.points_mult == null ? 1 : editP.points_mult); }
       }
       const sbx = $('#m-sb', b); if (sbx) sbx.checked = !!editP.show_board;
-      const acx = $('#m-ac', b); if (acx) acx.checked = editP.allow_change !== false;
+      const acx = $('#m-ac', b); if (acx) acx.checked = editP.allow_change === true;
       const srx = $('#m-sr', b); if (srx) srx.checked = editP.show_results !== false;
       if (type === 'wordcloud' && editP.max_words) $('#m-mw', b).value = String(editP.max_words);
       if (type === 'survey') { const qs = editP.questions || []; $('#m-sqs', b).innerHTML = qs.map(() => sqRow()).join('') || sqRow();
@@ -1188,7 +1188,7 @@ views.hostEvent = code => {
       }
       if (type === 'quiz') { p.time_limit = +$('#m-tl', b).value; p.points_mult = +$('#m-pt', b).value; }
       p.show_board = $('#m-sb', b).checked;
-      p.allow_change = $('#m-ac', b) ? $('#m-ac', b).checked : true;
+      p.allow_change = $('#m-ac', b) ? $('#m-ac', b).checked : false;
       p.show_results = $('#m-sr', b) ? $('#m-sr', b).checked : true;
       if (type === 'wordcloud') p.max_words = +$('#m-mw', b).value;
       if (type === 'survey') {
