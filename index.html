@@ -314,6 +314,17 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-lobby .sub{font-size:clamp(16px,1.5vw,24px);opacity:.8}
 .pz-big{font-size:clamp(64px,8vw,140px);font-weight:800;color:var(--gold);line-height:1;margin-top:8px}
 .pz-big small{display:block;font-size:clamp(16px,1.6vw,26px);font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.light .pz-lobby h1{color:var(--deep)}.light .pz-lobby .sub{color:var(--muted);opacity:1}.light .pz-big{color:var(--gold-d)}.light .pz-big small{color:var(--deep)}
+.pz-lobby .hd{display:flex;align-items:center;justify-content:center;gap:28px;width:100%;flex-wrap:wrap}
+.pz-lobby .hd .pz-big{margin:0;font-size:clamp(48px,5vw,90px)}
+.pz-cloud{position:relative;flex:1;width:100%;min-height:280px;margin-top:10px}
+.pz-cloud .w{position:absolute;white-space:nowrap;border-radius:8px;padding:.12em .42em;font-weight:700;line-height:1.25;transition:left .4s,top .4s;background:var(--gold-l);color:var(--gold-d);border:1px solid rgba(200,169,110,.45)}
+.pz-cloud .w.t0{font-size:clamp(30px,3.3vw,60px);font-weight:800}
+.pz-cloud .w.t1{font-size:clamp(22px,2.3vw,40px)}
+.pz-cloud .w.t2{font-size:clamp(18px,1.75vw,30px)}
+.pz-cloud .w.t3{font-size:clamp(14px,1.2vw,20px)}
+.pz-cloud .w.pop{animation:wpop .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wpop{0%{transform:scale(.1);opacity:0}45%{transform:scale(1.25);opacity:1;box-shadow:0 0 0 6px rgba(200,169,110,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,169,110,0)}}
 .pz-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-height:100%;overflow:hidden;align-content:flex-start}
 .pz-names span{background:rgba(255,255,255,.1);border:1px solid rgba(200,169,110,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1.3vw,22px);font-weight:700}
 .pz-names span.pop{animation:pzpop .6s cubic-bezier(.2,1.6,.4,1)}
@@ -1255,32 +1266,47 @@ views.present = code => {
     const slot = (r, k) => r ? '<div class="c p' + k + '"><div class="nm">' + esc(r.name) + '</div><div class="pt">' + r.pts + ' pts</div><div class="blk">' + k + '</div></div>' : '<div class="c p' + k + '" style="visibility:hidden"><div class="blk"></div></div>';
     return '<div class="pz-pod">' + slot(b[1], 2) + slot(b[0], 1) + slot(b[2], 3) + '</div>';
   }
-  const seenJoin = new Set(); let lobbyFirst = true;
+  const cloud = { pos: new Map(), W: 0, H: 0, first: true };
+  function nameTier(n){ let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const v = h % 12; return v < 1 ? 0 : v < 4 ? 1 : v < 7 ? 2 : 3; }
+  function placeWord(box, j, k){
+    const sp = document.createElement('span'); sp.className = 'w t' + nameTier(j.n); sp.textContent = j.n; sp.style.visibility = 'hidden'; box.appendChild(sp);
+    const w = sp.offsetWidth, h = sp.offsetHeight, W = cloud.W, H = cloud.H, pad = 7, placed = [...cloud.pos.values()].filter(v => v);
+    let spot = null;
+    for (let t = 0; t < 900 && !spot; t++) {
+      const a = t * 0.32, r = 2.2 * a, x = r * Math.cos(a) * 1.7, y = r * Math.sin(a);
+      if (Math.abs(x) + w / 2 > W / 2 - 6 || Math.abs(y) + h / 2 > H / 2 - 6) { if (r * 1.7 > W && r > H) break; continue; }
+      if (placed.every(o => Math.abs(x - o.x) * 2 >= w + o.w + pad * 2 || Math.abs(y - o.y) * 2 >= h + o.h + pad * 2)) spot = { x, y, w, h };
+    }
+    if (!spot) { sp.remove(); cloud.pos.set(k, null); return; }
+    cloud.pos.set(k, spot);
+    sp.style.left = (W / 2 + spot.x - w / 2) + 'px'; sp.style.top = (H / 2 + spot.y - h / 2) + 'px'; sp.style.visibility = '';
+    if (!cloud.first) { sp.classList.add('pop'); }
+  }
   function lobby(title, sub){
-    const st = S.stats || {}, n = st.participants || 0, list = S.joined || [];
+    const card = $('#pz-card', el); card.classList.add('light');
+    const st = S.stats || {}, n = st.participants || 0, list = (S.joined || []).slice().reverse();
     const keyOf = j => j.n + '|' + j.t;
     const sig = 'lobby:' + title + ':' + n + ':' + list.map(keyOf).join(','); if (sig === drawnSig) return; drawnSig = sig;
-    const chips = list.slice(0, 120).map(j => { const k = keyOf(j), isNew = !lobbyFirst && !seenJoin.has(k); seenJoin.add(k); return '<span' + (isNew ? ' class="pop"' : '') + '>' + esc(j.n) + '</span>'; }).join('');
-    lobbyFirst = false;
-    const more = n > list.length && list.length ? '<span style="opacity:.7">+' + (n - list.length) + ' more</span>' : '';
-    $('#pz-card', el).innerHTML = '<div class="pz-lobby"><h1>' + esc(title) + '</h1><p class="sub">' + sub + '</p><div class="pz-big">' + n + '<small>' + (n === 1 ? 'player joined' : 'players joined') + '</small></div><div class="pz-names">' + (chips || '<span style="opacity:.6">Waiting for players…</span>') + more + '</div></div>';
+    let box = card.querySelector('.pz-cloud');
+    if (!box) {
+      card.innerHTML = '<div class="pz-lobby"><div class="hd"><div><h1 class="lt"></h1><p class="sub"></p></div><div class="pz-big"><span class="nn"></span><small></small></div></div><div class="pz-cloud"></div><div class="more sub" style="font-size:16px"></div></div>';
+      box = card.querySelector('.pz-cloud'); cloud.pos.clear(); cloud.first = true;
+    }
+    card.querySelector('.lt').textContent = title; card.querySelector('.sub').innerHTML = sub;
+    card.querySelector('.nn').textContent = n; card.querySelector('.pz-big small').textContent = n === 1 ? 'player joined' : 'players joined';
+    const W = box.clientWidth, H = box.clientHeight;
+    if (Math.abs(W - cloud.W) > 30 || Math.abs(H - cloud.H) > 30) { cloud.W = W; cloud.H = H; cloud.pos.clear(); box.innerHTML = ''; }
+    const keys = new Set(list.map(keyOf));
+    for (const [k] of cloud.pos) if (!keys.has(k)) { cloud.pos.delete(k); const old = box.querySelector('[data-k="' + CSS.escape(k) + '"]'); old && old.remove(); }
+    for (const j of list) { const k = keyOf(j); if (!cloud.pos.has(k)) { placeWord(box, j, k); const last = box.lastElementChild; if (last && cloud.pos.get(k)) last.dataset.k = k; } }
+    cloud.first = false;
+    const shown = [...cloud.pos.values()].filter(v => v).length;
+    if (!list.length) box.innerHTML = '<div class="pz-center" style="height:100%"><p style="color:var(--muted)">Waiting for players…</p></div>';
+    else { const w = box.querySelector('.pz-center'); w && w.remove(); }
+    card.querySelector('.more').textContent = n > shown && shown ? '+' + (n - shown) + ' more players' : '';
   }
-  function mmss(t){ t = Math.max(0, +t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
-  const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.6"/><path d="M5 8.2l2 2 4-4.2"/></svg>';
-  const IC_T = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="5.8"/><path d="M8 6v3.2l2 1.3M6.3 1.6h3.4"/></svg>';
-  function trophy(){
-    const cols = ['#C8A96E','#364330','#E85D4A','#3B82C4','#F2C94C','#7BAE7F'], cf = [];
-    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, r = 52 + (i % 3) * 7; cf.push('<i class="cf" style="left:' + (50 + Math.cos(a) * r).toFixed(1) + '%;top:' + (46 + Math.sin(a) * r * .82).toFixed(1) + '%;background:' + cols[i % cols.length] + ';transform:rotate(' + (i * 37) + 'deg);animation-delay:' + (i % 5) * .3 + 's"></i>'); }
-    return '<div class="tro">' + cf.join('') + '<svg class="cup" viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#E9CF8F"/><stop offset=".5" stop-color="#F6DE9C"/><stop offset="1" stop-color="#C8A96E"/></linearGradient><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F2"/><stop offset="1" stop-color="#BFC2BA"/></linearGradient></defs>' +
-      '<path d="M30 22h-12c0 18 8 28 20 30M90 22h12c0 18-8 28-20 30" fill="none" stroke="#C8A96E" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M28 14h64v20c0 22-14 38-32 38S28 56 28 34z" fill="url(#tg)"/><rect x="54" y="70" width="12" height="16" fill="#C8A96E"/><path d="M40 86h40l4 12H36z" fill="#A88B52"/><rect x="34" y="98" width="52" height="8" rx="2" fill="#E9CF8F"/>' +
-      '<circle cx="60" cy="38" r="15" fill="url(#sg)" stroke="#fff" stroke-width="2"/><text x="60" y="44.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="17" fill="#5A6452">1</text></svg></div>';
-  }
-  function slidoBoard(b, fin, total){
-    if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, fin ? 10 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span><span class="pts">' + r.pts + '</span></div>').join('');
-    return '<div class="slb">' + (fin ? trophy() + '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<div style="height:8px"></div>') + '<div class="rows">' + rows + '</div></div>';
-  }
+  window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
+  if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
   function draw(){
     if (!S) return;
     const q = quizInfo(S), e = S.event, st = S.stats || {}, card = $('#pz-card', el);
