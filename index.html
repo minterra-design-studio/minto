@@ -250,6 +250,7 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .ev-card{padding:22px;cursor:pointer;transition:transform .15s}
 .ev-card:hover{transform:translateY(-2px)}
 .ev-card h3{font-size:18px;margin:10px 0 4px}
+.ev-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .stat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
 .stat-tiles .card{padding:20px}
 .stat-tiles b{display:block;font-size:30px;color:var(--forest);font-weight:800}
@@ -1002,7 +1003,30 @@ views.host = () => {
     };
     try {
       const list = await must(sb.from('events').select('code,name,event_date,created_at').eq('host', s.user.id).order('created_at', { ascending: false }));
-      $('#evlist', hb).innerHTML = list.length ? '<div class="ev-list">' + list.map(e => '<a class="card ev-card" href="#host-' + esc(e.code) + '" style="text-decoration:none"><span class="code-badge">#' + esc(e.code) + '</span><h3>' + esc(e.name) + '</h3><p class="muted" style="font-size:13px">' + (e.event_date ? esc(e.event_date) : 'Created ' + esc(new Date(e.created_at).toLocaleDateString())) + '</p></a>').join('') + '</div>' : '<div class="card empty"><b style="color:var(--forest)">No events yet</b><p>Create your first event above — it takes a few seconds.</p></div>';
+      const card = e => '<div class="card ev-card" data-open="' + esc(e.code) + '"><span class="code-badge">#' + esc(e.code) + '</span><h3>' + esc(e.name) + '</h3><p class="muted" style="font-size:13px">' + (e.event_date ? esc(e.event_date) : 'Created ' + esc(new Date(e.created_at).toLocaleDateString())) + '</p>' +
+        '<div class="ev-acts"><a class="btn btn-green btn-sm" href="#host-' + esc(e.code) + '">Open</a><button class="btn btn-ghost btn-sm" data-ev-edit="' + esc(e.code) + '">Edit</button><button class="btn btn-ghost btn-sm" data-ev-del="' + esc(e.code) + '" style="color:var(--bad)">Delete</button></div></div>';
+      const editCard = e => '<div class="card ev-card" style="cursor:default"><span class="code-badge">#' + esc(e.code) + '</span><label class="lbl" for="ee-n">Event name</label><input id="ee-n" maxlength="80" value="' + esc(e.name) + '"><label class="lbl" for="ee-d">Date</label><input id="ee-d" type="date" value="' + esc(e.event_date || '') + '"><div class="ev-acts"><button class="btn btn-gold btn-sm" data-ev-save="' + esc(e.code) + '">Save</button><button class="btn btn-ghost btn-sm" data-ev-cancel>Cancel</button></div></div>';
+      let editing = null;
+      const paint = () => { $('#evlist', hb).innerHTML = list.length ? '<div class="ev-list">' + list.map(e => e.code === editing ? editCard(e) : card(e)).join('') + '</div>' : '<div class="card empty"><b style="color:var(--forest)">No events yet</b><p>Create your first event above — it takes a few seconds.</p></div>'; if (editing) { const i = $('#ee-n', hb); i && i.focus(); } };
+      paint();
+      $('#evlist', hb).onclick = async ev => {
+        const t = ev.target.closest('button, a'); const c = ev.target.closest('[data-open]');
+        if (!t) { if (c && !editing) go('#host-' + c.dataset.open); return; }
+        if (t.dataset.evEdit) { ev.preventDefault(); editing = t.dataset.evEdit; paint(); return; }
+        if (t.hasAttribute('data-ev-cancel')) { editing = null; paint(); return; }
+        if (t.dataset.evSave) {
+          const name = $('#ee-n', hb).value.trim(); if (!name) return toast('Give your event a name');
+          const d = $('#ee-d', hb).value || null;
+          try { await must(sb.from('events').update({ name, event_date: d }).eq('code', t.dataset.evSave)); const e = list.find(x => x.code === t.dataset.evSave); e.name = name; e.event_date = d; editing = null; paint(); toast('Event updated'); }
+          catch(err) { toast(errMsg(err)); }
+          return;
+        }
+        if (t.dataset.evDel) {
+          if (t.dataset.armed !== '1') { t.dataset.armed = '1'; t.textContent = 'Click again to delete'; toast('This deletes the event with all its questions, answers and players. It cannot be undone.'); setTimeout(() => { if (t.isConnected) { t.dataset.armed = ''; t.textContent = 'Delete'; } }, 5000); return; }
+          try { await must(sb.from('events').delete().eq('code', t.dataset.evDel)); list.splice(list.findIndex(x => x.code === t.dataset.evDel), 1); paint(); toast('Event deleted'); }
+          catch(err) { toast(errMsg(err)); }
+        }
+      };
     } catch(err) { $('#evlist', hb).innerHTML = '<div class="card empty">' + esc(errMsg(err)) + '</div>'; }
   }
   function loginForm(){
@@ -1063,6 +1087,7 @@ views.hostEvent = code => {
     if (a === 'qreset') { if (!confirmInline(b)) return; act(() => must(sb.rpc('quiz_control', { p_code: code, p_action: 'reset' })), 'Reset — all answers cleared'); }
     if (a === 'results' && p) act(() => must(sb.from('polls').update({ show_results: !p.show_results }).eq('id', id)));
     if (a === 'reveal' && p) act(() => !p.reveal && H.event.active === id ? must(sb.rpc('quiz_control', { p_code: code, p_action: 'reveal' })) : must(sb.from('polls').update({ reveal: !p.reveal }).eq('id', id)));
+    if (a === 'edit' && p) { openModal(p); return; }
     if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions, time_limit: p.time_limit || 20, show_board: p.show_board !== false })), 'Duplicated'); }
     if ((a === 'up' || a === 'down') && p) {
       const ps = H.polls, i = ps.indexOf(p), j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ps.length) return;
@@ -1081,12 +1106,12 @@ views.hostEvent = code => {
   });
   function confirmInline(b){ if (b.dataset.armed) return true; b.dataset.armed = '1'; const t = b.textContent; b.textContent = 'Click again to confirm'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t; } }, 3000); return false; }
 
-  function openModal(){
-    let type = 'choice';
+  function openModal(editP){
+    let type = editP ? editP.type : 'choice';
     const host = $('#ad-modal', el);
-    host.innerHTML = '<div class="modal-bg"><div class="card modal"><button class="x-btn" style="position:absolute;right:14px;top:14px" id="m-x" aria-label="Close">×</button><h3>New interaction</h3><p class="muted" style="font-size:14px">Choose a type, then write your question.</p>' +
+    host.innerHTML = '<div class="modal-bg"><div class="card modal"><button class="x-btn" style="position:absolute;right:14px;top:14px" id="m-x" aria-label="Close">×</button><h3>' + (editP ? 'Edit interaction' : 'New interaction') + '</h3><p class="muted" style="font-size:14px">' + (editP ? (((H.results[editP.id] || {}).n || 0) ? '⚠ This already has answers. Changing options may mix up its results — use “Reset all answers” after editing if needed.' : 'Change anything, then save.') : 'Choose a type, then write your question.') + '</p>' +
       '<div class="type-grid">' + Object.entries(TYPES).map(([k,t]) => '<button class="type-card' + (k === type ? ' on' : '') + '" data-ty="' + k + '">' + I[k] + '<b>' + t.name + '</b><span>' + t.desc + '</span></button>').join('') + '</div>' +
-      '<div id="m-body"></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn btn-ghost" id="m-cancel">Cancel</button><button class="btn btn-gold" id="m-save">Create</button></div></div></div>';
+      '<div id="m-body"></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn btn-ghost" id="m-cancel">Cancel</button><button class="btn btn-gold" id="m-save">' + (editP ? 'Save changes' : 'Create') + '</button></div></div></div>';
     const close = () => { host.innerHTML = ''; };
     $('#m-x', host).onclick = close; $('#m-cancel', host).onclick = close;
     $('.modal-bg', host).onclick = e => { if (e.target.classList.contains('modal-bg')) close(); };
@@ -1115,6 +1140,18 @@ views.hostEvent = code => {
       setTimeout(() => $('#m-title', b).focus(), 30);
     }
     body();
+    if (editP) {
+      const b = $('#m-body', host); $('#m-title', b).value = editP.title || '';
+      if (type === 'choice' || type === 'quiz') {
+        const o = editP.options || [];
+        while ($$('.m-opt', b).length < o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz'));
+        $$('.m-opt', b).forEach((x,i) => x.value = o[i] || '');
+        if (type === 'quiz') { const r = $$('input[name=corr]', b)[editP.correct || 0]; if (r) r.checked = true; const tl = $('#m-tl', b); if (tl) tl.value = String(editP.time_limit || 20); const sbx = $('#m-sb', b); if (sbx) sbx.checked = editP.show_board !== false; }
+      }
+      if (type === 'wordcloud' && editP.max_words) $('#m-mw', b).value = String(editP.max_words);
+      if (type === 'survey') { const qs = editP.questions || []; $('#m-sqs', b).innerHTML = qs.map(() => sqRow()).join('') || sqRow();
+        $$('.sq', b).forEach((sq,i) => { const q = qs[i]; if (!q) return; $('.sq-q', sq).value = q.q; $('.sq-k', sq).value = q.kind; $('.sq-o', sq).value = (q.options || []).join(', '); $('.sq-o', sq).classList.toggle('hidden', q.kind !== 'choice'); }); }
+    }
     $('#m-save', host).onclick = async () => {
       const b = $('#m-body', host);
       const title = $('#m-title', b).value.trim(); if (!title) return toast('Write your question');
@@ -1133,7 +1170,12 @@ views.hostEvent = code => {
         if (p.questions.some(q => q.kind === 'choice' && q.options.length < 2)) return toast('Choice questions need 2+ comma-separated options');
       }
       const sv = $('#m-save', host); sv.disabled = true;
-      try { await must(sb.from('polls').insert(p)); selId = p.id; close(); toast('Interaction created'); loop && loop.now(); }
+      try {
+        if (editP) { const u = { type: p.type, title: p.title, options: p.options || null, correct: p.type === 'quiz' ? p.correct : null, max_words: p.max_words || editP.max_words, questions: p.questions || null, time_limit: p.time_limit || editP.time_limit || 20, show_board: p.type === 'quiz' ? p.show_board : true };
+          await must(sb.from('polls').update(u).eq('id', editP.id)); selId = editP.id; close(); toast('Saved'); }
+        else { await must(sb.from('polls').insert(p)); selId = p.id; close(); toast('Interaction created'); }
+        loop && loop.now();
+      }
       catch(e) { toast(errMsg(e)); sv.disabled = false; }
     };
   }
@@ -1178,7 +1220,7 @@ views.hostEvent = code => {
       rp.innerHTML = '<div class="res-head"><div><span class="tag gold">' + TYPES[p.type].name + '</span>' + (live ? ' <span class="tag" style="background:#FBE3E1;color:#B5413B"><span class="live-dot"></span>Live</span>' : '') + '<h3 style="margin-top:8px">' + esc(p.title) + '</h3></div><div class="act-row">' +
         (live ? '<button class="btn btn-ghost btn-sm" data-act="stop" data-id="' + esc(p.id) + '">■ Stop</button>' : '<button class="btn btn-green btn-sm" data-act="launch" data-id="' + esc(p.id) + '">▶ Launch</button>') +
         (p.type === 'quiz' ? '<button class="btn btn-gold btn-sm" data-act="reveal" data-id="' + esc(p.id) + '">' + (p.reveal ? 'Hide answer' : 'Reveal answer') + '</button>' : '<button class="btn btn-ghost btn-sm" data-act="results" data-id="' + esc(p.id) + '">' + (p.show_results === false ? 'Show results to audience' : 'Hide results from audience') + '</button>') +
-        '<button class="btn btn-ghost btn-sm" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button><button class="btn btn-ghost btn-sm" data-act="delete" data-id="' + esc(p.id) + '" style="color:var(--bad)">Delete</button></div></div>' + resultsHTML(p, H.results[p.id], { host: true }) +
+        '<button class="btn btn-ghost btn-sm" data-act="edit" data-id="' + esc(p.id) + '">Edit</button><button class="btn btn-ghost btn-sm" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button><button class="btn btn-ghost btn-sm" data-act="delete" data-id="' + esc(p.id) + '" style="color:var(--bad)">Delete</button></div></div>' + resultsHTML(p, H.results[p.id], { host: true }) +
         (p.type === 'quiz' ? '<h4 style="margin:24px 0 10px">Quiz leaderboard</h4>' + boardHTML(H.board) : '');
     }
     const qn = ps.filter(x => x.type === 'quiz').length, vn = ps.length - qn, phN = { lobby: 'Waiting for players', question: 'Question open', results: 'Showing results', reveal: 'Answer revealed', leaderboard: 'Leaderboard', final: 'Final results' };
