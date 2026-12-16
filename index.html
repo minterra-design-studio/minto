@@ -326,6 +326,17 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-cloud .w.t3{font-size:clamp(14px,1.2vw,20px)}
 .pz-cloud .w.pop{animation:wpop .9s cubic-bezier(.2,1.6,.4,1)}
 @keyframes wpop{0%{transform:scale(.1);opacity:0}45%{transform:scale(1.25);opacity:1;box-shadow:0 0 0 6px rgba(200,169,110,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,169,110,0)}}
+.set-box{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.set-h{background:var(--sage);padding:10px 14px;font-weight:800;color:var(--forest);font-size:14px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--deep)}
+.set-row select{width:auto;min-width:210px;margin:0}
+.set-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.set-sw b{display:block;font-size:14px;color:var(--deep)}.set-sw small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.set-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.set-sw i{flex:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:.2s}
+.set-sw i:after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.set-sw input:checked+i{background:var(--forest)}.set-sw input:checked+i:after{left:21px}
+.set-sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
 .chk-row{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sage);font-size:14px;line-height:1.45;cursor:pointer}
 .chk-row input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--forest)}
 .poll-row .ord{display:flex;flex-direction:column;align-items:center;gap:0;margin-right:4px;font-size:13px;color:var(--muted)}
@@ -850,6 +861,7 @@ views.e = code => {
   async function submitQuiz(p, i){
     if (p.type === 'quiz' && remainingSec(S, p) <= 0) return toast('Time is up');
     if (my.answers[p.id] === i && !sendingQuiz) return;
+    if (p.allow_change === false && my.answers[p.id] !== undefined) return toast('Your answer is locked in');
     my.answers[p.id] = i; render();
     if (sendingQuiz) { pendingQuiz = { p, i }; return; }
     sendQuiz(p, i);
@@ -883,16 +895,17 @@ views.e = code => {
       h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Keep your eyes on the big screen. For quiz questions: correct + fastest wins — you can change your answer until the timer ends.</div>';
     } else if (vote && p && (ph === 'question' || ph === 'results')) {
       const open = ph === 'question';
-      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (mine === i ? ' mine' : (mine !== undefined ? ' dim' : '')) + '" data-qz="' + i + '"' + (open ? '' : ' disabled') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
+      const lockedV = p.allow_change === false && mine !== undefined;
+      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (mine === i ? ' mine' : (mine !== undefined ? ' dim' : '')) + '" data-qz="' + i + '"' + (open && !lockedV ? '' : ' disabled') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
       h += top + '<h2>' + esc(p.title) + '</h2>' + (open || mine === undefined ? '<div class="qz-opts">' + opts + '</div>' : '');
-      if (open) h += mine !== undefined ? '<div class="qz-msg">✓ You voted ' + LETTERS[mine] + ' — tap another option to change your vote</div>' : '<div class="qz-msg">Tap an option to vote</div>';
+      if (open) h += mine !== undefined ? '<div class="qz-msg">✓ You voted ' + LETTERS[mine] + (lockedV ? ' — your vote is locked in' : ' — tap another option to change your vote') + '</div>' : '<div class="qz-msg">Tap an option to vote</div>';
       else h += '<div class="qz-msg">' + (mine !== undefined ? '✓ You voted ' + LETTERS[mine] + ' · ' : '') + 'Voting closed</div>';
       if ((mine !== undefined || !open) && p.show_results !== false && vr) h += '<div class="card" style="padding:16px;margin-top:14px;text-align:left">' + resultsHTML(p, vr) + '</div>';
     } else if (ph === 'question' && p) {
-      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (expired ? (mine === i ? ' mine' : ' dim') : (mine === i ? ' mine' : (mine !== undefined ? ' dim' : ''))) + '" data-qz="' + i + '"' + (expired ? ' disabled' : '') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
+      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (expired ? (mine === i ? ' mine' : ' dim') : (mine === i ? ' mine' : (mine !== undefined ? ' dim' : ''))) + '" data-qz="' + i + '"' + (expired || (p.allow_change === false && mine !== undefined) ? ' disabled' : '') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
       h += top + '<div class="qz-timer" id="qz-t">' + Math.max(0, Math.ceil(remainingSec(S, p))) + '</div><h2>' + esc(p.title) + '</h2><div class="qz-opts">' + opts + '</div>';
       if (expired) h += mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + '</div>' : '<div class="qz-msg bad">Time’s up!</div>';
-      else if (mine !== undefined) h += '<div class="qz-msg">✓ Answer ' + LETTERS[mine] + ' saved — you can change it until time runs out</div>';
+      else if (mine !== undefined) h += '<div class="qz-msg">✓ Answer ' + LETTERS[mine] + (p.allow_change === false ? ' locked in' : ' saved — you can change it until time runs out') + '</div>';
       else h += '<div class="qz-msg">Tap an answer. Correct + fastest wins!</div>';
     } else if (ph === 'results' && p) {
       h += top + '<h2>' + esc(p.title) + '</h2>' + (mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + ' — waiting for the correct answer…</div>' : '<div class="qz-msg bad">You didn’t answer this one.</div>');
@@ -1088,7 +1101,7 @@ views.hostEvent = code => {
     if (a === 'results' && p) act(() => must(sb.from('polls').update({ show_results: !p.show_results }).eq('id', id)));
     if (a === 'reveal' && p) act(() => !p.reveal && H.event.active === id ? must(sb.rpc('quiz_control', { p_code: code, p_action: 'reveal' })) : must(sb.from('polls').update({ reveal: !p.reveal }).eq('id', id)));
     if (a === 'edit' && p) { openModal(p); return; }
-    if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions, time_limit: p.time_limit || 20, show_board: p.show_board !== false })), 'Duplicated'); }
+    if (a === 'dup' && p) { const nid = crypto.randomUUID(); selId = nid; act(() => must(sb.from('polls').insert({ id: nid, event: code, type: p.type, title: (p.title + ' (copy)').slice(0, 200), options: p.options, correct: p.correct, max_words: p.max_words, questions: p.questions, time_limit: p.time_limit || 20, show_board: !!p.show_board, allow_change: p.allow_change !== false, show_results: p.show_results !== false, points_mult: p.points_mult == null ? 1 : p.points_mult })), 'Duplicated'); }
     if ((a === 'up' || a === 'down') && p) {
       const ps = H.polls, i = ps.indexOf(p), j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ps.length) return;
       const o = ps[j], pa = p.position || i + 1, pb = o.position || j + 1;
@@ -1118,15 +1131,23 @@ views.hostEvent = code => {
     $$('[data-ty]', host).forEach(b => b.onclick = () => { type = b.dataset.ty; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x === b)); body(); });
     function optRow(i, quiz){ return '<div class="opt-edit">' + (quiz ? '<input type="radio" name="corr" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' title="Correct answer">' : '') + '<input class="m-opt" maxlength="120" placeholder="Option ' + (i+1) + '"><button class="x-btn" data-rm aria-label="Remove">×</button></div>'; }
     function sqRow(){ return '<div class="sq"><div class="r"><input class="sq-q" maxlength="200" placeholder="Question"><select class="sq-k"><option value="rating">Rating 1–5</option><option value="choice">Multiple choice</option><option value="text">Text answer</option></select><button class="x-btn" data-rmq aria-label="Remove">×</button></div><input class="sq-o hidden" maxlength="300" placeholder="Options, separated by commas"></div>'; }
+    function sw(id, t, d, on){ return '<label class="set-sw"><span><b>' + t + '</b><small>' + d + '</small></span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></label>'; }
     function body(){
       const b = $('#m-body', host);
       let h = '<label class="lbl" for="m-title">' + (type === 'survey' ? 'Survey title' : 'Question') + '</label><input id="m-title" maxlength="200" placeholder="' + ({choice:'What would you like to discuss next?', quiz:'Which planet is closest to the sun?', wordcloud:'Describe today in one word', rating:'How would you rate this session?', open:'What’s one thing you’ll try after today?', survey:'Session feedback'})[type] + '">';
       if (type === 'choice' || type === 'quiz') h += '<label class="chk-row"><input type="checkbox" id="m-isq"' + (type === 'quiz' ? ' checked' : '') + '><span><b>Has a correct answer</b> — quiz question with timer &amp; points. Leave unticked for a vote (people pick, screen shows %).</span></label>';
       if (type === 'choice' || type === 'quiz') h += '<label class="lbl">Options' + (type === 'quiz' ? ' — tick the circle next to the correct answer' : '') + '</label><div id="m-opts">' + [0,1,2].map(i => optRow(i, type === 'quiz')).join('') + '</div><button class="linkbtn" id="m-addopt" style="font-size:14px">+ Add option</button>';
-      if (type === 'quiz') h += '<label class="lbl" for="m-tl">Timer</label><select id="m-tl">' + [10,15,20,30,45,60].map(t => '<option value="' + t + '"' + (t === 20 ? ' selected' : '') + '>' + t + ' seconds</option>').join('') + '</select>' +
-        '<label class="chk-row"><input type="checkbox" id="m-sb" checked><span><b>Show leaderboard after this question</b> — untick to go straight to the next question.</span></label>';
+
       if (type === 'wordcloud') h += '<label class="lbl" for="m-mw">Words per participant</label><select id="m-mw"><option>1</option><option selected>2</option><option>3</option></select>';
       if (type === 'survey') h += '<label class="lbl">Questions</label><div id="m-sqs">' + sqRow() + sqRow() + '</div><button class="linkbtn" id="m-addq" style="font-size:14px">+ Add question</button>';
+      // ---- settings
+      h += '<div class="set-box"><div class="set-h">⚙ Settings</div>';
+      if (type === 'quiz') h += '<div class="set-row"><label for="m-tl">⏱ Timer</label><select id="m-tl">' + [10,15,20,30,45,60,90,120].map(t => '<option value="' + t + '"' + (t === 20 ? ' selected' : '') + '>' + t + ' seconds</option>').join('') + '</select></div>' +
+        '<div class="set-row"><label for="m-pt">⭐ Points</label><select id="m-pt"><option value="1" selected>Standard (up to 1000)</option><option value="2">Double points (up to 2000)</option><option value="0">No points (just for fun)</option></select></div>';
+      h += sw('m-sb', '🏆 Show leaderboard after this question', type === 'quiz' ? 'Shows the ranking before moving on.' : 'Shows the quiz ranking so far before moving on.', type === 'quiz');
+      if (type === 'choice' || type === 'quiz') h += sw('m-ac', '🔁 Let people change their answer', type === 'quiz' ? 'Until the timer ends. Off = first tap is final.' : 'Until you close the vote. Off = first tap is final.', true);
+      if (type !== 'quiz') h += sw('m-sr', '📊 Show live results while voting', 'Off = % stay hidden until you close the vote.', true);
+      h += '</div>';
       b.innerHTML = h;
       const ao = $('#m-addopt', b); if (ao) ao.onclick = () => { const n = $$('.m-opt', b).length; if (n >= 8) return toast('Up to 8 options'); $('#m-opts', b).insertAdjacentHTML('beforeend', optRow(n, type === 'quiz')); };
       const aq = $('#m-addq', b); if (aq) aq.onclick = () => { if ($$('.sq', b).length >= 10) return toast('Up to 10 questions'); $('#m-sqs', b).insertAdjacentHTML('beforeend', sqRow()); };
@@ -1135,7 +1156,7 @@ views.hostEvent = code => {
         if (e.target.matches('[data-rmq]')) { if ($$('.sq', b).length <= 1) return; e.target.closest('.sq').remove(); }
       };
       b.onchange = e => {
-        if (e.target.id === 'm-isq') { const keep = { t: $('#m-title', b).value, o: $$('.m-opt', b).map(x => x.value) }; type = e.target.checked ? 'quiz' : 'choice'; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x.dataset.ty === type)); body(); $('#m-title', b).value = keep.t; while ($$('.m-opt', b).length < keep.o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz')); $$('.m-opt', b).forEach((x,i) => x.value = keep.o[i] || ''); return; }
+        if (e.target.id === 'm-isq') { const keep = { t: $('#m-title', b).value, o: $$('.m-opt', b).map(x => x.value), ac: $('#m-ac', b) ? $('#m-ac', b).checked : true }; type = e.target.checked ? 'quiz' : 'choice'; $$('[data-ty]', host).forEach(x => x.classList.toggle('on', x.dataset.ty === type)); body(); $('#m-title', b).value = keep.t; while ($$('.m-opt', b).length < keep.o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz')); $$('.m-opt', b).forEach((x,i) => x.value = keep.o[i] || ''); if ($('#m-ac', b)) $('#m-ac', b).checked = keep.ac; return; }
         if (e.target.matches('.sq-k')) e.target.closest('.sq').querySelector('.sq-o').classList.toggle('hidden', e.target.value !== 'choice'); };
       setTimeout(() => $('#m-title', b).focus(), 30);
     }
@@ -1146,8 +1167,11 @@ views.hostEvent = code => {
         const o = editP.options || [];
         while ($$('.m-opt', b).length < o.length) $('#m-opts', b).insertAdjacentHTML('beforeend', optRow($$('.m-opt', b).length, type === 'quiz'));
         $$('.m-opt', b).forEach((x,i) => x.value = o[i] || '');
-        if (type === 'quiz') { const r = $$('input[name=corr]', b)[editP.correct || 0]; if (r) r.checked = true; const tl = $('#m-tl', b); if (tl) tl.value = String(editP.time_limit || 20); const sbx = $('#m-sb', b); if (sbx) sbx.checked = editP.show_board !== false; }
+        if (type === 'quiz') { const r = $$('input[name=corr]', b)[editP.correct || 0]; if (r) r.checked = true; const tl = $('#m-tl', b); if (tl) tl.value = String(editP.time_limit || 20); const pt = $('#m-pt', b); if (pt) pt.value = String(editP.points_mult == null ? 1 : editP.points_mult); }
       }
+      const sbx = $('#m-sb', b); if (sbx) sbx.checked = !!editP.show_board;
+      const acx = $('#m-ac', b); if (acx) acx.checked = editP.allow_change !== false;
+      const srx = $('#m-sr', b); if (srx) srx.checked = editP.show_results !== false;
       if (type === 'wordcloud' && editP.max_words) $('#m-mw', b).value = String(editP.max_words);
       if (type === 'survey') { const qs = editP.questions || []; $('#m-sqs', b).innerHTML = qs.map(() => sqRow()).join('') || sqRow();
         $$('.sq', b).forEach((sq,i) => { const q = qs[i]; if (!q) return; $('.sq-q', sq).value = q.q; $('.sq-k', sq).value = q.kind; $('.sq-o', sq).value = (q.options || []).join(', '); $('.sq-o', sq).classList.toggle('hidden', q.kind !== 'choice'); }); }
@@ -1162,7 +1186,10 @@ views.hostEvent = code => {
         p.options = kept.map(r => r.v);
         if (type === 'quiz') { const ci = kept.findIndex(r => r.c); if (ci < 0) return toast('Select the correct answer'); p.correct = ci; }
       }
-      if (type === 'quiz') { p.time_limit = +$('#m-tl', b).value; p.show_board = $('#m-sb', b).checked; }
+      if (type === 'quiz') { p.time_limit = +$('#m-tl', b).value; p.points_mult = +$('#m-pt', b).value; }
+      p.show_board = $('#m-sb', b).checked;
+      p.allow_change = $('#m-ac', b) ? $('#m-ac', b).checked : true;
+      p.show_results = $('#m-sr', b) ? $('#m-sr', b).checked : true;
       if (type === 'wordcloud') p.max_words = +$('#m-mw', b).value;
       if (type === 'survey') {
         p.questions = $$('.sq', b).map(s => ({ q: $('.sq-q', s).value.trim(), kind: $('.sq-k', s).value, options: $('.sq-o', s).value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 8) })).filter(q => q.q);
@@ -1171,7 +1198,7 @@ views.hostEvent = code => {
       }
       const sv = $('#m-save', host); sv.disabled = true;
       try {
-        if (editP) { const u = { type: p.type, title: p.title, options: p.options || null, correct: p.type === 'quiz' ? p.correct : null, max_words: p.max_words || editP.max_words, questions: p.questions || null, time_limit: p.time_limit || editP.time_limit || 20, show_board: p.type === 'quiz' ? p.show_board : true };
+        if (editP) { const u = { type: p.type, title: p.title, options: p.options || null, correct: p.type === 'quiz' ? p.correct : null, max_words: p.max_words || editP.max_words, questions: p.questions || null, time_limit: p.time_limit || editP.time_limit || 20, show_board: p.show_board, allow_change: p.allow_change, show_results: p.show_results, points_mult: p.type === 'quiz' ? p.points_mult : 1 };
           await must(sb.from('polls').update(u).eq('id', editP.id)); selId = editP.id; close(); toast('Saved'); }
         else { await must(sb.from('polls').insert(p)); selId = p.id; close(); toast('Interaction created'); }
         loop && loop.now();
@@ -1209,7 +1236,7 @@ views.hostEvent = code => {
     if (!selId || !ps.find(p => p.id === selId)) selId = e.active || (ps[0] && ps[0].id) || null;
     $('#ad-list', el).innerHTML = ps.length ? ps.map((p, i) => {
       const n = (H.results[p.id] || {}).n || 0, live = e.active === p.id;
-      const kind = p.type === 'quiz' ? 'Quiz · ' + (p.time_limit || 20) + ' sec' + (p.show_board !== false ? ' · 🏆 leaderboard' : '') : p.type === 'choice' ? 'Vote' : TYPES[p.type].name;
+      const kind = (p.type === 'quiz' ? 'Quiz · ' + (p.time_limit || 20) + ' sec' + (p.points_mult === 2 ? ' · 2× points' : p.points_mult === 0 ? ' · no points' : '') : p.type === 'choice' ? 'Vote' : TYPES[p.type].name) + (p.show_board ? ' · 🏆' : '') + (p.allow_change === false ? ' · 🔒' : '');
       return '<div class="poll-row' + (p.id === selId ? ' sel' : '') + (live ? ' active' : '') + '" data-sel="' + esc(p.id) + '"><div class="ord"><button class="x-btn" data-act="up" data-id="' + esc(p.id) + '" title="Move up"' + (i === 0 ? ' disabled' : '') + '>▲</button><b>' + (i + 1) + '</b><button class="x-btn" data-act="down" data-id="' + esc(p.id) + '" title="Move down"' + (i === ps.length - 1 ? ' disabled' : '') + '>▼</button></div><div class="ic">' + I[p.type] + '</div><div class="nm"><b>' + esc(p.title) + '</b><span>' + (live ? '<span class="live-dot"></span>Live · ' : '') + kind + ' · ' + n + ' response' + (n === 1 ? '' : 's') + '</span></div>' +
         (live ? '<button class="btn btn-ghost btn-sm" data-act="stop" data-id="' + esc(p.id) + '">Stop</button>' : '<button class="btn btn-green btn-sm" data-act="launch" data-id="' + esc(p.id) + '">Launch</button>') + '</div>';
     }).join('') : '<div class="card empty" style="padding:30px 16px">No interactions yet.<br>Create a poll, quiz or survey to get started.</div>';
@@ -1298,8 +1325,8 @@ views.present = code => {
     if (!ph) return ctl('lobby');
     if (ph === 'lobby') return ctl('question', q.ids[0]);
     if (ph === 'question') return ctl('results');
-    if (ph === 'results') return q.isQuiz ? ctl('reveal') : advance();
-    if (ph === 'reveal') return q.p && q.p.show_board !== false ? ctl('leaderboard') : advance();
+    if (ph === 'results') return q.isQuiz ? ctl('reveal') : (q.p && q.p.show_board ? ctl('leaderboard') : advance());
+    if (ph === 'reveal') return q.p && q.p.show_board ? ctl('leaderboard') : advance();
     if (ph === 'leaderboard') return advance();
   }
   function prev(){
@@ -1381,7 +1408,7 @@ views.present = code => {
     $('#pz-lbl', el).textContent = e.name || 'Quiz';
     const ph = q.phase;
     const nb = $('[data-c=next]', el), pb = $('[data-c=prev]', el);
-    if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz) || (ph === 'reveal' && q.p && q.p.show_board === false))) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
+    if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz && !(q.p && q.p.show_board)) || (ph === 'reveal' && q.p && !q.p.show_board))) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
     if (pb) pb.disabled = !ph || ph === 'lobby' || q.idx < 0;
     const answered = q.p && S.results && S.results[q.p.id] ? S.results[q.p.id].n || 0 : 0;
     // ----- quiz phases -----
