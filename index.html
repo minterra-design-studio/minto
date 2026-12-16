@@ -372,7 +372,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-lb .pt{margin-left:auto;font-weight:800;color:var(--gold)}
 .pz-card.light{background:var(--bg);border-color:transparent;color:var(--deep)}
 .slb{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 48px 32px;overflow:hidden}
-.slb .tro{position:relative;width:clamp(120px,13vw,200px);height:clamp(120px,13vw,200px);margin-bottom:6px}
+.slb .tro{position:relative;width:clamp(110px,11vw,180px);height:clamp(110px,11vw,180px);margin-bottom:6px}
 .slb .tro svg.cup{position:relative;z-index:2;width:100%;height:100%;animation:troIn .8s cubic-bezier(.2,1.5,.4,1)}
 .slb .cf{position:absolute;width:9px;height:4px;border-radius:2px;z-index:1;animation:cf 2.6s ease-in-out infinite alternate}
 @keyframes troIn{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
@@ -1397,6 +1397,22 @@ views.present = code => {
     if (!list.length) box.innerHTML = '<div class="pz-center" style="height:100%"><p style="color:var(--muted)">Waiting for players…</p></div>';
     else { const w = box.querySelector('.pz-center'); w && w.remove(); }
     card.querySelector('.more').textContent = n > shown && shown ? '+' + (n - shown) + ' more players' : '';
+  }
+  function mmss(t){ t = Math.max(0, +t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.6"/><path d="M5 8.2l2 2 4-4.2"/></svg>';
+  const IC_T = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="5.8"/><path d="M8 6v3.2l2 1.3M6.3 1.6h3.4"/></svg>';
+  function trophy(){
+    const cols = ['#C8A96E','#364330','#E85D4A','#3B82C4','#F2C94C','#7BAE7F'], cf = [];
+    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, r = 52 + (i % 3) * 7; cf.push('<i class="cf" style="left:' + (50 + Math.cos(a) * r).toFixed(1) + '%;top:' + (46 + Math.sin(a) * r * .82).toFixed(1) + '%;background:' + cols[i % cols.length] + ';transform:rotate(' + (i * 37) + 'deg);animation-delay:' + (i % 5) * .3 + 's"></i>'); }
+    return '<div class="tro">' + cf.join('') + '<svg class="cup" viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#E9CF8F"/><stop offset=".5" stop-color="#F6DE9C"/><stop offset="1" stop-color="#C8A96E"/></linearGradient><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F2"/><stop offset="1" stop-color="#BFC2BA"/></linearGradient></defs>' +
+      '<path d="M30 22h-12c0 18 8 28 20 30M90 22h12c0 18-8 28-20 30" fill="none" stroke="#C8A96E" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M28 14h64v20c0 22-14 38-32 38S28 56 28 34z" fill="url(#tg)"/><rect x="54" y="70" width="12" height="16" fill="#C8A96E"/><path d="M40 86h40l4 12H36z" fill="#A88B52"/><rect x="34" y="98" width="52" height="8" rx="2" fill="#E9CF8F"/>' +
+      '<circle cx="60" cy="38" r="15" fill="url(#sg)" stroke="#fff" stroke-width="2"/><text x="60" y="44.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="17" fill="#5A6452">1</text></svg></div>';
+  }
+  function slidoBoard(b, fin, total){
+    if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
+    const rows = b.slice(0, fin ? 5 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span><span class="pts">' + r.pts + '</span></div>').join('');
+    return '<div class="slb">' + (fin ? trophy() + '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<div style="height:8px"></div>') + '<div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
   if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
