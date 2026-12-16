@@ -343,6 +343,22 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-lb .rk{width:1.8em;height:1.8em;flex:none;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em}
 .pz-lb .r:nth-child(1) .rk{background:var(--gold);color:var(--deep)}.pz-lb .r:nth-child(2) .rk{background:#D9D9D9;color:#222}.pz-lb .r:nth-child(3) .rk{background:#C98B5A;color:#221}
 .pz-lb .pt{margin-left:auto;font-weight:800;color:var(--gold)}
+.pz-card.light{background:var(--bg);border-color:transparent;color:var(--deep)}
+.slb{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 48px 32px;overflow:hidden}
+.slb .tro{position:relative;width:clamp(120px,13vw,200px);height:clamp(120px,13vw,200px);margin-bottom:6px}
+.slb .tro svg.cup{position:relative;z-index:2;width:100%;height:100%;animation:troIn .8s cubic-bezier(.2,1.5,.4,1)}
+.slb .cf{position:absolute;width:9px;height:4px;border-radius:2px;z-index:1;animation:cf 2.6s ease-in-out infinite alternate}
+@keyframes troIn{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes cf{0%{transform:translateY(-6px) rotate(0)}100%{transform:translateY(8px) rotate(160deg)}}
+.slb h1{color:var(--deep);font-size:clamp(28px,3vw,52px);font-weight:800;text-align:center;margin:4px 0 22px}
+.slb .rows{width:100%;display:grid;gap:10px}
+.slb .row{display:grid;grid-template-columns:4.2em 1fr 6.5em 6.5em 6.5em;align-items:center;background:var(--sage);color:var(--deep);border-radius:10px;padding:12px 22px;font-size:clamp(16px,1.6vw,26px);animation:rowIn .45s ease both}
+.slb .row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slb .row .c{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--muted);font-weight:600}
+.slb .row .c svg{width:.9em;height:.9em}
+.slb .row .pts{text-align:right;font-weight:800;color:var(--gold-d)}
+.slb .row.top{background:var(--forest);color:#fff}.slb .row.top .c{color:#fff}.slb .row.top .pts{color:var(--gold)}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pz-pod{display:flex;align-items:flex-end;justify-content:center;gap:24px;padding:30px 20px 10px}
 .pz-pod .c{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(26%,240px)}
 .pz-pod .nm{font-size:clamp(18px,1.8vw,30px);font-weight:700;text-align:center;word-break:break-word}
@@ -814,13 +830,23 @@ views.e = code => {
     if (myStat[key] !== undefined) return; myStat[key] = null;
     setTimeout(async () => { try { myStat[key] = await must(sb.rpc('my_quiz_status', { p_code: code })); } catch(e) { delete myStat[key]; } render(); }, Math.random() * 1500);
   }
+  let pendingQuiz = null; const lastSent = {};
   async function submitQuiz(p, i){
-    if (sendingQuiz || my.answers[p.id] !== undefined) return;
     if (remainingSec(S, p) <= 0) return toast('Time is up');
-    sendingQuiz = true; my.answers[p.id] = i; render();
-    try { await must(sb.from('responses').insert({ poll: p.id, value: i })); }
-    catch(e) { if (!/duplicate|unique/i.test(errMsg(e))) { delete my.answers[p.id]; toast(errMsg(e)); render(); } }
-    finally { sendingQuiz = false; }
+    if (my.answers[p.id] === i && !sendingQuiz) return;
+    my.answers[p.id] = i; render();
+    if (sendingQuiz) { pendingQuiz = { p, i }; return; }
+    sendQuiz(p, i);
+  }
+  async function sendQuiz(p, i){
+    const prev = lastSent[p.id];
+    sendingQuiz = true;
+    try { await must(sb.rpc('quiz_answer', { p_poll: p.id, p_value: i })); lastSent[p.id] = i; }
+    catch(e) { if (my.answers[p.id] === i && !pendingQuiz) { if (prev === undefined) delete my.answers[p.id]; else my.answers[p.id] = prev; } toast(errMsg(e)); render(); }
+    finally {
+      sendingQuiz = false;
+      if (pendingQuiz) { const n = pendingQuiz; pendingQuiz = null; sendQuiz(n.p, n.i); }
+    }
   }
   function scoreBoxes(st){ return st ? '<div class="qz-score"><div><b>' + (st.points || 0) + '</b><span>points</span></div><div><b>' + (st.rank ? '#' + st.rank : '–') + '</b><span>rank of ' + (st.players || 0) + '</span></div></div>' : '<p class="muted" style="margin:14px 0">Loading your score…</p>'; }
   function renderQuiz(){
@@ -836,14 +862,15 @@ views.e = code => {
     const top = p && q.idx >= 0 ? '<div class="qz-top"><span>Question ' + (q.idx + 1) + ' of ' + q.total + '</span><span>' + esc(S.event.name) + '</span></div>' : '';
     let h = '<div class="qz">';
     if (ph === 'lobby' || (!p && ph !== 'leaderboard' && ph !== 'final')) {
-      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — the quiz will start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Answer fast: quicker correct answers score more points (up to 1000).</div>';
+      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — the quiz will start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Correct + fastest wins! You can change your answer until the timer ends — speed counts from your final answer.</div>';
     } else if (ph === 'question' && p) {
-      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (mine !== undefined ? (mine === i ? ' mine' : ' dim') : (expired ? ' dim' : '')) + '" data-qz="' + i + '"' + (mine !== undefined || expired ? ' disabled' : '') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
+      const opts = (p.options || []).map((o,i) => '<button class="qz-opt c' + i + (expired ? (mine === i ? ' mine' : ' dim') : (mine === i ? ' mine' : (mine !== undefined ? ' dim' : ''))) + '" data-qz="' + i + '"' + (expired ? ' disabled' : '') + '><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</button>').join('');
       h += top + '<div class="qz-timer" id="qz-t">' + Math.max(0, Math.ceil(remainingSec(S, p))) + '</div><h2>' + esc(p.title) + '</h2><div class="qz-opts">' + opts + '</div>';
-      if (mine !== undefined) h += '<div class="qz-msg">✓ Answer locked in</div>';
-      else if (expired) h += '<div class="qz-msg bad">Time’s up!</div>';
+      if (expired) h += mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + '</div>' : '<div class="qz-msg bad">Time’s up!</div>';
+      else if (mine !== undefined) h += '<div class="qz-msg">✓ Answer ' + LETTERS[mine] + ' saved — you can change it until time runs out</div>';
+      else h += '<div class="qz-msg">Tap an answer. Correct + fastest wins!</div>';
     } else if (ph === 'results' && p) {
-      h += top + '<h2>' + esc(p.title) + '</h2>' + (mine !== undefined ? '<div class="qz-msg">✓ Answer locked in — waiting for the correct answer…</div>' : '<div class="qz-msg bad">You didn’t answer this one.</div>');
+      h += top + '<h2>' + esc(p.title) + '</h2>' + (mine !== undefined ? '<div class="qz-msg">✓ Final answer: ' + LETTERS[mine] + ' — waiting for the correct answer…</div>' : '<div class="qz-msg bad">You didn’t answer this one.</div>');
     } else if (ph === 'reveal' && p) {
       const ok = mine !== undefined && mine === p.correct;
       h += top + '<h2>' + esc(p.title) + '</h2><div class="qz-opts">' + (p.options || []).map((o,i) => '<div class="qz-opt c' + i + (i === p.correct ? ' right' : (i === mine ? ' wrong' : ' dim')) + '"><span class="lt">' + LETTERS[i] + '</span>' + esc(o) + '</div>').join('') + '</div>';
@@ -1238,9 +1265,26 @@ views.present = code => {
     const more = n > list.length && list.length ? '<span style="opacity:.7">+' + (n - list.length) + ' more</span>' : '';
     $('#pz-card', el).innerHTML = '<div class="pz-lobby"><h1>' + esc(title) + '</h1><p class="sub">' + sub + '</p><div class="pz-big">' + n + '<small>' + (n === 1 ? 'player joined' : 'players joined') + '</small></div><div class="pz-names">' + (chips || '<span style="opacity:.6">Waiting for players…</span>') + more + '</div></div>';
   }
+  function mmss(t){ t = Math.max(0, +t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  const IC_OK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.6"/><path d="M5 8.2l2 2 4-4.2"/></svg>';
+  const IC_T = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="5.8"/><path d="M8 6v3.2l2 1.3M6.3 1.6h3.4"/></svg>';
+  function trophy(){
+    const cols = ['#C8A96E','#364330','#E85D4A','#3B82C4','#F2C94C','#7BAE7F'], cf = [];
+    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, r = 52 + (i % 3) * 7; cf.push('<i class="cf" style="left:' + (50 + Math.cos(a) * r).toFixed(1) + '%;top:' + (46 + Math.sin(a) * r * .82).toFixed(1) + '%;background:' + cols[i % cols.length] + ';transform:rotate(' + (i * 37) + 'deg);animation-delay:' + (i % 5) * .3 + 's"></i>'); }
+    return '<div class="tro">' + cf.join('') + '<svg class="cup" viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#E9CF8F"/><stop offset=".5" stop-color="#F6DE9C"/><stop offset="1" stop-color="#C8A96E"/></linearGradient><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F2"/><stop offset="1" stop-color="#BFC2BA"/></linearGradient></defs>' +
+      '<path d="M30 22h-12c0 18 8 28 20 30M90 22h12c0 18-8 28-20 30" fill="none" stroke="#C8A96E" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M28 14h64v20c0 22-14 38-32 38S28 56 28 34z" fill="url(#tg)"/><rect x="54" y="70" width="12" height="16" fill="#C8A96E"/><path d="M40 86h40l4 12H36z" fill="#A88B52"/><rect x="34" y="98" width="52" height="8" rx="2" fill="#E9CF8F"/>' +
+      '<circle cx="60" cy="38" r="15" fill="url(#sg)" stroke="#fff" stroke-width="2"/><text x="60" y="44.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="17" fill="#5A6452">1</text></svg></div>';
+  }
+  function slidoBoard(b, fin, total){
+    if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
+    const rows = b.slice(0, fin ? 10 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span><span class="pts">' + r.pts + '</span></div>').join('');
+    return '<div class="slb">' + (fin ? trophy() + '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<div style="height:8px"></div>') + '<div class="rows">' + rows + '</div></div>';
+  }
   function draw(){
     if (!S) return;
     const q = quizInfo(S), e = S.event, st = S.stats || {}, card = $('#pz-card', el);
+    card.classList.toggle('light', q.phase === 'leaderboard' || q.phase === 'final');
     $('#pz-ctrl', el).classList.toggle('hidden', !isHost);
     $('#pz-lbl', el).textContent = e.name || 'Quiz';
     const ph = q.phase;
@@ -1261,8 +1305,7 @@ views.present = code => {
         $('#pz-cnt', el).textContent = (st.participants || 0) + ' 👤';
         const b = S.board || [];
         const sig = ph + ':' + JSON.stringify(b); if (sig === drawnSig) return; drawnSig = sig;
-        if (!b.length) { card.innerHTML = '<div class="pz-center"><div style="font-size:90px">🏆</div><h1 style="font-size:clamp(26px,2.6vw,44px)">No one has scored yet.</h1></div>'; return; }
-        card.innerHTML = ph === 'final' ? podium(b) + '<div class="pz-lb">' + boardRows(b.slice(3)).replace(/<span class="rk">(\d+)/g, (m, n) => '<span class="rk">' + (+n + 3)) + '</div>' : '<div class="pz-lb">' + boardRows(b) + '</div>';
+        card.innerHTML = slidoBoard(b, ph === 'final', q.total);
         return;
       }
       if (q.p) {
