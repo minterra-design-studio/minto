@@ -308,7 +308,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-join .cd{font-size:clamp(30px,3.4vw,56px);font-weight:800;color:var(--gold);letter-spacing:.02em}
 .pz-right{display:flex;flex-direction:column;min-width:0}
 .pz-top{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:clamp(18px,1.8vw,28px)}
-.pz-top .cnt{font-size:clamp(16px,1.5vw,24px);opacity:.85}
+.pz-top .cnt{font-size:clamp(20px,2vw,32px);font-weight:800;opacity:1}
+.pz-lobby{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 32px 28px;gap:10px;overflow:hidden}
+.pz-lobby h1{color:#fff;font-size:clamp(30px,3.4vw,60px);font-weight:800}
+.pz-lobby .sub{font-size:clamp(16px,1.5vw,24px);opacity:.8}
+.pz-big{font-size:clamp(64px,8vw,140px);font-weight:800;color:var(--gold);line-height:1;margin-top:8px}
+.pz-big small{display:block;font-size:clamp(16px,1.6vw,26px);font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.pz-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-height:100%;overflow:hidden;align-content:flex-start}
+.pz-names span{background:rgba(255,255,255,.1);border:1px solid rgba(200,169,110,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1.3vw,22px);font-weight:700}
+.pz-names span.pop{animation:pzpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pzpop{0%{transform:scale(.2);opacity:0;background:var(--gold)}60%{background:var(--gold);color:var(--deep)}100%{transform:scale(1);opacity:1}}
 .pz-card{flex:1;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:60vh}
 .pz-head{display:flex;align-items:center;gap:26px;padding:30px 36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .pz-head h1{color:#fff;font-size:clamp(24px,2.6vw,44px);font-weight:700;line-height:1.2}
@@ -859,11 +868,10 @@ views.e = code => {
   function askName(evName){
     return new Promise(resolve => {
       const box = $('#pv-missing', el);
-      box.innerHTML = '<div class="card name-card"><span class="eyebrow">Joining</span><h2 style="margin:8px 0 4px;font-size:24px">' + esc(evName) + '</h2><p class="muted">Enter your name so it can appear on the leaderboard.</p><input id="nm-in" maxlength="40" placeholder="Your name" autocomplete="name" value="' + esc(my.name) + '"><button class="btn btn-gold" id="nm-go" style="width:100%">Join</button><p style="margin-top:14px"><button class="linkbtn" id="nm-anon" style="font-size:13px">Join anonymously</button></p></div>';
-      const go = anon => { const v = anon ? '' : $('#nm-in', el).value.trim().slice(0, 40); if (!anon && !v) { toast('Enter your name'); return; } resolve(v); };
-      $('#nm-go', el).onclick = () => go(false);
-      $('#nm-in', el).onkeydown = e => { if (e.key === 'Enter') go(false); };
-      $('#nm-anon', el).onclick = () => go(true);
+      box.innerHTML = '<div class="card name-card"><span class="eyebrow">Joining</span><h2 style="margin:8px 0 4px;font-size:24px">' + esc(evName) + '</h2><p class="muted">Enter your name to join. It will appear on the big screen and leaderboard.</p><input id="nm-in" maxlength="40" placeholder="Your name" autocomplete="name" value="' + esc(my.name) + '"><button class="btn btn-gold" id="nm-go" style="width:100%">Join</button></div>';
+      const go = () => { const v = $('#nm-in', el).value.trim().slice(0, 40); if (v.length < 2) { toast('Please enter your name'); return; } resolve(v); };
+      $('#nm-go', el).onclick = go;
+      $('#nm-in', el).onkeydown = e => { if (e.key === 'Enter') go(); };
       setTimeout(() => { const i = $('#nm-in', el); i && i.focus(); }, 50);
     });
   }
@@ -903,7 +911,8 @@ views.e = code => {
         must(sb.from('question_likes').select('question').eq('user_id', uid)),
         must(sb.from('questions').select('id').eq('event', code).eq('user_id', uid))
       ]);
-      if (!pa) { my.name = await askName(ev.name); lsSet('minto_name', my.name); $('#pv-missing', el).innerHTML = '<div class="empty">Joining…</div>'; await must(sb.from('participants').insert({ event: code, name: my.name || null })); }
+      if (!pa) { my.name = await askName(ev.name); lsSet('minto_name', my.name); $('#pv-missing', el).innerHTML = '<div class="empty">Joining…</div>'; await must(sb.from('participants').insert({ event: code, name: my.name })); }
+      else if (!pa.name && !my.name) { my.name = await askName(ev.name); lsSet('minto_name', my.name); await must(sb.from('participants').update({ name: my.name }).eq('event', code).eq('user_id', uid)); }
       else if (pa.name && !my.name) my.name = pa.name;
       else if (my.name && pa.name !== my.name) sb.from('participants').update({ name: my.name }).eq('event', code).eq('user_id', uid).then(() => {});
       (rs || []).forEach(r => { my.answers[r.poll] = r.value; });
@@ -1219,6 +1228,16 @@ views.present = code => {
     const slot = (r, k) => r ? '<div class="c p' + k + '"><div class="nm">' + esc(r.name) + '</div><div class="pt">' + r.pts + ' pts</div><div class="blk">' + k + '</div></div>' : '<div class="c p' + k + '" style="visibility:hidden"><div class="blk"></div></div>';
     return '<div class="pz-pod">' + slot(b[1], 2) + slot(b[0], 1) + slot(b[2], 3) + '</div>';
   }
+  const seenJoin = new Set(); let lobbyFirst = true;
+  function lobby(title, sub){
+    const st = S.stats || {}, n = st.participants || 0, list = S.joined || [];
+    const keyOf = j => j.n + '|' + j.t;
+    const sig = 'lobby:' + title + ':' + n + ':' + list.map(keyOf).join(','); if (sig === drawnSig) return; drawnSig = sig;
+    const chips = list.slice(0, 120).map(j => { const k = keyOf(j), isNew = !lobbyFirst && !seenJoin.has(k); seenJoin.add(k); return '<span' + (isNew ? ' class="pop"' : '') + '>' + esc(j.n) + '</span>'; }).join('');
+    lobbyFirst = false;
+    const more = n > list.length && list.length ? '<span style="opacity:.7">+' + (n - list.length) + ' more</span>' : '';
+    $('#pz-card', el).innerHTML = '<div class="pz-lobby"><h1>' + esc(title) + '</h1><p class="sub">' + sub + '</p><div class="pz-big">' + n + '<small>' + (n === 1 ? 'player joined' : 'players joined') + '</small></div><div class="pz-names">' + (chips || '<span style="opacity:.6">Waiting for players…</span>') + more + '</div></div>';
+  }
   function draw(){
     if (!S) return;
     const q = quizInfo(S), e = S.event, st = S.stats || {}, card = $('#pz-card', el);
@@ -1234,8 +1253,7 @@ views.present = code => {
       if (ph === 'lobby') {
         $('#pz-title', el).innerHTML = '🔒 Live quiz' + (q.total ? ' (' + q.total + ' questions)' : '');
         $('#pz-cnt', el).textContent = (st.participants || 0) + ' 👤';
-        const sig = 'lobby:' + st.participants; if (sig === drawnSig) return; drawnSig = sig;
-        card.innerHTML = '<div class="pz-center"><h1>Join the quiz!</h1><p>Scan the QR code or go to <b>' + esc(joinHost) + '</b> and enter <b>#' + esc(fmtCode(code)) + '</b></p><p style="font-size:clamp(28px,3vw,48px);font-weight:800;color:var(--gold)">' + (st.participants || 0) + ' joined</p></div>';
+        lobby('Join the quiz!', 'Scan the QR code or go to <b>' + esc(joinHost) + '</b> and enter <b>#' + esc(fmtCode(code)) + '</b>');
         return;
       }
       if (ph === 'leaderboard' || ph === 'final') {
@@ -1279,7 +1297,7 @@ views.present = code => {
       const qs = (S.questions || []).filter(x => !x.hidden && !x.answered), pin = qs.find(x => x.pinned);
       if (pin) h = '<div class="pz-center"><p>Question from ' + esc(pin.name || 'the audience') + '</p><h1 style="font-size:clamp(30px,3.4vw,60px)">' + esc(pin.body) + '</h1><p style="color:var(--gold)">▲ ' + pin.likes + ' upvotes</p></div>';
       else if (qs.length) { qs.sort((a,b) => b.likes - a.likes); h = '<div class="pz-body"><p class="muted" style="font-size:20px;margin-bottom:16px">Top questions from the audience</p>' + qs.slice(0, 5).map(x => '<div class="qa-item"><div class="vote-btn">▲<span>' + x.likes + '</span></div><div class="body"><div class="tx">' + esc(x.body) + '</div><div class="meta">' + esc(x.name || 'Anonymous') + '</div></div></div>').join('') + '</div>'; }
-      else h = '<div class="pz-center"><h1>' + esc(e.name) + '</h1><p>Scan the QR code to join</p></div>';
+      else { lobby(e.name || 'Welcome', 'Scan the QR code to join and enter your name'); return; }
     }
     const sig = 'p:' + h; if (sig === drawnSig) return; drawnSig = sig;
     card.innerHTML = h;
