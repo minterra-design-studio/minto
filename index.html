@@ -377,7 +377,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .slb .row.r1 .c,.slb .row.r2 .c,.slb .row.r3 .c{color:#fff}
 .slb .row .md{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.6);font-weight:800}
 .slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:#61775A}.slb .row.r3 .md{background:#fff;color:#6F8566}
-.slb h1.sm{font-size:clamp(24px,2.4vw,40px);margin:0 0 16px}
+.slb h1.sm{font-size:clamp(22px,2.1vw,36px);margin:0 0 12px}
 .pz-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-height:100%;overflow:hidden;align-content:flex-start}
 .pz-names span{background:rgba(255,255,255,.1);border:1px solid rgba(200,169,110,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1.3vw,22px);font-weight:700}
 .pz-names span.pop{animation:pzpop .6s cubic-bezier(.2,1.6,.4,1)}
@@ -408,15 +408,15 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-lb .r:nth-child(1) .rk{background:var(--gold);color:var(--deep)}.pz-lb .r:nth-child(2) .rk{background:#D9D9D9;color:#222}.pz-lb .r:nth-child(3) .rk{background:#C98B5A;color:#221}
 .pz-lb .pt{margin-left:auto;font-weight:800;color:var(--gold)}
 .pz-card.light{background:var(--bg);border-color:transparent;color:var(--deep)}
-.slb{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 48px 32px;overflow:hidden}
-.slb .tro{position:relative;width:clamp(110px,11vw,180px);height:clamp(110px,11vw,180px);margin-bottom:6px}
+.slb{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 48px 20px;overflow:hidden}
+.slb .tro{position:relative;width:clamp(70px,6.5vw,120px);height:clamp(70px,6.5vw,120px);margin-bottom:6px}
 .slb .tro svg.cup{position:relative;z-index:2;width:100%;height:100%;animation:troIn .8s cubic-bezier(.2,1.5,.4,1)}
 .slb .cf{position:absolute;width:9px;height:4px;border-radius:2px;z-index:1;animation:cf 2.6s ease-in-out infinite alternate}
 @keyframes troIn{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 @keyframes cf{0%{transform:translateY(-6px) rotate(0)}100%{transform:translateY(8px) rotate(160deg)}}
-.slb h1{color:var(--deep);font-size:clamp(28px,3vw,52px);font-weight:800;text-align:center;margin:4px 0 22px}
-.slb .rows{width:100%;display:grid;gap:10px}
-.slb .row{display:grid;grid-template-columns:4.2em 1fr 7em 7em;align-items:center;background:var(--sage);color:var(--deep);border-radius:10px;padding:12px 22px;font-size:clamp(16px,1.6vw,26px);animation:rowIn .45s ease both}
+.slb h1{color:var(--deep);font-size:clamp(26px,2.6vw,46px);font-weight:800;text-align:center;margin:2px 0 14px}
+.slb .rows{width:100%;display:grid;gap:6px}
+.slb .row{display:grid;grid-template-columns:4.2em 1fr 7em 7em;align-items:center;background:var(--sage);color:var(--deep);border-radius:10px;padding:6px 22px;font-size:clamp(14px,1.3vw,22px);animation:rowIn .45s ease both}
 .slb .row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slb .row .c{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--muted);font-weight:600}
 .slb .row .c svg{width:.9em;height:.9em}
@@ -1452,8 +1452,8 @@ views.present = code => {
   }
   function slidoBoard(b, fin, total){
     if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, 5).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
-    return '<div class="slb">' + trophy() + (fin ? '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<h1 class="sm">Leaderboard — top 5</h1>') + '<div class="rows">' + rows + '</div></div>';
+    const rows = b.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
+    return '<div class="slb">' + trophy() + (fin ? '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<h1 class="sm">Leaderboard — top 8</h1>') + '<div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
   if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
