@@ -320,10 +320,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-lobby .hd .pz-big{margin:0;font-size:clamp(48px,5vw,90px)}
 .pz-cloud{position:relative;flex:1;width:100%;min-height:280px;margin-top:10px}
 .pz-cloud .w{position:absolute;white-space:nowrap;border-radius:8px;padding:.12em .42em;font-weight:700;line-height:1.25;transition:left .4s,top .4s;background:var(--gold-l);color:var(--gold-d);border:1px solid rgba(200,169,110,.45)}
-.pz-cloud .w.t0{font-size:clamp(30px,3.3vw,60px);font-weight:800}
-.pz-cloud .w.t1{font-size:clamp(22px,2.3vw,40px)}
-.pz-cloud .w.t2{font-size:clamp(18px,1.75vw,30px)}
-.pz-cloud .w.t3{font-size:clamp(14px,1.2vw,20px)}
+.pz-cloud .w.t0{font-size:clamp(40px,4.4vw,80px);font-weight:800}
+.pz-cloud .w.t1{font-size:clamp(28px,3vw,54px);font-weight:800}
+.pz-cloud .w.t2{font-size:clamp(20px,2.1vw,38px)}
+.pz-cloud .w.t3{font-size:clamp(15px,1.5vw,26px)}
+.pz-cloud .w.t4{font-size:clamp(12px,1.1vw,18px);font-weight:600}
 .pz-cloud .w.pop{animation:wpop .9s cubic-bezier(.2,1.6,.4,1)}
 @keyframes wpop{0%{transform:scale(.1);opacity:0}45%{transform:scale(1.25);opacity:1;box-shadow:0 0 0 6px rgba(200,169,110,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,169,110,0)}}
 .set-box{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -341,6 +342,42 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .chk-row input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--forest)}
 .poll-row .ord{display:flex;flex-direction:column;align-items:center;gap:0;margin-right:4px;font-size:13px;color:var(--muted)}
 .poll-row .ord .x-btn{font-size:13px;width:28px;height:24px;line-height:1;padding:0;color:var(--forest)}.poll-row .ord .x-btn[disabled]{opacity:.25}
+.pz-card.light .pz-head{border-bottom-color:var(--line)}
+.pz-card.light .pz-head h1,.pz-card.light .pz-center h1{color:var(--deep)}
+.pz-card.light .pz-center p{color:var(--muted);opacity:1}
+.pz-card.light .pz-timer{color:var(--gold-d)}
+.pz-card.light .pz-opt{color:var(--deep)}
+.pz-card.light .pz-opt .lt{background:var(--forest);color:#fff}
+.pz-card.light .pz-res .nm{color:var(--deep)}
+.pz-card.light .pz-res .trk{background:var(--sage)}
+.pz-card.light .pz-res .fill{background:var(--gold)}
+.pz-card.light .pz-res .pc{color:var(--deep)}
+.pz-card.light .pz-res.ok .fill{background:#4E9A3F}.pz-card.light .pz-res.ok .nm{color:#2F7A22}
+.pz-card.light .res-bar{margin-bottom:22px}
+.pz-card.light .res-bar .lab{font-size:clamp(18px,1.9vw,32px);color:var(--deep);font-weight:600}
+.pz-card.light .res-bar .lab b{color:var(--forest)}
+.pz-card.light .res-bar .trk{height:20px;border-radius:10px}
+.pz-card.light .res-bar .fill{border-radius:12px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pz-card.light .res-bar.lead .lab{color:var(--forest);font-weight:800}
+.pz-card.light .res-bar.lead .fill{background:var(--forest)}
+.pz-card.light .resp-count,.pz-card.light .muted{color:var(--muted)}
+.pz-card.light .qa-item .tx{color:var(--deep)}
+.pz-card.light .pz-body{padding:24px 40px}
+.pz-card.light .pz-opt{background:#ECEDE8;border-radius:12px;padding:14px 22px;margin-bottom:12px;font-weight:700}
+.pz-card.light .pz-opt .lt{background:#fff;color:var(--forest);border:1px solid var(--line)}
+.pz-card.light .pz-res{background:#ECEDE8;border-radius:12px;padding:14px 22px;margin-bottom:12px}
+.pz-card.light .pz-res .nm{font-weight:700}
+.pz-card.light .pz-res .trk{background:#fff}
+.pz-card.light .res-bar{background:#ECEDE8;border-radius:12px;padding:10px 22px;margin-bottom:10px}
+.pz-card.light .res-bar .lab span{font-weight:700}
+.pz-card.light .res-bar .trk{background:#fff}
+.slb .row.r1{background:#364330;color:#fff}
+.slb .row.r2{background:#61775A;color:#fff}
+.slb .row.r3{background:#97AB8D;color:#fff}
+.slb .row.r1 .c,.slb .row.r2 .c,.slb .row.r3 .c{color:#fff}
+.slb .row .md{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.6);font-weight:800}
+.slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:#61775A}.slb .row.r3 .md{background:#fff;color:#6F8566}
+.slb h1.sm{font-size:clamp(24px,2.4vw,40px);margin:0 0 16px}
 .pz-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-height:100%;overflow:hidden;align-content:flex-start}
 .pz-names span{background:rgba(255,255,255,.1);border:1px solid rgba(200,169,110,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1.3vw,22px);font-weight:700}
 .pz-names span.pop{animation:pzpop .6s cubic-bezier(.2,1.6,.4,1)}
@@ -1328,8 +1365,9 @@ views.present = code => {
     if (!ph) return ctl('lobby');
     if (ph === 'lobby') return ctl('question', q.ids[0]);
     if (ph === 'question') return ctl('results');
-    if (ph === 'results') return q.isQuiz ? ctl('reveal') : (q.p && q.p.show_board ? ctl('leaderboard') : advance());
-    if (ph === 'reveal') return q.p && q.p.show_board ? ctl('leaderboard') : advance();
+    const last = q.idx + 1 >= q.total;
+    if (ph === 'results') return q.isQuiz ? ctl('reveal') : (q.p && q.p.show_board && !last ? ctl('leaderboard') : advance());
+    if (ph === 'reveal') return q.p && q.p.show_board && !last ? ctl('leaderboard') : advance();
     if (ph === 'leaderboard') return advance();
   }
   function prev(){
@@ -1363,7 +1401,7 @@ views.present = code => {
     return '<div class="pz-pod">' + slot(b[1], 2) + slot(b[0], 1) + slot(b[2], 3) + '</div>';
   }
   const cloud = { pos: new Map(), W: 0, H: 0, first: true };
-  function nameTier(n){ let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const v = h % 12; return v < 1 ? 0 : v < 4 ? 1 : v < 7 ? 2 : 3; }
+  function nameTier(n){ let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const v = h % 20; return v < 2 ? 0 : v < 6 ? 1 : v < 11 ? 2 : v < 16 ? 3 : 4; }
   function placeWord(box, j, k){
     const sp = document.createElement('span'); sp.className = 'w t' + nameTier(j.n); sp.textContent = j.n; sp.style.visibility = 'hidden'; box.appendChild(sp);
     const w = sp.offsetWidth, h = sp.offsetHeight, W = cloud.W, H = cloud.H, pad = 7, placed = [...cloud.pos.values()].filter(v => v);
@@ -1414,20 +1452,36 @@ views.present = code => {
   }
   function slidoBoard(b, fin, total){
     if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, fin ? 5 : 8).map((r, i) => '<div class="row' + (i === 0 ? ' top' : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span>#' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
-    return '<div class="slb">' + (fin ? trophy() + '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<div style="height:8px"></div>') + '<div class="rows">' + rows + '</div></div>';
+    const rows = b.slice(0, 5).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
+    return '<div class="slb">' + trophy() + (fin ? '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<h1 class="sm">Leaderboard — top 5</h1>') + '<div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
   if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
+  let barTops = {}, barPoll = null;
+  function sortedBars(p, r){
+    if (barPoll !== p.id) { barPoll = p.id; barTops = {}; }
+    const c = (r && r.counts) || [], n = (r && r.n) || 0;
+    const idx = (p.options || []).map((o, i) => i).sort((a, b) => (c[b] || 0) - (c[a] || 0) || a - b);
+    const lead = n ? idx[0] : -1;
+    return '<div class="resp-count">' + n + ' response' + (n === 1 ? '' : 's') + '</div>' + idx.map(i => { const v = c[i] || 0, pct = n ? Math.round(v / n * 100) : 0;
+      return '<div class="res-bar' + (i === lead && v > 0 ? ' lead' : '') + '" data-oi="' + i + '"><div class="lab"><span>' + (i === lead && v > 0 ? '👑 ' : '') + esc(p.options[i]) + '</span><b>' + pct + '% · ' + v + '</b></div><div class="trk"><div class="fill" style="width:' + pct + '%"></div></div></div>'; }).join('');
+  }
+  function flipBars(){
+    const els = $$('#pz-card .res-bar[data-oi]', el), now = {};
+    els.forEach(e => { now[e.dataset.oi] = e.getBoundingClientRect().top; });
+    els.forEach(e => { const old = barTops[e.dataset.oi]; if (old == null) return; const d = old - now[e.dataset.oi]; if (Math.abs(d) < 2) return;
+      e.style.transition = 'none'; e.style.transform = 'translateY(' + d + 'px)'; requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; e.style.transform = ''; })); });
+    barTops = now;
+  }
   function draw(){
     if (!S) return;
     const q = quizInfo(S), e = S.event, st = S.stats || {}, card = $('#pz-card', el);
-    card.classList.toggle('light', q.phase === 'leaderboard' || q.phase === 'final');
+    card.classList.add('light');
     $('#pz-ctrl', el).classList.toggle('hidden', !isHost);
     $('#pz-lbl', el).textContent = e.name || 'Quiz';
     const ph = q.phase;
     const nb = $('[data-c=next]', el), pb = $('[data-c=prev]', el);
-    if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz && !(q.p && q.p.show_board)) || (ph === 'reveal' && q.p && !q.p.show_board))) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
+    if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz) || ph === 'reveal')) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
     if (pb) pb.disabled = !ph || ph === 'lobby' || q.idx < 0;
     const answered = q.p && S.results && S.results[q.p.id] ? S.results[q.p.id].n || 0 : 0;
     // ----- quiz phases -----
@@ -1452,7 +1506,8 @@ views.present = code => {
         $('#pz-cnt', el).textContent = answered + ' / ' + (st.participants || 0) + ' 👤';
         const sig = 'v:' + p.id + ':' + ph + ':' + JSON.stringify(r); if (sig === drawnSig) return; drawnSig = sig;
         const tmr = q.isTimed && ph === 'question';
-        card.innerHTML = '<div class="pz-head">' + (tmr ? '<span class="pz-timer">⏱ <span id="pz-t">' + Math.max(0, Math.ceil(remainingSec(S, p))) + '</span></span>' : '') + '<h1>' + esc(p.title) + '</h1>' + (ph === 'question' ? '' : '<span class="pz-timer">Voting closed</span>') + '</div>' + (tmr ? '<div class="pz-bar" id="pz-bar" style="width:' + Math.max(0, Math.min(100, remainingSec(S, p) / (p.time_limit || 20) * 100)) + '%"></div>' : '') + '<div class="pz-body">' + (p.show_results === false && ph === 'question' ? '<div class="resp-count">' + answered + ' responses — results hidden</div>' : resultsHTML(p, r, { big: true })) + '</div>';
+        card.innerHTML = '<div class="pz-head">' + (tmr ? '<span class="pz-timer">⏱ <span id="pz-t">' + Math.max(0, Math.ceil(remainingSec(S, p))) + '</span></span>' : '') + '<h1>' + esc(p.title) + '</h1>' + (ph === 'question' ? '' : '<span class="pz-timer">Voting closed</span>') + '</div>' + (tmr ? '<div class="pz-bar" id="pz-bar" style="width:' + Math.max(0, Math.min(100, remainingSec(S, p) / (p.time_limit || 20) * 100)) + '%"></div>' : '') + '<div class="pz-body">' + (p.show_results === false && ph === 'question' ? '<div class="resp-count">' + answered + ' responses — results hidden</div>' : (p.type === 'choice' ? sortedBars(p, r) : resultsHTML(p, r, { big: true }))) + '</div>';
+        flipBars();
         return;
       }
       if (q.p) {
