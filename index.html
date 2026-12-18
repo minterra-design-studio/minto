@@ -326,7 +326,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-cloud .w.t3{font-size:clamp(15px,1.5vw,26px)}
 .pz-cloud .w.t4{font-size:clamp(12px,1.1vw,18px);font-weight:600}
 .pz-cloud .w.pop{animation:wpop .9s cubic-bezier(.2,1.6,.4,1)}
-@keyframes wpop{0%{transform:scale(.1);opacity:0}45%{transform:scale(1.25);opacity:1;box-shadow:0 0 0 6px rgba(200,169,110,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,169,110,0)}}
+@keyframes wpop{0%{transform:scale(.1);opacity:0}55%{transform:scale(1.05);opacity:1;box-shadow:0 0 0 5px rgba(200,169,110,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,169,110,0)}}
 .set-box{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .set-h{background:var(--sage);padding:10px 14px;font-weight:800;color:var(--forest);font-size:14px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--deep)}
@@ -1468,11 +1468,11 @@ views.present = code => {
   function nameTier(n){ let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const v = h % 20; return v < 2 ? 0 : v < 6 ? 1 : v < 11 ? 2 : v < 16 ? 3 : 4; }
   function placeWord(box, j, k){
     const sp = document.createElement('span'); sp.className = 'w t' + nameTier(j.n); sp.textContent = j.n; sp.style.visibility = 'hidden'; box.appendChild(sp);
-    const w = sp.offsetWidth, h = sp.offsetHeight, W = cloud.W, H = cloud.H, pad = 7, placed = [...cloud.pos.values()].filter(v => v);
+    const w = sp.offsetWidth, h = sp.offsetHeight, W = cloud.W, H = cloud.H, pad = 10, placed = [...cloud.pos.values()].filter(v => v);
     let spot = null;
     for (let t = 0; t < 900 && !spot; t++) {
       const a = t * 0.32, r = 2.2 * a, x = r * Math.cos(a) * 1.7, y = r * Math.sin(a);
-      if (Math.abs(x) + w / 2 > W / 2 - 6 || Math.abs(y) + h / 2 > H / 2 - 6) { if (r * 1.7 > W && r > H) break; continue; }
+      if (Math.abs(x) + w / 2 > W / 2 - 14 || Math.abs(y) + h / 2 > H / 2 - 12) { if (r * 1.7 > W && r > H) break; continue; }
       if (placed.every(o => Math.abs(x - o.x) * 2 >= w + o.w + pad * 2 || Math.abs(y - o.y) * 2 >= h + o.h + pad * 2)) spot = { x, y, w, h };
     }
     if (!spot) { sp.remove(); cloud.pos.set(k, null); return; }
@@ -1480,8 +1480,10 @@ views.present = code => {
     sp.style.left = (W / 2 + spot.x - w / 2) + 'px'; sp.style.top = (H / 2 + spot.y - h / 2) + 'px'; sp.style.visibility = '';
     if (!cloud.first) { sp.classList.add('pop'); }
   }
+  let fontsHooked = false;
   function lobby(title, sub){
     const card = $('#pz-card', el); card.classList.add('light');
+    if (!fontsHooked && document.fonts && document.fonts.status !== 'loaded') { fontsHooked = true; document.fonts.ready.then(() => { cloud.pos.clear(); cloud.W = 0; const bx = card.querySelector('.pz-cloud'); if (bx) bx.innerHTML = ''; drawnSig = ''; try { draw(); } catch(e){} }); }
     const st = S.stats || {}, n = st.participants || 0, list = (S.joined || []).slice().reverse();
     const keyOf = j => j.n + '|' + j.t;
     const sig = 'lobby:' + title + ':' + n + ':' + list.map(keyOf).join(','); if (sig === drawnSig) return; drawnSig = sig;
