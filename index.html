@@ -475,6 +475,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .qz-opt.right{background:#4F7A43!important;opacity:1}.qz-opt.wrong{background:#A4513F!important;opacity:1}
 .qz-msg{margin:18px 0 6px;padding:16px;border-radius:12px;background:var(--sage);color:var(--forest);font-weight:600}
 .qz-msg.ok{background:#E4EEDF;color:var(--ok)}.qz-msg.bad{background:#F5E4DF;color:var(--bad)}
+.pl{display:flex;flex-direction:column;align-items:center;padding:8px 2px 4px}
+.pl-badge{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A5C42,#243020);color:#E9CF8F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(36,48,32,.28),inset 0 0 0 5px rgba(200,169,110,.4);animation:plPop .7s cubic-bezier(.2,1.6,.4,1)}
+.pl-badge svg{width:44px;height:44px}
+@keyframes plPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.pl-k{margin-top:16px;font-size:13px;letter-spacing:.3em;font-weight:800;color:var(--gold-d)}
+.pl-name{font-size:34px;font-weight:800;color:var(--deep);line-height:1.15;margin-top:4px;word-break:break-word}
+.pl-wait{display:flex;align-items:center;gap:5px;margin-top:12px;background:var(--sage);border-radius:99px;padding:8px 16px;color:var(--muted);font-size:13.5px;font-weight:600}
+.pl-wait i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:plDot 1.2s infinite ease-in-out}
+.pl-wait i:nth-child(2){animation-delay:.2s}.pl-wait i:nth-child(3){animation-delay:.4s}
+.pl-wait span{margin-left:6px}
+@keyframes plDot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.pl-steps{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:26px 0 6px;width:100%}
+.pl-st{flex:1;display:flex;flex-direction:column;align-items:center;max-width:96px}
+.pl-st .ic{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--forest);display:flex;align-items:center;justify-content:center}
+.pl-st .ic svg{width:28px;height:28px}
+.pl-st.done .ic{background:var(--forest);border-color:var(--forest);color:#E9CF8F}
+.pl-st b{margin-top:8px;font-size:15px;color:var(--deep)}.pl-st small{font-size:12px;color:var(--muted)}
+.pl-steps em{flex:none;width:22px;height:2px;background:var(--gold);margin-top:28px;opacity:.7}
+.pl-rules{width:100%;display:grid;gap:8px;margin-top:20px;text-align:left}
+.pl-rules div{display:flex;align-items:center;gap:12px;background:#ECEDE8;border-radius:12px;padding:11px 14px}
+.pl-rules span{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.pl-rules p{margin:0;font-size:14px;line-height:1.35;color:var(--muted)}.pl-rules b{color:var(--deep)}
+.pl-foot{margin-top:18px;font-size:13.5px;color:var(--muted)}
 .qz-big{font-size:42px;font-weight:800;color:var(--forest);margin:6px 0}
 .qz-score{display:flex;justify-content:center;gap:14px;margin:14px 0}
 .qz-score div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:110px}
@@ -948,7 +971,28 @@ views.e = code => {
     const top = p && q.idx >= 0 ? '<div class="qz-top"><span>Question ' + (q.idx + 1) + ' of ' + q.total + '</span><span>' + esc(S.event.name) + '</span></div>' : '';
     let h = '<div class="qz">';
     if (ph === 'lobby' || (!p && ph !== 'leaderboard' && ph !== 'final')) {
-      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-rules"><div>👀 <b>Watch the big screen</b> and tap your answer here.</div><div>🔒 <b>Your first tap is final</b> — choose carefully.</div><div>⏱ <b>Quiz:</b> correct + fastest wins.</div><div>🗳️ <b>Votes:</b> no right answer — the most-voted option wins.</div><div>🏆 The winner is announced at the end!</div></div>';
+      const ps = S.polls || [], nq = (S.quiz || []).length, nv = Math.max(0, ((S.seq || []).length) - nq);
+      const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      const icTap = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 34V14a4 4 0 0 1 8 0v16"/><path d="M34 28a4 4 0 0 1 8 0v4M42 30a4 4 0 0 1 8 0v8c0 10-6 18-15 18h-2c-6 0-9-3-13-8l-7-10a4 4 0 0 1 6-5l5 5"/></svg>';
+      const icCup = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 12h-8c0 8 4 12 9 13M44 12h8c0 8-4 12-9 13"/><path d="M32 34v10M22 56h20M25 56l2-12h10l2 12"/></svg>';
+      h += '<div class="pl">' +
+        '<div class="pl-badge">' + ok + '</div>' +
+        '<div class="pl-k">YOU’RE IN</div>' +
+        '<div class="pl-name">' + nm + '</div>' +
+        '<div class="pl-wait"><i></i><i></i><i></i><span>Waiting for the host to start</span></div>' +
+        '<div class="pl-steps">' +
+          '<div class="pl-st done"><span class="ic">' + ok + '</span><b>Join</b><small>Done!</small></div><em></em>' +
+          '<div class="pl-st"><span class="ic">' + icTap + '</span><b>Answer</b><small>Tap here</small></div><em></em>' +
+          '<div class="pl-st"><span class="ic">' + icCup + '</span><b>Win</b><small>Top 3</small></div>' +
+        '</div>' +
+        '<div class="pl-rules">' +
+          '<div><span>🔒</span><p><b>First tap is final</b> — choose carefully.</p></div>' +
+          (nq ? '<div><span>⏱️</span><p><b>' + nq + ' quiz question' + (nq === 1 ? '' : 's') + '</b> — correct + fastest wins.</p></div>' : '') +
+          (nv ? '<div><span>🗳️</span><p><b>' + nv + ' fun vote' + (nv === 1 ? '' : 's') + '</b> — no right answer, most votes wins.</p></div>' : '') +
+          (nq ? '<div><span>🏆</span><p><b>Top 3 on the leaderboard win!</b></p></div>' : '') +
+        '</div>' +
+        '<p class="pl-foot">Keep this page open and watch the big screen 👀</p>' +
+      '</div>';
     } else if (vote && p && (ph === 'question' || ph === 'results')) {
       const open = ph === 'question' && !expired;
       const lockedV = p.allow_change === false && mine !== undefined;
@@ -1003,7 +1047,7 @@ views.e = code => {
     $('#pv-name', el).textContent = e.name;
     $('#pv-me', el).textContent = my.name || 'Anonymous';
     const p = e.active ? (S.polls || []).find(x => x.id === e.active) : null;
-    if (e.quiz_phase && (!p || p.type === 'quiz' || p.type === 'choice')) { formSig = ''; renderQuiz(); $('#pv-res', el).innerHTML = ''; renderQA(); return; }
+    if ((e.quiz_phase && (!p || p.type === 'quiz' || p.type === 'choice')) || (!e.quiz_phase && !p && (S.seq || []).length)) { formSig = ''; renderQuiz(); $('#pv-res', el).innerHTML = ''; renderQA(); return; }
     const mine = p ? my.answers[p.id] : undefined;
     const sig = (p ? p.id + ':' + p.title + ':' + (p.reveal ? 1 : 0) + ':' + p.correct : 'none') + ':' + (mine !== undefined ? 1 : 0);
     if (sig !== formSig) { formSig = sig; buildForm(p, mine); }
