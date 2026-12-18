@@ -378,6 +378,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .slb .row .md{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.6);font-weight:800}
 .slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:#61775A}.slb .row.r3 .md{background:#fff;color:#6F8566}
 .slb h1.sm{font-size:clamp(22px,2.1vw,36px);margin:0 0 12px}
+.pz.pz-rules{grid-template-columns:minmax(0,1fr)}.pz.pz-rules .pz-left{display:none}
 .rules{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 40px;overflow:hidden;text-align:center}
 .rules .rk{font-size:clamp(12px,1vw,16px);letter-spacing:.3em;font-weight:800;color:var(--gold-d)}
 .rules h1{color:var(--deep);font-size:clamp(34px,3.6vw,64px);font-weight:800;margin:4px 0 clamp(18px,2.4vw,40px)}
@@ -1379,8 +1380,7 @@ views.present = code => {
     const q = quizInfo(S); if (!q.total) return toast('Add questions in the dashboard first');
     const ph = q.phase;
     const advance = () => q.idx < 0 ? ctl('question', q.ids[0]) : q.idx + 1 < q.total ? ctl('question', q.ids[q.idx + 1]) : (q.nQuiz ? ctl('final') : ctl('stop'));
-    if (!ph && !showRules) { showRules = true; drawnSig = ''; draw(); return; }
-    if (!ph) { showRules = false; return ctl('lobby'); }
+    if (!ph) return ctl('lobby');
     if (ph === 'lobby') return ctl('question', q.ids[0]);
     if (ph === 'question') return ctl('results');
     const last = q.idx + 1 >= q.total;
@@ -1390,7 +1390,7 @@ views.present = code => {
   }
   function prev(){
     const q = quizInfo(S);
-    if (showRules) { showRules = false; drawnSig = ''; draw(); return; }
+    if (q.phase === 'lobby') return ctl('stop');
     if (q.idx > 0) return ctl('goto', q.ids[q.idx - 1]);
     if (q.idx === 0) return ctl('lobby');
   }
@@ -1534,9 +1534,10 @@ views.present = code => {
     const ph = q.phase;
     const nb = $('[data-c=next]', el), pb = $('[data-c=prev]', el);
     if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz) || ph === 'reveal')) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
-    if (ph) showRules = false;
-    if (pb) pb.disabled = (!ph && !showRules) || ph === 'lobby' || (ph && q.idx < 0);
-    if (nb && !ph) nb.innerHTML = showRules ? 'Open joining (QR) →' : 'Start →';
+    showRules = !ph && !e.active && q.total > 0;
+    el.classList.toggle('pz-rules', showRules);
+    if (pb) pb.disabled = !ph || (ph !== 'lobby' && q.idx < 0);
+    if (nb && !ph) nb.innerHTML = 'Next: Scan &amp; join →';
     if (nb && ph === 'lobby') nb.innerHTML = 'Start question 1 →';
     const answered = q.p && S.results && S.results[q.p.id] ? S.results[q.p.id].n || 0 : 0;
     if (!ph && showRules) {
