@@ -378,6 +378,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .slb .row .md{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.6);font-weight:800}
 .slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:#61775A}.slb .row.r3 .md{background:#fff;color:#6F8566}
 .slb h1.sm{font-size:clamp(22px,2.1vw,36px);margin:0 0 12px}
+.rules{flex:1;display:flex;flex-direction:column;align-items:center;padding:22px 44px 20px;overflow:hidden}
+.rules h1{color:var(--deep);font-size:clamp(28px,2.8vw,50px);font-weight:800;margin:0 0 16px}
+.rules .rl{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rules .ri{display:flex;gap:16px;align-items:flex-start;background:#ECEDE8;border-radius:14px;padding:16px 20px;animation:rowIn .5s ease both}
+.rules .ri .ic{flex:none;width:clamp(40px,3.4vw,58px);height:clamp(40px,3.4vw,58px);border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,1.8vw,30px)}
+.rules .ri b{display:block;color:var(--deep);font-size:clamp(16px,1.5vw,25px);font-weight:800;margin-bottom:4px}
+.rules .ri p{color:var(--muted);font-size:clamp(13px,1.15vw,19px);line-height:1.4;margin:0}.rules .ri p b{display:inline;font-size:inherit;color:var(--forest)}
+.rules .go{margin-top:16px;color:var(--gold-d);font-weight:800;font-size:clamp(16px,1.5vw,26px)}
+.qz-rules{text-align:left;margin:18px 0 0;display:grid;gap:8px}
+.qz-rules div{background:var(--sage);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--deep)}
 .pz-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;max-height:100%;overflow:hidden;align-content:flex-start}
 .pz-names span{background:rgba(255,255,255,.1);border:1px solid rgba(200,169,110,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1.3vw,22px);font-weight:700}
 .pz-names span.pop{animation:pzpop .6s cubic-bezier(.2,1.6,.4,1)}
@@ -929,7 +939,7 @@ views.e = code => {
     const top = p && q.idx >= 0 ? '<div class="qz-top"><span>Question ' + (q.idx + 1) + ' of ' + q.total + '</span><span>' + esc(S.event.name) + '</span></div>' : '';
     let h = '<div class="qz">';
     if (ph === 'lobby' || (!p && ph !== 'leaderboard' && ph !== 'final')) {
-      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-msg" style="margin-top:22px">Keep your eyes on the big screen. Your first tap is your final answer — for quiz questions, correct + fastest wins!</div>';
+      h += '<div class="qz-big" style="margin-top:20px">You’re in!</div><p style="font-size:17px">Hi <b>' + nm + '</b> — we’ll start soon.<br>Keep your eyes on the big screen.</p><div class="qz-rules"><div>👀 <b>Watch the big screen</b> and tap your answer here.</div><div>🔒 <b>Your first tap is final</b> — choose carefully.</div><div>⏱ <b>Quiz:</b> correct + fastest wins.</div><div>🗳️ <b>Votes:</b> no right answer — the most-voted option wins.</div><div>🏆 The winner is announced at the end!</div></div>';
     } else if (vote && p && (ph === 'question' || ph === 'results')) {
       const open = ph === 'question' && !expired;
       const lockedV = p.allow_change === false && mine !== undefined;
@@ -1363,7 +1373,8 @@ views.present = code => {
     const ph = q.phase;
     const advance = () => q.idx < 0 ? ctl('question', q.ids[0]) : q.idx + 1 < q.total ? ctl('question', q.ids[q.idx + 1]) : (q.nQuiz ? ctl('final') : ctl('stop'));
     if (!ph) return ctl('lobby');
-    if (ph === 'lobby') return ctl('question', q.ids[0]);
+    if (ph === 'lobby' && !showRules) { showRules = true; drawnSig = ''; draw(); return; }
+    if (ph === 'lobby') { showRules = false; return ctl('question', q.ids[0]); }
     if (ph === 'question') return ctl('results');
     const last = q.idx + 1 >= q.total;
     if (ph === 'results') return q.isQuiz ? ctl('reveal') : (q.p && q.p.show_board && !last ? ctl('leaderboard') : advance());
@@ -1372,6 +1383,7 @@ views.present = code => {
   }
   function prev(){
     const q = quizInfo(S);
+    if (showRules) { showRules = false; drawnSig = ''; draw(); return; }
     if (q.idx > 0) return ctl('goto', q.ids[q.idx - 1]);
     if (q.idx === 0) return ctl('lobby');
   }
@@ -1457,6 +1469,23 @@ views.present = code => {
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
   if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
+  let showRules = false;
+  function rulesInfo(ps){
+    const quiz = ps.filter(p => p.type === 'quiz'), votes = ps.filter(p => p.type === 'choice');
+    const mode = a => { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); return +Object.keys(c).sort((x, y) => c[y] - c[x])[0] || 0; };
+    return { nq: quiz.length, nv: votes.length, qt: mode(quiz.map(p => p.time_limit || 20)), vt: mode(votes.filter(p => p.timed).map(p => p.time_limit || 20)),
+      locked: ps.filter(p => p.type === 'quiz' || p.type === 'choice').every(p => p.allow_change === false), board: quiz.some(p => p.show_board) };
+  }
+  function rulesHTML(ps){
+    const r = rulesInfo(ps), items = [];
+    items.push(['📱', 'Join on your phone', 'Scan the QR code or go to <b>' + esc(joinHost) + '</b>, enter <b>#' + esc(fmtCode(code)) + '</b> and type your name.']);
+    items.push(['👀', 'Watch the big screen', 'Each question appears here and on your phone. Tap your answer on your phone.']);
+    if (r.locked) items.push(['🔒', 'Your first tap is final', 'Choose carefully — once you tap, your answer is locked.']);
+    if (r.nq) items.push(['⏰', r.nq + ' quiz question' + (r.nq === 1 ? '' : 's') + (r.qt ? ' · ' + r.qt + ' seconds each' : ''), '<b>Correct + fastest wins.</b> The quicker your right answer, the higher you rank.']);
+    if (r.nv) items.push(['🗳️', r.nv + ' fun vote' + (r.nv === 1 ? '' : 's') + (r.vt ? ' · ' + r.vt + ' seconds each' : ''), 'No right or wrong answer — watch the results move live. The most-voted option wins.']);
+    if (r.nq) items.push(['🏆', r.board ? 'Leaderboard & winner' : 'Winner', (r.board ? 'See the top 8 after each quiz question. ' : '') + 'The champion is announced at the end!']);
+    return '<div class="rules"><h1>How to play</h1><div class="rl">' + items.map((it, i) => '<div class="ri" style="animation-delay:' + (i * 0.12) + 's"><span class="ic">' + it[0] + '</span><div><b>' + it[1] + '</b><p>' + it[2] + '</p></div></div>').join('') + '</div><p class="go">Get ready — the first question is coming up! 🎉</p></div>';
+  }
   let barTops = {}, barPoll = null;
   function sortedBars(p, r){
     if (barPoll !== p.id) { barPoll = p.id; barTops = {}; }
@@ -1482,10 +1511,19 @@ views.present = code => {
     const ph = q.phase;
     const nb = $('[data-c=next]', el), pb = $('[data-c=prev]', el);
     if (nb) { nb.disabled = ph === 'final' || !q.total; nb.innerHTML = !ph ? 'Start →' : (q.idx + 1 >= q.total && (ph === 'leaderboard' || (ph === 'results' && !q.isQuiz) || ph === 'reveal')) ? (q.nQuiz ? 'Final results →' : 'Finish') : 'Next →'; }
-    if (pb) pb.disabled = !ph || ph === 'lobby' || q.idx < 0;
+    if (pb) pb.disabled = !ph || (ph === 'lobby' && !showRules) || q.idx < 0 && !showRules;
+    if (nb && ph === 'lobby') nb.innerHTML = showRules ? 'Start question 1 →' : 'How to play →';
+    if (ph !== 'lobby') showRules = false;
     const answered = q.p && S.results && S.results[q.p.id] ? S.results[q.p.id].n || 0 : 0;
     // ----- quiz phases -----
     if (ph) {
+      if (ph === 'lobby' && showRules) {
+        $('#pz-title', el).innerHTML = 'How to play';
+        $('#pz-cnt', el).textContent = (st.participants || 0) + ' 👤';
+        const sig = 'rules:' + (S.polls || []).length; if (sig === drawnSig) return; drawnSig = sig;
+        card.innerHTML = rulesHTML(S.polls || []);
+        return;
+      }
       if (ph === 'lobby') {
         $('#pz-title', el).innerHTML = 'Live session' + (q.total ? ' (' + q.total + ' questions)' : '');
         $('#pz-cnt', el).textContent = (st.participants || 0) + ' 👤';
