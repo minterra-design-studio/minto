@@ -171,6 +171,47 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .toggle{display:inline-flex;background:var(--sage);border-radius:999px;padding:4px;margin-bottom:36px}
 .toggle button{border:0;background:none;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--forest);cursor:pointer}
 .toggle button.on{background:#fff;box-shadow:var(--shadow)}
+.pr{padding-top:44px}
+.pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.pr-head h1{font-size:clamp(30px,3.3vw,44px);font-weight:800;color:var(--deep);letter-spacing:-.02em;line-height:1.1}
+.pr-head p{font-size:18px;color:var(--muted);margin-top:8px}
+.pr-switch{display:flex;align-items:center;gap:12px}
+.pr-tg{margin:0}
+.pr-tg button.on{background:var(--forest);color:#fff;box-shadow:none}
+.pr-free{white-space:nowrap;background:var(--gold-l);color:var(--gold-d);font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:999px}
+.pr-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch;padding-top:34px}
+.pr-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}
+.pr-card.pop{border:2px solid var(--forest);background:#F4F6F1;border-top-left-radius:0;border-top-right-radius:0}
+.pr-ribbon{position:absolute;top:-1px;left:-2px;right:-2px;transform:translateY(-100%);background:var(--forest);color:#E9CF8F;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;border-radius:12px 12px 0 0}
+.pr-card h3{font-size:19px;font-weight:800;color:var(--deep);letter-spacing:.02em}
+.pr-price{display:flex;align-items:baseline;gap:8px;margin:10px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pr-price{white-space:nowrap}.pr-price b{font-size:clamp(28px,2.6vw,38px);font-weight:800;color:var(--forest);letter-spacing:-.02em}
+.pr-price small{font-size:15px;color:var(--muted)}
+.pr-users{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--deep);margin-bottom:20px;flex:1}.pr-chk{flex:none;display:flex}
+.pr-users b{font-weight:700}
+.pr-chk .pr-yes,.pr-yes{display:inline-flex;align-items:center;justify-content:center;color:var(--forest)}
+.pr-chk .pr-yes{width:22px;height:22px;border-radius:50%;background:var(--forest);color:#fff}
+.pr-chk .pr-yes svg{width:13px;height:13px}
+.pr-btn{width:100%;justify-content:center;text-align:center}
+.pr-card.pop .pr-btn,.pr-card .btn-gold.pr-btn{background:var(--forest);color:#fff;border-color:var(--forest)}
+.pr-card .btn-gold.pr-btn:hover{background:var(--deep)}
+.pr-incl{display:flex;align-items:center;flex-wrap:wrap;gap:14px 30px;background:#EEF1EA;border-radius:16px;padding:18px 26px;margin:22px 0 30px;color:var(--deep);font-size:15px}
+.pr-incl b{font-size:16px;font-weight:800}
+.pr-incl span{display:flex;align-items:center;gap:9px}
+.pr-incl svg{width:24px;height:24px;color:var(--gold-d)}
+.pr-cmp{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pr-cmp table{width:100%;min-width:720px;border-collapse:collapse;table-layout:fixed;font-size:14.5px;color:var(--deep)}
+.pr-cmp th{background:#EEF1EA;font-weight:700;padding:11px 10px;text-align:center}
+.pr-cmp th.pr-ttl{width:30%;background:none;text-align:left;font-size:22px;font-weight:800;padding-left:0}
+.pr-cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;background:#fff}
+.pr-cmp td:first-child{text-align:left;background:none}
+.pr-cmp th:nth-child(4),.pr-cmp td:nth-child(4){background:#F4F6F1}
+.pr-no{color:var(--muted)}
+.pr-note{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin-top:16px}
+.pr-note span{width:18px;height:18px;border-radius:50%;background:var(--muted);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:italic}
+.pr-note em{font-style:normal}
+@media (max-width:980px){.pr-cards{grid-template-columns:repeat(2,1fr);row-gap:48px}}
+@media (max-width:600px){.pr-cards{grid-template-columns:1fr;row-gap:24px}.pr-card.pop{margin-top:24px}.pr-head{align-items:flex-start}.pr-incl{padding:16px 18px}}
 .faq{max-width:780px;margin:0 auto}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .faq summary{font-weight:600;color:var(--forest);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -835,31 +876,57 @@ views.home = () => {
 
 views.pricing = () => {
   const el = document.createElement('div');
-  const P = {
-    m:['₹0','₹999','₹2,499','Custom'], y:['₹0','₹799','₹1,999','Custom']
+  const PL = [
+    { n:'Basic',        m:{p:'₹0',     u:'100'},   y:{p:'₹0',      u:'200'},   cta:'Get started free', free:true },
+    { n:'Engage',       m:{p:'₹2,999', u:'200'},   y:{p:'₹29,999', u:'400'},   cta:'Choose plan' },
+    { n:'Professional', m:{p:'₹4,999', u:'400'},   y:{p:'₹49,999', u:'400'},   cta:'Choose plan', pop:true },
+    { n:'Premium',      m:{p:'₹9,999', u:'1,000'}, y:{p:'₹99,999', u:'1,000'}, cta:'Choose plan' }
+  ];
+  const Y = '<span class="pr-yes" aria-label="Included">' + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>', N = '<span class="pr-no" aria-label="Not included">–</span>';
+  const ROWS = [
+    ['Audience Q&amp;A', Y, Y, Y, Y], ['Polls', '3 polls', 'Unlimited', 'Unlimited', 'Unlimited'],
+    ['Quizzes', N, Y, Y, Y], ['Surveys', N, Y, Y, Y], ['Data exports', N, Y, Y, Y],
+    ['Question moderation', N, N, Y, Y], ['Custom branding', N, N, Y, Y], ['Advanced privacy options', N, N, Y, Y],
+    ['Multiple rooms', N, N, Y, Y], ['Participant SSO', N, N, N, Y], ['Additional participants', N, N, N, 'Premium, upon request']
+  ];
+  const ic = {
+    qa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    poll:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9M3 20h18"/></svg>',
+    ppl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M6.5 19c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5M2 18c0-2.2 1.5-3.8 3.5-3.8M22 18c0-2.2-1.5-3.8-3.5-3.8"/></svg>',
+    cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.5 4.5 3.5 4.8M17 6h3c0 3-1.5 4.5-3.5 4.8M12 14v3M8 20h8M9.5 20l.5-3h4l.5 3"/></svg>'
   };
-  el.innerHTML = navHTML() + '<section class="blk"><div class="wrap" style="text-align:center">' +
-    '<div class="sec-head"><span class="eyebrow">Pricing</span><h2>Simple plans for events of every size</h2><p>Start free. Upgrade when you need bigger audiences and more features.</p></div>' +
-    '<div class="toggle"><button class="on" data-b="m">Monthly</button><button data-b="y">Annual · save 20%</button></div>' +
-    '<div class="plans" style="text-align:left">' +
-      plan('Basic','Forever free for small sessions', 0, ['Up to 100 participants','3 polls per event','Unlimited Q&amp;A','Word clouds'], 'Start free', false) +
-      plan('Engage','For regular meetings & classes', 1, ['Up to 1,000 participants','Unlimited polls','Quizzes with leaderboard','Surveys','Export results'], 'Choose Engage', true) +
-      plan('Professional','For conferences & events', 2, ['Up to 5,000 participants','Everything in Engage','Q&amp;A moderation','Custom branding','Priority support'], 'Choose Professional', false) +
-      plan('Enterprise','For organisations at scale', 3, ['Unlimited participants','Single sign-on','Multiple team accounts','Dedicated success manager'], 'Contact sales', false) +
-    '</div><p class="muted" style="font-size:13px;margin-top:22px">Prices in INR, excluding GST.</p></div></section>' +
+  const card = (x, i) => '<div class="pr-card' + (x.pop ? ' pop' : '') + '">' + (x.pop ? '<div class="pr-ribbon">Most popular</div>' : '') +
+    '<h3>' + x.n.toUpperCase() + '</h3><div class="pr-price"><b data-pp="' + i + '"></b><small data-pu="' + i + '"></small></div>' +
+    '<div class="pr-users"><span class="pr-chk">' + Y + '</span><span>Up to <b data-pn="' + i + '"></b> participants</span></div>' +
+    '<a class="btn ' + (x.free ? 'btn-ghost' : 'btn-gold') + ' pr-btn" href="#host">' + x.cta + '</a></div>';
+  el.innerHTML = navHTML() + '<section class="blk pr"><div class="wrap">' +
+    '<div class="pr-head"><div><h1>Simple pricing. Bigger engagement.</h1><p>Choose the right plan for your audience.</p></div>' +
+      '<div class="pr-switch"><div class="toggle pr-tg"><button data-b="m">Monthly</button><button data-b="y" class="on">Annual</button></div><span class="pr-free">2 months free</span></div></div>' +
+    '<div class="pr-cards">' + PL.map(card).join('') + '</div>' +
+    '<div class="pr-incl"><b>Every plan includes:</b>' +
+      '<span>' + ic.qa + 'Live audience Q&amp;A</span><span>' + ic.poll + 'Interactive polls</span><span>' + ic.ppl + 'Event engagement</span><span>' + ic.cup + 'Audience participation</span></div>' +
+    '<div class="pr-cmp"><table><thead><tr><th class="pr-ttl">Compare plan features</th>' + PL.map(x => '<th>' + x.n + '</th>').join('') + '</tr></thead><tbody>' +
+      ROWS.map(r => '<tr><td>' + r[0] + '</td>' + r.slice(1).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
+    '<p class="pr-note"><span>i</span><em id="pr-note"></em></p>' +
+    '</div></section>' +
     '<section class="blk" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Frequently asked questions</h2></div><div class="faq">' +
-      faq('Do participants need an account?','No. Attendees join from any browser by entering your 6-digit event code at ' + DOMAIN + '.') +
+      faq('Do participants need an account?','No. Attendees join from any browser by scanning the QR code or entering your 6-digit event code at ' + DOMAIN + '.') +
       faq('Can I use MINTO with my slides?','Yes. Open Present mode in a browser tab and switch to it during your talk, or share the screen in Zoom, Teams or Meet.') +
-      faq('Is there a one-time plan for a single event?','Yes — contact us for single-event pricing for conferences and festivals.') +
-      faq('Can participants stay anonymous?','Yes. Names are optional, and questions can be posted anonymously.') +
+      faq('What does “2 months free” mean?','Annual plans cost the same as 10 months of the monthly price, so you get 12 months for the price of 10.') +
+      faq('Can I get more than 1,000 participants?','Yes. Additional participants are available on Premium, upon request.') +
     '</div></div></section>' + footHTML();
-  function plan(n, sub, i, feats, cta, pop){ return '<div class="card plan' + (pop ? ' pop' : '') + '"><h3>' + n + '</h3><div class="price" data-i="' + i + '">' + P.m[i] + (i && i < 3 ? '<small> /month</small>' : '') + '</div><div class="sub">' + sub + '</div><ul>' + feats.map(f => '<li>' + f + '</li>').join('') + '</ul><a class="btn ' + (pop ? 'btn-gold' : 'btn-ghost') + '" href="#host">' + cta + '</a></div>'; }
   function faq(q, a){ return '<details><summary>' + q + '</summary><p>' + a + '</p></details>'; }
+  function show(b){
+    $$('.pr-tg button', el).forEach(x => x.classList.toggle('on', x.dataset.b === b));
+    PL.forEach((x, i) => { const v = x[b];
+      $('[data-pp="' + i + '"]', el).textContent = v.p;
+      $('[data-pu="' + i + '"]', el).textContent = b === 'y' ? '/ year' : '/ month';
+      $('[data-pn="' + i + '"]', el).textContent = v.u; });
+    $('#pr-note', el).textContent = b === 'y' ? 'All prices are per year. Annual plans include 2 months free.' : 'All prices are per month. Choose an annual plan for 2 months free.';
+  }
   wireChrome(el);
-  $$('.toggle button', el).forEach(b => b.onclick = () => {
-    $$('.toggle button', el).forEach(x => x.classList.toggle('on', x === b));
-    $$('.price', el).forEach(p => { const i = +p.dataset.i; p.innerHTML = P[b.dataset.b][i] + (i && i < 3 ? '<small> /month' + (b.dataset.b === 'y' ? ', billed yearly' : '') + '</small>' : ''); });
-  });
+  $$('.pr-tg button', el).forEach(btn => btn.onclick = () => show(btn.dataset.b));
+  show('y');
   return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
 };
 
