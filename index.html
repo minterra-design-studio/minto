@@ -836,6 +836,7 @@ function navHTML(){
   '</div></nav>';
 }
 const CONTACT = { phone:'+91 78923 44104', wa:'https://wa.me/917892344104', email:'info@minterra.in' };
+const BIZ = { legal:'Minterra Design Studio LLP', llpin:'ADB-0191', gstin:'29ACIFM3584B1Z3', city:'Bengaluru, Karnataka, India', web:'www.minterra.in' };
 const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
 const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
@@ -904,12 +905,12 @@ function shrinkLogo(file){
 }
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
-    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls, Q&amp;A, quizzes and word clouds that turn any event into a conversation. A Minterra Craft studio product.</p></div>' +
+    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls, Q&amp;A, quizzes and word clouds that turn any event into a conversation. MINTO by Minterra Design Studio.</p></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Audience Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a><a data-scroll="features">Analytics</a></div>' +
     '<div><h4>Solutions</h4><a data-scroll="uses">Conferences</a><a data-scroll="uses">Workshops &amp; classes</a><a data-scroll="uses">Town halls</a><a data-scroll="uses">Webinars</a></div>' +
-    '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
+    '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://www.minterra.in/" target="_blank" rel="noopener">Minterra Design Studio</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO · ' + DOMAIN + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a></span><span>Made in India by Minterra Craft</span></div></div></footer>';
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a></span><span>MINTO by Minterra Design Studio · Made in India</span></div></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -1048,7 +1049,7 @@ views.pricing = () => {
       $('[data-pn="' + i + '"]', el).textContent = v.u; });
     $('.pr-free', el).style.display = b === 'y' ? '' : 'none';
     $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO ' + x.n + ' plan (' + (b === 'y' ? 'annual, ' + x.y.p + '/year' : 'monthly, ' + x.m.p + '/month') + '). Please share the details.'); });
-    $('#pr-note', el).textContent = b === 'y' ? 'All prices are per year. Annual plans include 2 months free.' : 'All prices are per month. Choose an annual plan for 2 months free.';
+    $('#pr-note', el).textContent = (b === 'y' ? 'All prices are per year. Annual plans include 2 months free.' : 'All prices are per month. Choose an annual plan for 2 months free.') + ' Prices exclude 18% GST — you get a GST tax invoice.';
   }
   wireChrome(el);
   $$('.pr-tg button', el).forEach(btn => btn.onclick = () => show(btn.dataset.b));
@@ -1059,19 +1060,19 @@ views.pricing = () => {
 const LEGAL_UPDATED = '24 December 2026';
 const LEGAL = {
   terms: ['Terms of Service', [
-    ['About these terms', '<p>These terms apply when you use MINTO at ' + DOMAIN + ' (“MINTO”, “we”, “us”), a product of Minterra Craft, India. By creating a host account or joining an event, you agree to them. If you use MINTO on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
+    ['About these terms', '<p>These terms apply when you use MINTO at ' + DOMAIN + ' (“MINTO”, “we”, “us”). MINTO is a product of <b>' + BIZ.legal + '</b> (LLPIN ' + BIZ.llpin + ', GSTIN ' + BIZ.gstin + '), ' + BIZ.city + '. By creating a host account or joining an event, you agree to them. If you use MINTO on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
     ['Accounts', '<ul><li>Hosts need an account with a valid email address and are responsible for keeping their password safe and for everything done in their account.</li><li>Participants join events without an account, using a code or QR code shared by the host.</li></ul>'],
-    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees and exclude GST unless stated otherwise.</li><li>Paid plans are billed in advance for the chosen period (monthly or annual). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Features marked “coming soon” are not yet available and are not part of any plan until they are released.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
+    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees; <b>18% GST is added</b> to the price and you receive a GST tax invoice from ' + BIZ.legal + '.</li><li>Paid plans are billed in advance for the chosen period (monthly or annual). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Features marked “coming soon” are not yet available and are not part of any plan until they are released.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
     ['Acceptable use', '<p>You agree not to use MINTO to post or collect unlawful, abusive, hateful or misleading content; to collect sensitive personal data from participants without their consent; to interfere with the service or other users; or to try to access data that is not yours. Hosts are responsible for the questions they publish and for moderating their events.</p>'],
     ['Your content', '<p>You keep ownership of the content you and your participants create (questions, answers, names, logos). You allow us to store and process it only to run the service for you. You confirm you have the right to use any logo or branding you upload.</p>'],
     ['Availability', '<p>We work to keep MINTO fast and available, but the service is provided “as is”, and we cannot guarantee it will be free of interruptions, especially where participants’ internet connections are poor. We may update or improve features over time.</p>'],
     ['Liability', '<p>To the extent permitted by law, our total liability for any claim relating to MINTO is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>'],
     ['Ending your use', '<p>You can stop using MINTO and ask us to delete your account at any time. We may suspend accounts that break these terms.</p>'],
-    ['Law', '<p>These terms are governed by the laws of India. We may update them; the date at the top shows the latest version.</p>'],
+    ['Law', '<p>These terms are governed by the laws of India, and the courts in Bengaluru, Karnataka have exclusive jurisdiction. We may update them; the date at the top shows the latest version.</p>'],
     ['Contact', '<p>Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a>.</p>']
   ]],
   privacy: ['Privacy Policy', [
-    ['Summary', '<p>MINTO collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
+    ['Summary', '<p>MINTO is operated by ' + BIZ.legal + ', ' + BIZ.city + '. It collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
     ['What we collect', '<ul><li><b>Hosts:</b> email address and password (stored securely by our authentication provider), events, questions, settings and any organisation name, logo and colour you add.</li><li><b>Participants:</b> no account, email or phone number. A random anonymous ID is created in your browser, plus the display name you type (needed for quiz leaderboards), your votes, answers and any questions you post. Questions can be posted anonymously.</li><li><b>Technical data:</b> basic logs such as IP address and browser type, used for security and to keep the service running.</li></ul>'],
     ['How we use it', '<p>To run events (show results, leaderboards and questions), to keep accounts secure, to answer support requests, and — only if analytics is switched on — to understand how visitors use our website so we can improve it and measure our advertising.</p>'],
     ['Where it is stored', '<p>Event data is stored in a managed cloud database (Supabase) in the Mumbai region, India, and sent over encrypted HTTPS connections. The website is hosted on GitHub Pages.</p>'],
@@ -1086,6 +1087,7 @@ const LEGAL = {
     ['Paid plans', '<ul><li>Paid plans are billed in advance for the chosen period.</li><li><b>7-day refund:</b> if you are not satisfied, request a full refund within 7 days of payment, as long as you have not yet run a live event using paid-plan features.</li><li>After 7 days, or once a live event has been run on the paid plan, payments are non-refundable.</li></ul>'],
     ['Cancelling', '<p>You can cancel at any time. Your plan stays active until the end of the period you paid for and will not renew.</p>'],
     ['Service problems', '<p>If an event could not run because of a fault on our side, contact us within 7 days and we will offer a credit or refund for that event.</p>'],
+    ['Invoices', '<p>Every payment comes with a GST tax invoice from ' + BIZ.legal + ' (GSTIN ' + BIZ.gstin + '). If a refund is approved, the original invoice is marked as refunded and a credit note is issued.</p>'],
     ['How to request', '<p>Email <a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO refund request') + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> with your account email and payment details. Approved refunds are returned to the original payment method within 5–7 working days.</p>']
   ]]
 };
@@ -1093,7 +1095,7 @@ views.legal = kind => {
   const el = document.createElement('div'), L = LEGAL[kind];
   el.innerHTML = navHTML() + '<section class="blk" style="padding-top:44px"><div class="wrap legal"><span class="eyebrow">Legal</span><h1>' + L[0] + '</h1><p class="upd">Last updated ' + LEGAL_UPDATED + '</p>' +
     L[1].map(x => '<h2>' + x[0] + '</h2>' + x[1]).join('') +
-    '<p class="note">Questions about this page? Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>.</p></div></section>' + footHTML();
+    '<p class="note">' + BIZ.legal + ' · LLPIN ' + BIZ.llpin + ' · GSTIN ' + BIZ.gstin + ' · ' + BIZ.city + '<br>Questions about this page? Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp ' + CONTACT.phone + '.</p></div></section>' + footHTML();
   wireChrome(el);
   return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
 };
