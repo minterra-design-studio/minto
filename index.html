@@ -150,7 +150,7 @@ section.blk{padding:88px 0}
 .cta-band p{opacity:.8;margin-bottom:28px;font-size:17px}
 
 footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32px;margin-top:88px}
-.foot .grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px}
+.foot .grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:36px}
 .foot h4{color:#fff;font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
 .foot a{display:block;text-decoration:none;font-size:14px;margin-bottom:10px;cursor:pointer}
 .foot a:hover{color:var(--gold)}
@@ -210,6 +210,12 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .pr-note{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin-top:16px}
 .pr-note span{width:18px;height:18px;border-radius:50%;background:var(--muted);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:italic}
 .pr-note em{font-style:normal}
+.pr-contact{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--forest);color:#fff;border-radius:16px;padding:24px 28px;margin-top:30px}
+.pr-contact h3{font-size:22px;font-weight:800;color:#fff}.pr-contact p{color:#E8E6DA;margin-top:4px;font-size:15px}
+.pr-cbtns{display:flex;gap:12px;flex-wrap:wrap}
+.pr-cbtns .btn{display:inline-flex;align-items:center;gap:8px}
+.pr-wa{background:#25D366;color:#fff;border:0}.pr-wa:hover{background:#1EBE5A;color:#fff}
+.pr-mail{background:#fff;color:var(--forest)}
 @media (max-width:980px){.pr-cards{grid-template-columns:repeat(2,1fr);row-gap:48px}}
 @media (max-width:600px){.pr-cards{grid-template-columns:1fr;row-gap:24px}.pr-card.pop{margin-top:24px}.pr-head{align-items:flex-start}.pr-incl{padding:16px 18px}}
 .faq{max-width:780px;margin:0 auto}
@@ -783,12 +789,17 @@ function navHTML(){
     '<button class="menu-btn" id="menubtn" aria-label="Menu">☰</button>' +
   '</div></nav>';
 }
+const CONTACT = { phone:'+91 78923 44104', wa:'https://wa.me/917892344104', email:'info@minterra.in' };
+const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
+const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
+const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
     '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls, Q&amp;A, quizzes and word clouds that turn any event into a conversation. A Minterra Craft studio product.</p></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Audience Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a><a data-scroll="features">Analytics</a></div>' +
     '<div><h4>Solutions</h4><a data-scroll="uses">Conferences</a><a data-scroll="uses">Workshops &amp; classes</a><a data-scroll="uses">Town halls</a><a data-scroll="uses">Webinars</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
+    '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a></div>' +
   '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO · ' + DOMAIN + '</span><span>Made in India by Minterra Craft</span></div></div></footer>';
 }
 function wireChrome(root){
@@ -898,7 +909,7 @@ views.pricing = () => {
   const card = (x, i) => '<div class="pr-card' + (x.pop ? ' pop' : '') + '">' + (x.pop ? '<div class="pr-ribbon">Most popular</div>' : '') +
     '<h3>' + x.n.toUpperCase() + '</h3><div class="pr-price"><b data-pp="' + i + '"></b><small data-pu="' + i + '"></small></div>' +
     '<div class="pr-users"><span class="pr-chk">' + Y + '</span><span>Up to <b data-pn="' + i + '"></b> participants</span></div>' +
-    '<a class="btn ' + (x.free ? 'btn-ghost' : 'btn-gold') + ' pr-btn" href="#host">' + x.cta + '</a></div>';
+    (x.free ? '<a class="btn btn-ghost pr-btn" href="#host">' + x.cta + '</a>' : '<a class="btn btn-gold pr-btn" data-wa="' + i + '" target="_blank" rel="noopener" href="' + CONTACT.wa + '">' + x.cta + '</a>') + '</div>';
   el.innerHTML = navHTML() + '<section class="blk pr"><div class="wrap">' +
     '<div class="pr-head"><div><h1>Simple pricing. Bigger engagement.</h1><p>Choose the right plan for your audience.</p></div>' +
       '<div class="pr-switch"><div class="toggle pr-tg"><button data-b="m">Monthly</button><button data-b="y" class="on">Annual</button></div><span class="pr-free">2 months free</span></div></div>' +
@@ -908,6 +919,9 @@ views.pricing = () => {
     '<div class="pr-cmp"><table><thead><tr><th class="pr-ttl">Compare plan features</th>' + PL.map(x => '<th>' + x.n + '</th>').join('') + '</tr></thead><tbody>' +
       ROWS.map(r => '<tr><td>' + r[0] + '</td>' + r.slice(1).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
     '<p class="pr-note"><span>i</span><em id="pr-note"></em></p>' +
+    '<div class="pr-contact"><div><h3>Questions or a custom plan?</h3><p>Message us on WhatsApp or email and we’ll help you pick the right plan.</p></div>' +
+      '<div class="pr-cbtns"><a class="btn pr-wa" target="_blank" rel="noopener" href="' + waLink('Hi, I would like to know more about MINTO plans.') + '">' + ICON_WA + 'WhatsApp ' + CONTACT.phone + '</a>' +
+      '<a class="btn btn-ghost pr-mail" href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO plans enquiry') + '">' + ICON_MAIL + CONTACT.email + '</a></div></div>' +
     '</div></section>' +
     '<section class="blk" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Frequently asked questions</h2></div><div class="faq">' +
       faq('Do participants need an account?','No. Attendees join from any browser by scanning the QR code or entering your 6-digit event code at ' + DOMAIN + '.') +
@@ -922,6 +936,8 @@ views.pricing = () => {
       $('[data-pp="' + i + '"]', el).textContent = v.p;
       $('[data-pu="' + i + '"]', el).textContent = b === 'y' ? '/ year' : '/ month';
       $('[data-pn="' + i + '"]', el).textContent = v.u; });
+    $('.pr-free', el).style.display = b === 'y' ? '' : 'none';
+    $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO ' + x.n + ' plan (' + (b === 'y' ? 'annual, ' + x.y.p + '/year' : 'monthly, ' + x.m.p + '/month') + '). Please share the details.'); });
     $('#pr-note', el).textContent = b === 'y' ? 'All prices are per year. Annual plans include 2 months free.' : 'All prices are per month. Choose an annual plan for 2 months free.';
   }
   wireChrome(el);
