@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
 <style>
 :root{
-  --bg:#F8F8F5; --sage:#EDEEE9; --line:#D3D5CE; --forest:#364330; --deep:#243020;
+  --bg:#F8F8F5; --sage:#EDEEE9; --line:#D3D5CE; --forest:#364330; --deep:#243020; --r2:#61775A; --r3:#97AB8D; --hi:#4A5C42; --glow:#2E3D29;
   --gold:#C8A96E; --gold-d:#A88B52; --gold-l:#F3ECDD; --muted:#5A6452; --ink:#1C1C1C; --white:#fff;
   --ok:#4F7A43; --bad:#A4513F;
   --r:14px; --shadow:0 1px 2px rgba(36,48,32,.06),0 8px 28px rgba(36,48,32,.08);
@@ -260,6 +260,44 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--forest)}
 .tag.gold{background:var(--gold-l);color:var(--gold-d)}
 .tag.ok{background:#E4EEDF;color:var(--ok)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.brand img{height:34px;width:auto;max-width:170px;object-fit:contain;display:block;flex:none}
+.brand b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pz-tl{display:flex;align-items:center;gap:18px;min-width:0}
+.pz-top .brand{background:#fff;border-radius:10px;padding:6px 14px;color:var(--deep);font-size:clamp(14px,1.2vw,21px)}
+.pz-top .brand img{height:clamp(26px,2.4vw,42px);max-width:clamp(110px,11vw,200px)}
+.rules .brand.big,.pz-lobby .brand.big{flex-direction:column;gap:8px;margin-bottom:6px}
+.rules .brand.big img,.pz-lobby .brand.big img{height:clamp(44px,5vw,84px);max-width:clamp(180px,20vw,360px)}
+.rules .brand.big b,.pz-lobby .brand.big b{font-size:clamp(16px,1.5vw,26px);color:var(--deep)}
+.pz-pow{position:absolute;right:40px;bottom:36px;font-size:15px;color:rgba(255,255,255,.75)}
+.powered{text-decoration:none;color:inherit;display:inline-flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600}
+.powered .wm{font-size:1.25em}
+.pv-org{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:4px}
+.app-top .brand img{height:30px;max-width:130px}.app-top .brand b{max-width:140px;color:var(--forest);font-size:16px}
+.pv-pow{text-align:center;margin-top:28px;color:var(--muted)}
+.name-card .brand{margin-bottom:12px;flex-direction:column;gap:6px}.name-card .brand b{white-space:normal;text-align:center}.name-card .brand img{height:48px;max-width:200px}.name-card .brand b{color:var(--forest)}
+.org-card{padding:20px 22px;margin-bottom:22px}
+.org-sum{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.org-sum .brand img{height:40px;max-width:180px}.org-sum .brand b{font-size:18px;color:var(--forest)}
+.org-meta{display:flex;align-items:center;gap:12px}
+.org-plan{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);background:var(--gold-l);padding:5px 10px;border-radius:99px}
+.org-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:6px}
+.org-logo{display:flex;gap:14px;align-items:center}
+.org-logo-box{width:150px;height:72px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;flex:none;font-size:12px}
+.org-logo-box img{max-width:136px;max-height:60px;object-fit:contain}
+.org-col{display:flex;align-items:center;gap:10px;font-size:14px}
+.org-col input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.org-planline{font-size:13px;color:var(--muted);margin-top:16px}.org-planline a{color:var(--gold-d);font-weight:700}
+.org-mini{border-radius:12px;padding:14px;background:radial-gradient(120% 120% at 70% 30%,var(--glow) 0%,var(--deep) 60%);color:#fff;font-size:13px}
+.om-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-height:34px}
+.om-top .brand{background:#fff;border-radius:8px;padding:4px 10px;color:var(--deep);font-size:13px}.om-top .brand img{height:24px;max-width:110px}.om-top .brand b{max-width:150px}
+.om-ph{border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:5px 10px;opacity:.75}
+.om-card{background:var(--bg);border-radius:10px;padding:10px;display:grid;gap:6px}
+.om-row{display:flex;align-items:center;gap:8px;border-radius:8px;padding:7px 10px;font-weight:700;color:#fff}
+.om-row i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:11px}
+.om-row.r1{background:var(--forest)}.om-row.r1 i{background:var(--gold);color:#fff}.om-row.r2{background:var(--r2)}.om-row.r3{background:var(--r3)}
+.om-pow{text-align:right;margin-top:8px;opacity:.75;font-size:11px}.om-pow .wm{font-size:1.2em}
+@media (max-width:700px){.org-grid{grid-template-columns:1fr}}
 .linkbtn{background:none;border:0;color:var(--gold-d);font-weight:600;cursor:pointer;font-size:12px;padding:0}
 .done-box{text-align:center;padding:18px;border-radius:12px;background:#E4EEDF;color:var(--ok);font-weight:600;margin-bottom:18px}
 
@@ -347,7 +385,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 
 
 /* live quiz — present */
-.pz{min-height:100vh;background:radial-gradient(120% 120% at 70% 30%,#2E3D29 0%,var(--deep) 60%);color:#fff;display:grid;grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:36px;padding:28px 40px 110px;position:relative}
+.pz{min-height:100vh;background:radial-gradient(120% 120% at 70% 30%,var(--glow) 0%,var(--deep) 60%);color:#fff;display:grid;grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:36px;padding:28px 40px 110px;position:relative}
 .pz-left{display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:56px}
 .pz-qr{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:280px;aspect-ratio:1}
 .pz-qr svg{width:100%;height:100%;display:block}
@@ -418,12 +456,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pz-card.light .res-bar{background:#ECEDE8;border-radius:12px;padding:10px 22px;margin-bottom:10px}
 .pz-card.light .res-bar .lab span{font-weight:700}
 .pz-card.light .res-bar .trk{background:#fff}
-.slb .row.r1{background:#364330;color:#fff}
-.slb .row.r2{background:#61775A;color:#fff}
-.slb .row.r3{background:#97AB8D;color:#fff}
+.slb .row.r1{background:var(--forest);color:#fff}
+.slb .row.r2{background:var(--r2);color:#fff}
+.slb .row.r3{background:var(--r3);color:#fff}
 .slb .row.r1 .c,.slb .row.r2 .c,.slb .row.r3 .c{color:#fff}
 .slb .row .md{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.6);font-weight:800}
-.slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:#61775A}.slb .row.r3 .md{background:#fff;color:#6F8566}
+.slb .row.r1 .md{background:#C8A96E;color:#fff}.slb .row.r2 .md{background:#fff;color:var(--r2)}.slb .row.r3 .md{background:#fff;color:var(--r3)}
 .slb h1.sm{font-size:clamp(22px,2.1vw,36px);margin:0 0 12px}
 .pz.pz-rules{grid-template-columns:minmax(0,1fr)}.pz.pz-rules .pz-left{display:none}
 .rules{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 40px;overflow:hidden;text-align:center}
@@ -431,7 +469,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .rules h1{color:var(--deep);font-size:clamp(34px,3.6vw,64px);font-weight:800;margin:4px 0 clamp(18px,2.4vw,40px)}
 .rules .rsteps{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,1.2vw,20px);width:100%}
 .rules .rstep{flex:1;max-width:330px;display:flex;flex-direction:column;align-items:center;animation:stepIn .6s cubic-bezier(.2,1.3,.4,1) both}
-.rules .ico{position:relative;width:clamp(96px,9vw,160px);height:clamp(96px,9vw,160px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A5C42,#243020);color:#E9CF8F;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(36,48,32,.25),inset 0 0 0 6px rgba(200,169,110,.35);margin-bottom:clamp(12px,1.4vw,22px)}
+.rules .ico{position:relative;width:clamp(96px,9vw,160px);height:clamp(96px,9vw,160px);border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--hi),var(--deep));color:#E9CF8F;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(36,48,32,.25),inset 0 0 0 6px rgba(200,169,110,.35);margin-bottom:clamp(12px,1.4vw,22px)}
 .rules .ico svg{width:52%;height:52%}
 .rules .num{position:absolute;top:2%;right:2%;width:32%;height:32%;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;font-size:clamp(16px,1.6vw,28px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg)}
 .rules .rstep b{color:var(--deep);font-size:clamp(22px,2.2vw,38px);font-weight:800}
@@ -545,7 +583,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .qz-msg{margin:18px 0 6px;padding:16px;border-radius:12px;background:var(--sage);color:var(--forest);font-weight:600}
 .qz-msg.ok{background:#E4EEDF;color:var(--ok)}.qz-msg.bad{background:#F5E4DF;color:var(--bad)}
 .pl{display:flex;flex-direction:column;align-items:center;padding:8px 2px 4px}
-.pl-badge{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A5C42,#243020);color:#E9CF8F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(36,48,32,.28),inset 0 0 0 5px rgba(200,169,110,.4);animation:plPop .7s cubic-bezier(.2,1.6,.4,1)}
+.pl-badge{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--hi),var(--deep));color:#E9CF8F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(36,48,32,.28),inset 0 0 0 5px rgba(200,169,110,.4);animation:plPop .7s cubic-bezier(.2,1.6,.4,1)}
 .pl-badge svg{width:44px;height:44px}
 @keyframes plPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
 .pl-k{margin-top:16px;font-size:13px;letter-spacing:.3em;font-weight:800;color:var(--gold-d)}
@@ -581,9 +619,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .pb-row .md{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .pb-row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pb-row .nm small{font-weight:600;opacity:.8}
 .pb-row .c{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.pb-row.r1{background:#364330;color:#fff}.pb-row.r2{background:#61775A;color:#fff}.pb-row.r3{background:#97AB8D;color:#fff}
+.pb-row.r1{background:var(--forest);color:#fff}.pb-row.r2{background:var(--r2);color:#fff}.pb-row.r3{background:var(--r3);color:#fff}
 .pb-row.r1 .c,.pb-row.r2 .c,.pb-row.r3 .c{color:#fff}
-.pb-row.r1 .md{background:#C8A96E;color:#fff}.pb-row.r2 .md{color:#61775A}.pb-row.r3 .md{color:#6F8566}
+.pb-row.r1 .md{background:#C8A96E;color:#fff}.pb-row.r2 .md{color:var(--r2)}.pb-row.r3 .md{color:var(--r3)}
 .pb-row.me{box-shadow:0 0 0 3px var(--gold)}
 .pb-you{margin-top:12px;font-size:15px;color:var(--muted)}.pb-you b{color:var(--forest)}
 .qz-big{font-size:42px;font-weight:800;color:var(--forest);margin:6px 0}
@@ -793,6 +831,53 @@ const CONTACT = { phone:'+91 78923 44104', wa:'https://wa.me/917892344104', emai
 const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
 const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+/* ---------- organisation branding ---------- */
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const mixRGB = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const lumRGB = a => { const c = a.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+function brandVars(hex){
+  if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return null;
+  let c = hex2rgb(hex), n = 0;
+  while (1.05 / (lumRGB(c) + 0.05) < 4.5 && n++ < 40) c = mixRGB(c, [0, 0, 0], 0.07);   // keep white text readable on light colours
+  const W = [255, 255, 255], K = [0, 0, 0];
+  return { '--forest': rgb2hex(c), '--deep': rgb2hex(mixRGB(c, K, 0.38)), '--r2': rgb2hex(mixRGB(c, W, 0.22)), '--r3': rgb2hex(mixRGB(c, W, 0.42)), '--hi': rgb2hex(mixRGB(c, W, 0.14)), '--glow': rgb2hex(mixRGB(c, K, 0.18)) };
+}
+const brandStyle = hex => Object.entries(brandVars(hex) || {}).map(([k, v]) => k + ':' + v).join(';');
+const brandCache = {};
+async function loadBrand(code){
+  if (code in brandCache) return brandCache[code];
+  try { brandCache[code] = (await must(sb.rpc('event_brand', { p_code: code }))) || null; } catch(e) { brandCache[code] = null; }
+  return brandCache[code];
+}
+function applyBrand(root, b){ const v = b && brandVars(b.color); if (v) Object.entries(v).forEach(([k, x]) => root.style.setProperty(k, x)); }
+const hasBrand = b => !!(b && (b.name || b.logo));
+function brandMark(b, cls){ return hasBrand(b) ? '<span class="brand' + (cls ? ' ' + cls : '') + '">' + (b.logo ? '<img src="' + esc(b.logo) + '" alt="' + esc(b.name || 'Logo') + '">' : '') + (b.name ? '<b>' + esc(b.name) + '</b>' : '') + '</span>' : ''; }
+const POWERED = '<a class="powered" href="https://www.mintstudio.in" target="_blank" rel="noopener">Powered by ' + WORDMARK + '</a>';
+function shrinkLogo(file){
+  return new Promise((resolve, reject) => {
+    if (!/^image\//.test(file.type)) return reject(new Error('Please choose an image file'));
+    if (file.size > 10 * 1024 * 1024) return reject(new Error('That image is too large (max 10 MB)'));
+    const rd = new FileReader();
+    rd.onerror = () => reject(new Error('Could not read that file'));
+    rd.onload = () => {
+      if (file.type === 'image/svg+xml') return rd.result.length <= 240000 ? resolve(rd.result) : reject(new Error('That SVG is too large — try a PNG'));
+      const im = new Image();
+      im.onerror = () => reject(new Error('Could not open that image'));
+      im.onload = () => {
+        const k = Math.min(1, 600 / im.width, 240 / im.height), cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        let out = cv.toDataURL('image/png');
+        if (out.length > 240000) out = cv.toDataURL('image/webp', 0.9);
+        if (out.length > 240000) out = cv.toDataURL('image/jpeg', 0.85);
+        out.length > 240000 ? reject(new Error('That logo is too detailed — try a smaller image')) : resolve(out);
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
     '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls, Q&amp;A, quizzes and word clouds that turn any event into a conversation. A Minterra Craft studio product.</p></div>' +
@@ -965,15 +1050,15 @@ views.join = () => {
 /* participant */
 views.e = code => {
   const el = document.createElement('div');
-  el.innerHTML = '<div class="app-top"><div class="wrap"><a class="logo" href="#home">' + WORDMARK + '</a><span class="code-badge">#' + esc(code) + '</span><span id="pv-conn" class="mode-badge" style="margin-left:auto">Connecting…</span></div></div>' +
+  el.innerHTML = '<div class="app-top"><div class="wrap"><a class="logo" id="pv-logo" href="#home">' + WORDMARK + '</a><span class="code-badge">#' + esc(code) + '</span><span id="pv-conn" class="mode-badge" style="margin-left:auto">Connecting…</span></div></div>' +
     '<div class="pv"><div id="pv-missing"></div><div id="pv-main" class="hidden">' +
-      '<h2 id="pv-name"></h2><p class="muted" style="font-size:13px;margin-bottom:16px">Joined as <b id="pv-me"></b> · <button class="linkbtn" id="pv-rename">change name</button></p>' +
+      '<div id="pv-org" class="pv-org hidden"></div><h2 id="pv-name"></h2><p class="muted" style="font-size:13px;margin-bottom:16px">Joined as <b id="pv-me"></b> · <button class="linkbtn" id="pv-rename">change name</button></p>' +
       '<div id="pv-rename-box" class="hidden" style="display:flex;gap:8px;margin-bottom:16px"><input id="pv-rename-in" maxlength="40" placeholder="Your name"><button class="btn btn-green btn-sm" id="pv-rename-ok">Save</button></div>' +
       '<div class="tabs"><button class="on" data-t="polls">Polls</button><button data-t="qa">Q&amp;A <span id="pv-qn"></span></button></div>' +
       '<div data-p="polls"><div id="pv-form"></div><div id="pv-res"></div></div>' +
       '<div data-p="qa" class="hidden"><div id="qa-closed" class="hidden card empty">The host has closed Q&amp;A for now.</div><div id="qa-ask" class="card" style="padding:16px;margin-bottom:18px"><textarea id="qa-text" maxlength="280" placeholder="Type your question"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap"><label class="switch"><input type="checkbox" id="qa-anon"> Ask anonymously</label><button class="btn btn-gold btn-sm" id="qa-send">Send question</button></div></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="color:var(--forest)" id="qa-count"></b><select id="qa-sort" style="width:auto;padding:6px 10px;font-size:13px"><option value="pop">Popular</option><option value="new">Recent</option></select></div><div id="qa-list"></div></div>' +
-    '</div></div>';
+    '</div><div id="pv-pow" class="pv-pow hidden">' + POWERED + '</div></div>';
   if (!sb) { $('#pv-missing', el).innerHTML = notConnectedHTML; $('#pv-conn', el).textContent = 'Offline'; return {el}; }
   $('#pv-missing', el).innerHTML = '<div class="empty">Joining event…</div>';
   let S = null, feed = null, uid = null, formSig = '', sel = null, ratingSel = 0, surveyState = {}, sending = false;
@@ -1174,10 +1259,17 @@ views.e = code => {
     if (t) { t.textContent = Math.max(0, Math.ceil(rem)); t.classList.toggle('low', rem <= 5); }
     if (rem <= 0 && !qzSig.includes(':true:')) render();
   }, 250);
+  let brand = null;
+  function paintBrand(b){
+    brand = b; applyBrand(el, b);
+    if (hasBrand(b)) $('#pv-logo', el).innerHTML = b.logo ? brandMark({ logo: b.logo, name: '' }) : brandMark({ name: b.name });
+    const o = $('#pv-org', el); o.textContent = (b && b.name) || ''; o.classList.toggle('hidden', !(b && b.name && b.logo));
+    $('#pv-pow', el).classList.toggle('hidden', !(b && b.powered));
+  }
   function askName(evName){
     return new Promise(resolve => {
       const box = $('#pv-missing', el);
-      box.innerHTML = '<div class="card name-card"><span class="eyebrow">Joining</span><h2 style="margin:8px 0 4px;font-size:24px">' + esc(evName) + '</h2><p class="muted">Enter your name to join. It will appear on the big screen and leaderboard.</p><input id="nm-in" maxlength="40" placeholder="Your name" autocomplete="name" value="' + esc(my.name) + '"><button class="btn btn-gold" id="nm-go" style="width:100%">Join</button></div>';
+      box.innerHTML = '<div class="card name-card">' + brandMark(brand) + '<span class="eyebrow" style="display:block">Joining</span><h2 style="margin:8px 0 4px;font-size:24px">' + esc(evName) + '</h2><p class="muted">Enter your name to join. It will appear on the big screen and leaderboard.</p><input id="nm-in" maxlength="40" placeholder="Your name" autocomplete="name" value="' + esc(my.name) + '"><button class="btn btn-gold" id="nm-go" style="width:100%">Join</button></div>';
       const go = () => { const v = $('#nm-in', el).value.trim().slice(0, 40); if (v.length < 2) { toast('Please enter your name'); return; } resolve(v); };
       $('#nm-go', el).onclick = go;
       $('#nm-in', el).onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -1212,7 +1304,9 @@ views.e = code => {
   (async () => {
     try {
       const s = await ensureGuest(); uid = s.user.id;
+      const brandP = loadBrand(code);
       const ev = await must(sb.from('events').select('code,name').eq('code', code).maybeSingle());
+      if (ev) paintBrand(await brandP);
       if (!ev) { $('#pv-missing', el).innerHTML = '<div class="empty"><b style="color:var(--forest)">No event found with code #' + esc(code) + '</b><p style="margin:8px 0 18px">Check the code on the presenter’s screen and try again.</p><a class="btn btn-gold" href="#join">Try another code</a></div>'; $('#pv-conn', el).textContent = 'Not found'; return; }
       const [pa, rs, lk, qq] = await Promise.all([
         must(sb.from('participants').select('name').eq('event', code).eq('user_id', uid).maybeSingle()),
@@ -1237,6 +1331,58 @@ views.e = code => {
   return { el, destroy(){ feed && feed.stop(); clearInterval(qzTick); } };
 };
 
+/* host: organisation branding */
+const PLAN_NAMES = { basic:'Basic', engage:'Engage', professional:'Professional', premium:'Premium' };
+const planHidesPowered = p => p === 'professional' || p === 'premium';
+function brandPreviewHTML(b, plan){
+  return '<div class="org-mini" style="' + brandStyle(b.color) + '"><div class="om-top">' + (brandMark(b) || '<span class="om-ph">Your logo &amp; name</span>') + '<span>Leaderboard</span></div>' +
+    '<div class="om-card">' + ['Ananya', 'Rahul', 'Priya'].map((n, i) => '<div class="om-row r' + (i + 1) + '"><i>' + (i + 1) + '</i>' + n + '</div>').join('') + '</div>' +
+    (planHidesPowered(plan) ? '' : '<div class="om-pow">Powered by ' + WORDMARK + '</div>') + '</div>';
+}
+async function orgPanel(box){
+  let o = { name: null, logo: null, color: null, plan: 'basic' }, editing = false, draft = null, saving = false;
+  try { o = (await must(sb.rpc('my_org'))) || o; } catch(e) {}
+  const planName = p => PLAN_NAMES[p] || 'Basic';
+  function paint(){
+    if (!editing) {
+      box.innerHTML = '<div class="card org-card"><div class="org-sum">' +
+        (hasBrand(o) ? brandMark(o) : '<div><b style="color:var(--forest)">Add your organisation’s branding</b><p class="muted" style="font-size:13px;margin-top:2px">Show your name, logo and colour on the big screen and on every participant’s phone.</p></div>') +
+        '<div class="org-meta"><span class="org-plan">' + planName(o.plan) + ' plan</span><button class="btn btn-ghost btn-sm" id="org-edit">' + (hasBrand(o) || o.color ? 'Edit branding' : 'Add branding') + '</button></div></div></div>';
+      $('#org-edit', box).onclick = () => { editing = true; draft = { name: o.name || '', logo: o.logo || '', color: o.color || '' }; paint(); };
+      return;
+    }
+    box.innerHTML = '<div class="card org-card">' +
+      '<h3 style="font-size:19px">Organisation branding</h3><p class="muted" style="font-size:13px">Used for all your events — on the presentation screen and on participants’ phones.</p>' +
+      '<div class="org-grid"><div>' +
+        '<label class="lbl" for="org-n">Organisation name</label><input id="org-n" maxlength="80" placeholder="e.g. Acme Corporation" value="' + esc(draft.name) + '">' +
+        '<label class="lbl">Logo</label><div class="org-logo"><div class="org-logo-box">' + (draft.logo ? '<img src="' + esc(draft.logo) + '" alt="Logo">' : '<span class="muted">No logo yet</span>') + '</div>' +
+          '<div><label class="btn btn-ghost btn-sm" for="org-f" style="cursor:pointer">' + (draft.logo ? 'Change logo' : 'Upload logo') + '</label><input type="file" id="org-f" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>' +
+          (draft.logo ? ' <button class="linkbtn" id="org-rm" type="button">Remove</button>' : '') + '<p class="muted" style="font-size:12px;margin-top:6px">PNG with a transparent background works best.</p></div></div>' +
+        '<label class="lbl" for="org-c">Brand colour</label><div class="org-col"><input type="color" id="org-c" value="' + esc(draft.color || '#364330') + '"><span id="org-cv">' + esc(draft.color || 'MINTO green (default)') + '</span>' +
+          (draft.color ? '<button class="linkbtn" id="org-cr" type="button">Use default</button>' : '') + '</div>' +
+      '</div><div><label class="lbl">Preview</label><div id="org-pv"></div></div></div>' +
+      '<p class="org-planline">' + (planHidesPowered(o.plan) ? '✓ “Powered by MINTO” is hidden on your ' + planName(o.plan) + ' plan.' : '“Powered by MINTO” is shown on the ' + planName(o.plan) + ' plan. <a href="#pricing">Upgrade to Professional</a> to remove it.') + '</p>' +
+      '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-gold" id="org-save" type="button">Save branding</button><button class="btn btn-ghost" id="org-cancel" type="button">Cancel</button></div></div>';
+    const pv = () => { $('#org-pv', box).innerHTML = brandPreviewHTML(draft, o.plan); };
+    pv();
+    $('#org-n', box).oninput = e => { draft.name = e.target.value; pv(); };
+    $('#org-c', box).oninput = e => { draft.color = e.target.value.toUpperCase(); $('#org-cv', box).textContent = draft.color; pv(); };
+    const cr = $('#org-cr', box); if (cr) cr.onclick = () => { draft.color = ''; paint(); };
+    const rm = $('#org-rm', box); if (rm) rm.onclick = () => { draft.logo = ''; paint(); };
+    $('#org-f', box).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { draft.logo = await shrinkLogo(f); paint(); } catch(err) { toast(errMsg(err)); } };
+    $('#org-cancel', box).onclick = () => { editing = false; paint(); };
+    $('#org-save', box).onclick = async () => {
+      if (saving) return; saving = true;
+      try {
+        o = (await must(sb.rpc('save_org', { p_name: draft.name.trim(), p_logo: draft.logo || '', p_color: draft.color || '' }))) || o;
+        Object.keys(brandCache).forEach(k => delete brandCache[k]);
+        editing = false; paint(); toast('Branding saved — it shows on all your events');
+      } catch(err) { toast(errMsg(err)); } finally { saving = false; }
+    };
+  }
+  paint();
+}
+
 /* host: sign-in + events list */
 views.host = () => {
   const el = document.createElement('div');
@@ -1251,6 +1397,7 @@ views.host = () => {
     hb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px"><div><span class="eyebrow">Host dashboard</span><h2 style="font-size:34px;margin-top:8px">Your events</h2><p class="muted" style="font-size:14px;margin-top:4px">Signed in as ' + esc(s.user.email || '') + ' · <button class="linkbtn" id="so">Sign out</button></p></div></div>' +
       '<form class="card" id="newev" style="padding:22px;margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:12px;align-items:end"><div><label class="lbl" style="margin-top:0" for="evn">Event name</label><input id="evn" maxlength="80" placeholder="e.g. Design Summit 2027 — Day 1"></div><div><label class="lbl" style="margin-top:0" for="evd">Date</label><input id="evd" type="date"></div><button class="btn btn-gold" type="submit">Create event</button></form><div id="evlist"><div class="empty">Loading your events…</div></div>';
     if (window.innerWidth < 700) $('#newev', hb).style.gridTemplateColumns = '1fr';
+    const ob = document.createElement('div'); ob.id = 'orgbox'; hb.insertBefore(ob, $('#newev', hb)); orgPanel(ob);
     $('#so', hb).onclick = async () => { await sb.auth.signOut(); show(); };
     $('#newev', hb).onsubmit = async e => {
       e.preventDefault();
@@ -1561,12 +1708,19 @@ views.present = code => {
   const joinBase = (CFG.PUBLIC_URL || (location.origin + location.pathname)).replace(/\/$/, '');
   const joinHost = joinBase.replace(/^https?:\/\//, '');
   el.innerHTML = '<div class="pz-left"><div class="pz-qr">' + qrSVG(joinBase + '/#e-' + code) + '</div><div class="pz-join">Join at<b>' + esc(joinHost) + '</b><span class="cd">#' + esc(fmtCode(code)) + '</span></div></div>' +
-    '<div class="pz-right"><div class="pz-top"><span id="pz-title"></span><span class="cnt" id="pz-cnt"></span></div><div class="pz-card" id="pz-card"><div class="pz-center"><h1>Connecting…</h1></div></div></div>' +
+    '<div class="pz-right"><div class="pz-top"><span class="pz-tl"><span id="pz-brand"></span><span id="pz-title"></span></span><span class="cnt" id="pz-cnt"></span></div><div class="pz-card" id="pz-card"><div class="pz-center"><h1>Connecting…</h1></div></div></div>' +
     '<div class="pz-ctrl hidden" id="pz-ctrl"><button class="stop" data-c="stop" title="Stop quiz"><svg width="14" height="14" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#fff"/></svg></button>' +
     '<button data-c="prev">← Prev</button><button data-c="board" title="Leaderboard">' + ICON_TROPHY + '</button><button data-c="next">Next →</button>' +
-    '<span class="lbl" id="pz-lbl"></span><span class="sep"></span><button data-c="full" title="Full screen">⛶</button><a href="#host-' + esc(code) + '" style="color:#fff;text-decoration:none;padding:10px 12px;font-size:14px;opacity:.8">Dashboard</a></div>';
+    '<span class="lbl" id="pz-lbl"></span><span class="sep"></span><button data-c="full" title="Full screen">⛶</button><a href="#host-' + esc(code) + '" style="color:#fff;text-decoration:none;padding:10px 12px;font-size:14px;opacity:.8">Dashboard</a></div>' +
+    '<div class="pz-pow hidden" id="pz-pow">' + POWERED + '</div>';
   if (!sb) { $('#pz-card', el).innerHTML = notConnectedHTML; return {el}; }
-  let S = null, src = null, isHost = false, busy = false, autoDone = '', tick = null, drawnSig = '';
+  let S = null, src = null, isHost = false, busy = false, autoDone = '', tick = null, drawnSig = '', brand = null;
+  loadBrand(code).then(b => {
+    brand = b; applyBrand(el, b);
+    $('#pz-brand', el).innerHTML = brandMark(b);
+    $('#pz-pow', el).classList.toggle('hidden', !(b && b.powered));
+    drawnSig = ''; try { if (S) draw(); } catch(e) {}
+  });
   const ctl = async (action, poll) => {
     if (busy) return; busy = true;
     try { await must(sb.rpc('quiz_control', { p_code: code, p_action: action, p_poll: poll || null })); src && src.now && src.now(); }
@@ -1640,10 +1794,11 @@ views.present = code => {
     const sig = 'lobby:' + title + ':' + n + ':' + list.map(keyOf).join(','); if (sig === drawnSig) return; drawnSig = sig;
     let box = card.querySelector('.pz-cloud');
     if (!box) {
-      card.innerHTML = '<div class="pz-lobby"><div class="hd"><div><h1 class="lt"></h1><p class="sub"></p></div><div class="pz-big"><span class="nn"></span><small></small></div></div><div class="pz-cloud"></div><div class="more sub" style="font-size:16px"></div></div>';
+      card.innerHTML = '<div class="pz-lobby"><div class="lb-brand"></div><div class="hd"><div><h1 class="lt"></h1><p class="sub"></p></div><div class="pz-big"><span class="nn"></span><small></small></div></div><div class="pz-cloud"></div><div class="more sub" style="font-size:16px"></div></div>';
       box = card.querySelector('.pz-cloud'); cloud.pos.clear(); cloud.first = true;
     }
     card.querySelector('.lt').textContent = title; card.querySelector('.sub').innerHTML = sub;
+    card.querySelector('.lb-brand').innerHTML = brandMark(brand, 'big');
     card.querySelector('.nn').textContent = n; card.querySelector('.pz-big small').textContent = n === 1 ? 'player joined' : 'players joined';
     const W = box.clientWidth, H = box.clientHeight;
     if (Math.abs(W - cloud.W) > 30 || Math.abs(H - cloud.H) > 30) { cloud.W = W; cloud.H = H; cloud.pos.clear(); box.innerHTML = ''; }
@@ -1702,7 +1857,7 @@ views.present = code => {
     if (r.nq) chips.push([RI.clock, r.nq + ' quiz' + (r.qt ? ' · ' + r.qt + ' sec' : '')]);
     if (r.nv) chips.push([RI.vote, r.nv + (r.nv === 1 ? ' vote' : ' votes') + (r.vt ? ' · ' + r.vt + ' sec' : '')]);
     if (r.nq) chips.push([RI.rank, 'Top 3 win']);
-    return '<div class="rules"><div class="rk">GET READY</div><h1>How to play</h1>' +
+    return '<div class="rules">' + brandMark(brand, 'big') + '<div class="rk">GET READY</div><h1>How to play</h1>' +
       '<div class="rsteps">' + steps.map((st, i) => (i ? '<div class="arrow"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg></div>' : '') +
         '<div class="rstep" style="animation-delay:' + (i * 0.18) + 's"><div class="ico">' + st[0] + '<span class="num">' + (i + 1) + '</span></div><b>' + st[1] + '</b><p>' + st[2] + '</p></div>').join('') + '</div>' +
       '<div class="chips">' + chips.map((c, i) => '<span style="animation-delay:' + (0.6 + i * 0.1) + 's">' + c[0] + c[1] + '</span>').join('') + '</div></div>';
