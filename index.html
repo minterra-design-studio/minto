@@ -1533,11 +1533,18 @@ function qrSVG(text){
 }
 function stamp(d){ if (d) d._recv = Date.now(); return d; }
 function serverNow(S){ return S && S.at ? Date.now() + (S.at * 1000 - (S._recv || Date.now())) : Date.now(); }
+function askedCount(S){
+  const qz = (S && S.quiz) || [], e = (S && S.event) || {};
+  if (e.quiz_phase === 'final') return qz.length;
+  const at = e.active ? qz.indexOf(e.active) : -1;
+  const rev = ((S && S.polls) || []).filter(x => x.type === 'quiz' && x.reveal).length;
+  return Math.max(at + 1, rev);
+}
 function quizInfo(S){
   const ids = (S && (S.seq || S.quiz)) || [], e = S ? S.event : {};
   const p = e && e.active ? (S.polls || []).find(x => x.id === e.active) : null;
   const idx = p ? ids.indexOf(p.id) : -1;
-  return { ids, total: ids.length, idx, p, phase: e && e.quiz_phase, nQuiz: ((S && S.quiz) || []).length, nAsked: ((S && S.polls) || []).filter(x => x.type === 'quiz' && x.reveal).length, isQuiz: !!(p && p.type === 'quiz'), isTimed: !!(p && (p.type === 'quiz' || p.timed)) };
+  return { ids, total: ids.length, idx, p, phase: e && e.quiz_phase, nQuiz: ((S && S.quiz) || []).length, nAsked: askedCount(S), isQuiz: !!(p && p.type === 'quiz'), isTimed: !!(p && (p.type === 'quiz' || p.timed)) };
 }
 function remainingSec(S, p){
   if (!p || !p.started_at) return p ? p.time_limit || 20 : 0;
@@ -1693,7 +1700,7 @@ views.present = code => {
     const chips = [];
     if (r.locked) chips.push([RI.lock, 'First tap is final']);
     if (r.nq) chips.push([RI.clock, r.nq + ' quiz' + (r.qt ? ' · ' + r.qt + ' sec' : '')]);
-    if (r.nv) chips.push([RI.vote, r.nv + ' votes' + (r.vt ? ' · ' + r.vt + ' sec' : '')]);
+    if (r.nv) chips.push([RI.vote, r.nv + (r.nv === 1 ? ' vote' : ' votes') + (r.vt ? ' · ' + r.vt + ' sec' : '')]);
     if (r.nq) chips.push([RI.rank, 'Top 3 win']);
     return '<div class="rules"><div class="rk">GET READY</div><h1>How to play</h1>' +
       '<div class="rsteps">' + steps.map((st, i) => (i ? '<div class="arrow"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg></div>' : '') +
