@@ -207,6 +207,7 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .pr-cmp td:first-child{text-align:left;background:none}
 .pr-cmp th:nth-child(4),.pr-cmp td:nth-child(4){background:#F4F6F1}
 .pr-no{color:var(--muted)}
+.soon{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--gold-l);color:var(--gold-d);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pr-note{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin-top:16px}
 .pr-note span{width:18px;height:18px;border-radius:50%;background:var(--muted);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:italic}
 .pr-note em{font-style:normal}
@@ -287,6 +288,9 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .org-logo-box img{max-width:136px;max-height:60px;object-fit:contain}
 .org-col{display:flex;align-items:center;gap:10px;font-size:14px}
 .org-col input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.org-limits{font-size:12.5px;color:var(--muted);margin-top:10px}.org-limits a,.org-note a{color:var(--gold-d);font-weight:700}
+.org-note{background:var(--gold-l);color:var(--deep);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0 4px}
+.tc-up{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-l);color:var(--gold-d);border-radius:99px;padding:2px 7px;margin-top:4px}
 .org-planline{font-size:13px;color:var(--muted);margin-top:16px}.org-planline a{color:var(--gold-d);font-weight:700}
 .org-mini{border-radius:12px;padding:14px;background:radial-gradient(120% 120% at 70% 30%,var(--glow) 0%,var(--deep) 60%);color:#fff;font-size:13px}
 .om-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-height:34px}
@@ -298,6 +302,10 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .om-row.r1{background:var(--forest)}.om-row.r1 i{background:var(--gold);color:#fff}.om-row.r2{background:var(--r2)}.om-row.r3{background:var(--r3)}
 .om-pow{text-align:right;margin-top:8px;opacity:.75;font-size:11px}.om-pow .wm{font-size:1.2em}
 @media (max-width:700px){.org-grid{grid-template-columns:1fr}}
+.legal-links{display:flex;gap:16px}.legal-links a{text-decoration:none;opacity:.85}.legal-links a:hover{opacity:1}
+.legal{max-width:820px}.legal h1{font-size:clamp(30px,4vw,42px);margin:10px 0 6px}.legal .upd{color:var(--muted);font-size:14px;margin-bottom:26px}
+.legal h2{font-size:20px;margin:28px 0 8px}.legal p,.legal li{color:var(--ink);font-size:15.5px;line-height:1.7}.legal ul{padding-left:22px;margin:6px 0}
+.legal a{color:var(--gold-d);font-weight:600}.legal .note{background:var(--sage);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:30px}
 .linkbtn{background:none;border:0;color:var(--gold-d);font-weight:600;cursor:pointer;font-size:12px;padding:0}
 .done-box{text-align:center;padding:18px;border-radius:12px;background:#E4EEDF;color:var(--ok);font-weight:600;margin-bottom:18px}
 
@@ -831,6 +839,22 @@ const CONTACT = { phone:'+91 78923 44104', wa:'https://wa.me/917892344104', emai
 const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
 const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+/* ---------- analytics (Google Analytics 4 / Google Ads) — switched on by GA_ID in config.js ---------- */
+function track(name, params){ try { if (window.gtag) window.gtag('event', name, params || {}); } catch(e) {} }
+(function(){
+  const id = (CFG.GA_ID || '').trim(); if (!/^G-[A-Z0-9]+$/i.test(id)) return;
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date()); window.gtag('config', id);
+  const ads = (CFG.ADS_ID || '').trim(); if (/^AW-[0-9]+$/i.test(ads)) window.gtag('config', ads);
+  window.addEventListener('hashchange', () => window.gtag('event', 'page_view', { page_location: location.href, page_title: document.title }));
+})();
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  if (/wa\.me\//.test(a.href)) track('generate_lead', { method: 'whatsapp', link_text: (a.textContent || '').trim().slice(0, 60) });
+  else if (/^mailto:/.test(a.href)) track('generate_lead', { method: 'email' });
+});
+
 /* ---------- organisation branding ---------- */
 const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgb2hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
@@ -885,7 +909,7 @@ function footHTML(){
     '<div><h4>Solutions</h4><a data-scroll="uses">Conferences</a><a data-scroll="uses">Workshops &amp; classes</a><a data-scroll="uses">Town halls</a><a data-scroll="uses">Webinars</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO · ' + DOMAIN + '</span><span>Made in India by Minterra Craft</span></div></div></footer>';
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO · ' + DOMAIN + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a></span><span>Made in India by Minterra Craft</span></div></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -979,11 +1003,12 @@ views.pricing = () => {
     { n:'Premium',      m:{p:'₹9,999', u:'1,000'}, y:{p:'₹99,999', u:'1,000'}, cta:'Choose plan' }
   ];
   const Y = '<span class="pr-yes" aria-label="Included">' + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>', N = '<span class="pr-no" aria-label="Not included">–</span>';
+  const SOON = ' <span class="soon">Coming soon</span>';
   const ROWS = [
     ['Audience Q&amp;A', Y, Y, Y, Y], ['Polls', '3 polls', 'Unlimited', 'Unlimited', 'Unlimited'],
     ['Quizzes', N, Y, Y, Y], ['Surveys', N, Y, Y, Y], ['Data exports', N, Y, Y, Y],
-    ['Question moderation', N, N, Y, Y], ['Custom branding', N, N, Y, Y], ['Advanced privacy options', N, N, Y, Y],
-    ['Multiple rooms', N, N, Y, Y], ['Participant SSO', N, N, N, Y], ['Additional participants', N, N, N, 'Premium, upon request']
+    ['Question moderation', N, N, Y, Y], ['Custom branding', N, N, Y, Y], ['Advanced privacy options' + SOON, N, N, Y, Y],
+    ['Multiple rooms' + SOON, N, N, Y, Y], ['Participant SSO' + SOON, N, N, N, Y], ['Additional participants', N, N, N, 'Premium, upon request']
   ];
   const ic = {
     qa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -1003,7 +1028,7 @@ views.pricing = () => {
       '<span>' + ic.qa + 'Live audience Q&amp;A</span><span>' + ic.poll + 'Interactive polls</span><span>' + ic.ppl + 'Event engagement</span><span>' + ic.cup + 'Audience participation</span></div>' +
     '<div class="pr-cmp"><table><thead><tr><th class="pr-ttl">Compare plan features</th>' + PL.map(x => '<th>' + x.n + '</th>').join('') + '</tr></thead><tbody>' +
       ROWS.map(r => '<tr><td>' + r[0] + '</td>' + r.slice(1).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
-    '<p class="pr-note"><span>i</span><em id="pr-note"></em></p>' +
+    '<p class="pr-note"><span>i</span><em id="pr-note"></em></p><p class="pr-note" style="margin-top:6px"><span>i</span><em>Features marked “Coming soon” are in development and will be added to those plans when released.</em></p>' +
     '<div class="pr-contact"><div><h3>Questions or a custom plan?</h3><p>Message us on WhatsApp or email and we’ll help you pick the right plan.</p></div>' +
       '<div class="pr-cbtns"><a class="btn pr-wa" target="_blank" rel="noopener" href="' + waLink('Hi, I would like to know more about MINTO plans.') + '">' + ICON_WA + 'WhatsApp ' + CONTACT.phone + '</a>' +
       '<a class="btn btn-ghost pr-mail" href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO plans enquiry') + '">' + ICON_MAIL + CONTACT.email + '</a></div></div>' +
@@ -1028,6 +1053,48 @@ views.pricing = () => {
   wireChrome(el);
   $$('.pr-tg button', el).forEach(btn => btn.onclick = () => show(btn.dataset.b));
   show('y');
+  return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
+};
+
+const LEGAL_UPDATED = '24 December 2026';
+const LEGAL = {
+  terms: ['Terms of Service', [
+    ['About these terms', '<p>These terms apply when you use MINTO at ' + DOMAIN + ' (“MINTO”, “we”, “us”), a product of Minterra Craft, India. By creating a host account or joining an event, you agree to them. If you use MINTO on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
+    ['Accounts', '<ul><li>Hosts need an account with a valid email address and are responsible for keeping their password safe and for everything done in their account.</li><li>Participants join events without an account, using a code or QR code shared by the host.</li></ul>'],
+    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees and exclude GST unless stated otherwise.</li><li>Paid plans are billed in advance for the chosen period (monthly or annual). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Features marked “coming soon” are not yet available and are not part of any plan until they are released.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
+    ['Acceptable use', '<p>You agree not to use MINTO to post or collect unlawful, abusive, hateful or misleading content; to collect sensitive personal data from participants without their consent; to interfere with the service or other users; or to try to access data that is not yours. Hosts are responsible for the questions they publish and for moderating their events.</p>'],
+    ['Your content', '<p>You keep ownership of the content you and your participants create (questions, answers, names, logos). You allow us to store and process it only to run the service for you. You confirm you have the right to use any logo or branding you upload.</p>'],
+    ['Availability', '<p>We work to keep MINTO fast and available, but the service is provided “as is”, and we cannot guarantee it will be free of interruptions, especially where participants’ internet connections are poor. We may update or improve features over time.</p>'],
+    ['Liability', '<p>To the extent permitted by law, our total liability for any claim relating to MINTO is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>'],
+    ['Ending your use', '<p>You can stop using MINTO and ask us to delete your account at any time. We may suspend accounts that break these terms.</p>'],
+    ['Law', '<p>These terms are governed by the laws of India. We may update them; the date at the top shows the latest version.</p>'],
+    ['Contact', '<p>Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a>.</p>']
+  ]],
+  privacy: ['Privacy Policy', [
+    ['Summary', '<p>MINTO collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
+    ['What we collect', '<ul><li><b>Hosts:</b> email address and password (stored securely by our authentication provider), events, questions, settings and any organisation name, logo and colour you add.</li><li><b>Participants:</b> no account, email or phone number. A random anonymous ID is created in your browser, plus the display name you type (needed for quiz leaderboards), your votes, answers and any questions you post. Questions can be posted anonymously.</li><li><b>Technical data:</b> basic logs such as IP address and browser type, used for security and to keep the service running.</li></ul>'],
+    ['How we use it', '<p>To run events (show results, leaderboards and questions), to keep accounts secure, to answer support requests, and — only if analytics is switched on — to understand how visitors use our website so we can improve it and measure our advertising.</p>'],
+    ['Where it is stored', '<p>Event data is stored in a managed cloud database (Supabase) in the Mumbai region, India, and sent over encrypted HTTPS connections. The website is hosted on GitHub Pages.</p>'],
+    ['Cookies and local storage', '<p>We use your browser’s local storage to keep you signed in and to remember your display name. If analytics is enabled, Google Analytics sets cookies to measure visits; it does not receive your event answers.</p>'],
+    ['Who can see what', '<p>The host of an event can see the names, answers and questions submitted in that event. Other participants see what the host shows on screen. MINTO staff access data only to provide support or keep the service secure.</p>'],
+    ['How long we keep it', '<p>Event data is kept until the host deletes the event or their account. Hosts can reset an event (deleting its answers and participants) at any time.</p>'],
+    ['Your rights', '<p>You can ask us to access, correct or delete your personal data, in line with India’s Digital Personal Data Protection Act, 2023. Participants can also ask the event’s host. Contact <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>.</p>'],
+    ['Changes', '<p>We may update this policy; the date at the top shows the latest version.</p>']
+  ]],
+  refund: ['Refund &amp; Cancellation Policy', [
+    ['Free plan', '<p>The Basic plan is free. No payment is taken.</p>'],
+    ['Paid plans', '<ul><li>Paid plans are billed in advance for the chosen period.</li><li><b>7-day refund:</b> if you are not satisfied, request a full refund within 7 days of payment, as long as you have not yet run a live event using paid-plan features.</li><li>After 7 days, or once a live event has been run on the paid plan, payments are non-refundable.</li></ul>'],
+    ['Cancelling', '<p>You can cancel at any time. Your plan stays active until the end of the period you paid for and will not renew.</p>'],
+    ['Service problems', '<p>If an event could not run because of a fault on our side, contact us within 7 days and we will offer a credit or refund for that event.</p>'],
+    ['How to request', '<p>Email <a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO refund request') + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> with your account email and payment details. Approved refunds are returned to the original payment method within 5–7 working days.</p>']
+  ]]
+};
+views.legal = kind => {
+  const el = document.createElement('div'), L = LEGAL[kind];
+  el.innerHTML = navHTML() + '<section class="blk" style="padding-top:44px"><div class="wrap legal"><span class="eyebrow">Legal</span><h1>' + L[0] + '</h1><p class="upd">Last updated ' + LEGAL_UPDATED + '</p>' +
+    L[1].map(x => '<h2>' + x[0] + '</h2>' + x[1]).join('') +
+    '<p class="note">Questions about this page? Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>.</p></div></section>' + footHTML();
+  wireChrome(el);
   return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
 };
 
@@ -1325,7 +1392,10 @@ views.e = code => {
       feed = liveFeed(code, d => { if (d) { S = stamp(d); render(); } });
     } catch(e) {
       console.error(e);
-      $('#pv-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Couldn’t join right now</b><p style="margin:8px 0 18px">' + esc(errMsg(e)) + '</p><button class="btn btn-gold" onclick="location.reload()">Try again</button></div>';
+      const full = /event is full/i.test(errMsg(e));
+      $('#pv-missing', el).innerHTML = full
+        ? '<div class="card empty"><b style="color:var(--forest)">This event is full</b><p style="margin:8px 0 6px">' + esc(errMsg(e)) + '</p><p class="muted" style="font-size:13px">Please let the host know.</p></div>'
+        : '<div class="card empty"><b style="color:var(--forest)">Couldn’t join right now</b><p style="margin:8px 0 18px">' + esc(errMsg(e)) + '</p><button class="btn btn-gold" onclick="location.reload()">Try again</button></div>';
     }
   })();
   return { el, destroy(){ feed && feed.stop(); clearInterval(qzTick); } };
@@ -1333,6 +1403,15 @@ views.e = code => {
 
 /* host: organisation branding */
 const PLAN_NAMES = { basic:'Basic', engage:'Engage', professional:'Professional', premium:'Premium' };
+let MYORG = null;
+async function myOrg(force){ if (MYORG && !force) return MYORG; try { MYORG = (await must(sb.rpc('my_org'))) || null; } catch(e) { MYORG = null; } return MYORG || { plan: 'basic', cap: 100 }; }
+const isPaidPlan = p => p && p !== 'basic';
+function planLimits(o){
+  const cap = (o && o.cap) || 100, n = cap.toLocaleString('en-IN'), p = (o && o.plan) || 'basic';
+  if (p === 'basic') return 'Up to ' + n + ' participants per event · 3 polls per event · quizzes, surveys &amp; export on Engage+';
+  if (p === 'engage') return 'Up to ' + n + ' participants per event · unlimited polls, quizzes &amp; surveys · moderation &amp; branding on Professional+';
+  return 'Up to ' + n + ' participants per event · everything included' + (p === 'professional' ? ' · SSO on Premium (coming soon)' : '');
+}
 const planHidesPowered = p => p === 'professional' || p === 'premium';
 function brandPreviewHTML(b, plan){
   return '<div class="org-mini" style="' + brandStyle(b.color) + '"><div class="om-top">' + (brandMark(b) || '<span class="om-ph">Your logo &amp; name</span>') + '<span>Leaderboard</span></div>' +
@@ -1341,18 +1420,20 @@ function brandPreviewHTML(b, plan){
 }
 async function orgPanel(box){
   let o = { name: null, logo: null, color: null, plan: 'basic' }, editing = false, draft = null, saving = false;
-  try { o = (await must(sb.rpc('my_org'))) || o; } catch(e) {}
+  o = Object.assign(o, await myOrg(true));
   const planName = p => PLAN_NAMES[p] || 'Basic';
   function paint(){
     if (!editing) {
       box.innerHTML = '<div class="card org-card"><div class="org-sum">' +
         (hasBrand(o) ? brandMark(o) : '<div><b style="color:var(--forest)">Add your organisation’s branding</b><p class="muted" style="font-size:13px;margin-top:2px">Show your name, logo and colour on the big screen and on every participant’s phone.</p></div>') +
-        '<div class="org-meta"><span class="org-plan">' + planName(o.plan) + ' plan</span><button class="btn btn-ghost btn-sm" id="org-edit">' + (hasBrand(o) || o.color ? 'Edit branding' : 'Add branding') + '</button></div></div></div>';
+        '<div class="org-meta"><span class="org-plan">' + planName(o.plan) + ' plan</span><button class="btn btn-ghost btn-sm" id="org-edit">' + (hasBrand(o) || o.color ? 'Edit branding' : 'Add branding') + '</button></div></div>' +
+        '<p class="org-limits">' + planLimits(o) + (planHidesPowered(o.plan) ? '' : ' · <a href="#pricing">Upgrade</a>') + '</p></div>';
       $('#org-edit', box).onclick = () => { editing = true; draft = { name: o.name || '', logo: o.logo || '', color: o.color || '' }; paint(); };
       return;
     }
     box.innerHTML = '<div class="card org-card">' +
       '<h3 style="font-size:19px">Organisation branding</h3><p class="muted" style="font-size:13px">Used for all your events — on the presentation screen and on participants’ phones.</p>' +
+      (planHidesPowered(o.plan) ? '' : '<p class="org-note">Custom branding appears on your events on the <b>Professional</b> and <b>Premium</b> plans. You can set it up now — it switches on as soon as you upgrade. <a href="#pricing">See plans</a></p>') +
       '<div class="org-grid"><div>' +
         '<label class="lbl" for="org-n">Organisation name</label><input id="org-n" maxlength="80" placeholder="e.g. Acme Corporation" value="' + esc(draft.name) + '">' +
         '<label class="lbl">Logo</label><div class="org-logo"><div class="org-logo-box">' + (draft.logo ? '<img src="' + esc(draft.logo) + '" alt="Logo">' : '<span class="muted">No logo yet</span>') + '</div>' +
@@ -1402,7 +1483,7 @@ views.host = () => {
     $('#newev', hb).onsubmit = async e => {
       e.preventDefault();
       const name = $('#evn', hb).value.trim(); if (!name) return toast('Give your event a name');
-      try { const code = await must(sb.rpc('create_event', { p_name: name, p_date: $('#evd', hb).value || null })); go('#host-' + code); }
+      try { const code = await must(sb.rpc('create_event', { p_name: name, p_date: $('#evd', hb).value || null })); track('create_event'); go('#host-' + code); }
       catch(err) { toast(errMsg(err)); }
     };
     try {
@@ -1437,7 +1518,7 @@ views.host = () => {
     hb.innerHTML = '<div style="max-width:440px;margin:0 auto;text-align:center"><span class="eyebrow">Host dashboard</span><h2 style="font-size:32px;margin:12px 0 8px">' + (mode === 'in' ? 'Sign in to MINTO' : 'Create your free account') + '</h2><p class="muted" style="margin-bottom:24px">Hosts need an account. Participants never do.</p>' +
       '<form class="card" id="lf" style="padding:26px;text-align:left"><label class="lbl" style="margin-top:0" for="le">Email</label><input id="le" type="email" autocomplete="email" required><label class="lbl" for="lp">Password</label><input id="lp" type="password" autocomplete="' + (mode === 'in' ? 'current-password' : 'new-password') + '" minlength="8" required><button class="btn btn-gold" style="width:100%;margin-top:18px" type="submit">' + (mode === 'in' ? 'Sign in' : 'Create account') + '</button>' +
       '<p style="text-align:center;margin-top:14px;font-size:14px">' + (mode === 'in' ? 'New to MINTO? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Create an account</button>' : 'Already have an account? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Sign in</button>') + '</p>' +
-      (mode === 'in' ? '<p style="text-align:center;font-size:13px"><button type="button" class="linkbtn" id="fp">Forgot password?</button></p>' : '') + '</form></div>';
+      (mode === 'in' ? '<p style="text-align:center;font-size:13px"><button type="button" class="linkbtn" id="fp">Forgot password?</button></p>' : '<p class="muted" style="text-align:center;font-size:12px;margin-top:8px">By creating an account you agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>') + '</form></div>';
     $('#sw', hb).onclick = () => { mode = mode === 'in' ? 'up' : 'in'; loginForm(); };
     const fp = $('#fp', hb); if (fp) fp.onclick = async () => {
       const em = $('#le', hb).value.trim(); if (!em) return toast('Enter your email first');
@@ -1450,9 +1531,10 @@ views.host = () => {
       const btn = $('#lf button[type=submit]', hb); btn.disabled = true;
       try {
         const cur = await getSession(); if (cur && !isPermanent(cur)) await sb.auth.signOut();
-        if (mode === 'in') { await must(sb.auth.signInWithPassword({ email, password })); show(); }
+        if (mode === 'in') { await must(sb.auth.signInWithPassword({ email, password })); track('login'); show(); }
         else {
           const d = await must(sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname + '#host' } }));
+          track('sign_up', { method: 'email' });
           if (d.session) show(); else { toast('Check your email to confirm your account, then sign in'); mode = 'in'; loginForm(); }
         }
       } catch(err) { toast(errMsg(err)); btn.disabled = false; }
@@ -1465,6 +1547,7 @@ views.host = () => {
 /* host: event admin */
 views.hostEvent = code => {
   const el = document.createElement('div');
+  if (sb) myOrg(true);
   el.innerHTML = '<div class="app-top"><div class="wrap"><a class="logo" href="#host">' + WORDMARK + '</a><span class="code-badge">#' + esc(code) + '</span><b id="ad-name" style="color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><span id="ad-conn" class="mode-badge hide-m">Connecting…</span><button class="btn btn-ghost btn-sm" id="ad-copy">Copy join link</button><a class="btn btn-ghost btn-sm hide-m" href="#e-' + esc(code) + '" target="_blank" rel="noopener">Participant view</a><a class="btn btn-green btn-sm" href="#present-' + esc(code) + '" target="_blank" rel="noopener">▶ Present</a></span></div></div>' +
     '<div class="wrap" style="padding-top:22px;padding-bottom:60px"><div id="ad-missing"><div class="empty">Loading event…</div></div><div id="ad-main" class="hidden">' +
       '<div class="tabs"><button class="on" data-t="int">Interactions</button><button data-t="qa">Q&amp;A <span id="ad-qn"></span></button><button data-t="an">Analytics</button></div>' +
@@ -1514,7 +1597,7 @@ views.hostEvent = code => {
     let type = editP ? editP.type : 'choice';
     const host = $('#ad-modal', el);
     host.innerHTML = '<div class="modal-bg"><div class="card modal"><button class="x-btn" style="position:absolute;right:14px;top:14px" id="m-x" aria-label="Close">×</button><h3>' + (editP ? 'Edit interaction' : 'New interaction') + '</h3><p class="muted" style="font-size:14px">' + (editP ? (((H.results[editP.id] || {}).n || 0) ? '⚠ This already has answers. Changing options may mix up its results — use “Reset all answers” after editing if needed.' : 'Change anything, then save.') : 'Choose a type, then write your question.') + '</p>' +
-      '<div class="type-grid">' + Object.entries(TYPES).map(([k,t]) => '<button class="type-card' + (k === type ? ' on' : '') + '" data-ty="' + k + '">' + I[k] + '<b>' + t.name + '</b><span>' + t.desc + '</span></button>').join('') + '</div>' +
+      '<div class="type-grid">' + Object.entries(TYPES).map(([k,t]) => '<button class="type-card' + (k === type ? ' on' : '') + '" data-ty="' + k + '">' + I[k] + '<b>' + t.name + '</b><span>' + t.desc + '</span>' + ((k === 'quiz' || k === 'survey') && MYORG && MYORG.plan === 'basic' ? '<em class="tc-up">Engage+</em>' : '') + '</button>').join('') + '</div>' +
       '<div id="m-body"></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn btn-ghost" id="m-cancel">Cancel</button><button class="btn btn-gold" id="m-save">' + (editP ? 'Save changes' : 'Create') + '</button></div></div></div>';
     const close = () => { host.innerHTML = ''; };
     $('#m-x', host).onclick = close; $('#m-cancel', host).onclick = close;
@@ -1602,6 +1685,7 @@ views.hostEvent = code => {
   }
 
   function exportCSV(){
+    if (MYORG && MYORG.plan === 'basic') { toast('Data export is available on the Engage plan and above'); return; }
     const rows = [['Interaction','Type','Answer','Count']];
     H.polls.forEach(p => {
       const r = H.results[p.id] || {};
@@ -1992,6 +2076,7 @@ function route(){
   let v, a = h;
   if (m) v = m[1] === 'e' ? views.e(m[2]) : m[1] === 'host' ? views.hostEvent(m[2]) : views.present(m[2]);
   else if (h === 'pricing') v = views.pricing();
+  else if (h === 'terms' || h === 'privacy' || h === 'refund') v = views.legal(h);
   else if (h === 'join') v = views.join();
   else if (h === 'host') v = views.host();
   else { v = views.home(); a = ''; }
