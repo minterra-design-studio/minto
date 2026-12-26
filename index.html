@@ -920,7 +920,7 @@ function footHTML(){
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://www.minterra.in/" target="_blank" rel="noopener">Minterra Design Studio</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>MINTO by Minterra Design Studio · Made in India</span></div><p class="tm-note">PowerPoint, Microsoft Teams, Google Slides, Google Meet, Keynote and Zoom are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>MINTO by Minterra Design Studio · Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -950,7 +950,6 @@ views.home = () => {
   '</div><div class="mock"><div class="mock-screen s-mock"><div class="mock-top"><span>Join at ' + DOMAIN + '</span><span>#284 517</span></div>' +
     '<h3>Which session did you enjoy most?</h3>' + bar('Keynote', 42) + bar('Panel discussion', 33) + bar('Workshop', 25) +
   '</div></div></div></header>' +
-  '<div class="strip"><div class="wrap"><span class="t">Use it with</span><b>PowerPoint</b><b>Google Slides</b><b>Keynote</b><b>Zoom</b><b>Microsoft Teams</b><b>Google Meet</b></div></div>' +
 
   '<section class="blk" id="features"><div class="wrap">' +
     '<div class="sec-head"><h2>What you can do</h2></div>' +
