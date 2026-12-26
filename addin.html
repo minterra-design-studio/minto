@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINTO for PowerPoint</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#243020;font-family:Montserrat,system-ui,sans-serif}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #bar{position:fixed;top:8px;right:8px;display:none;gap:6px;z-index:5}
+  #bar button{font:600 12px Montserrat,system-ui,sans-serif;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;background:#C8A96E;color:#243020;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  #bar button.ghost{background:rgba(255,255,255,.92);color:#243020}
+  #tag{position:fixed;left:8px;top:8px;display:none;font:600 12px Montserrat,system-ui,sans-serif;background:rgba(255,255,255,.92);color:#243020;border-radius:6px;padding:6px 10px;z-index:5;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div id="tag"></div>
+<div id="bar"><button class="ghost" id="b-live" title="Switch this poll on now">Go live now</button><button id="b-change">Change</button></div>
+<iframe id="f" title="MINTO" allow="fullscreen; clipboard-write"></iframe>
+<script>
+/* MINTO for PowerPoint — content add-in shell.
+   Edit view: choose an event + poll (saved inside the .pptx). Slide Show: shows MINTO's big screen for that poll
+   and switches the poll live when the slide appears. */
+(function(){
+  var KEY = 'minto', f = document.getElementById('f'), bar = document.getElementById('bar'), tag = document.getElementById('tag');
+  var inOffice = false, view = 'edit', pick = null, base = location.origin + '/';
+
+  function load(){ try { return inOffice ? Office.context.document.settings.get(KEY) : JSON.parse(localStorage.getItem('minto_addin_pick') || 'null'); } catch(e) { return null; } }
+  function save(v){
+    if (inOffice) { Office.context.document.settings.set(KEY, v); Office.context.document.settings.saveAsync(function(){}); }
+    else { try { localStorage.setItem('minto_addin_pick', JSON.stringify(v)); } catch(e) {} }
+  }
+  function show(){
+    pick = load();
+    var editing = view !== 'read';
+    if (!pick) { f.src = base + '#addin'; bar.style.display = 'none'; tag.style.display = 'none'; return; }
+    var url = base + '#present-' + pick.code + '-' + pick.poll;
+    if (f.getAttribute('data-url') !== url) { f.setAttribute('data-url', url); f.src = url; }
+    bar.style.display = editing ? 'flex' : 'none';
+    tag.style.display = editing ? 'block' : 'none';
+    tag.textContent = 'MINTO · ' + (pick.event ? pick.event + ' · ' : '') + (pick.title || '');
+    document.getElementById('b-live').style.display = pick.poll === 'join' ? 'none' : '';
+  }
+  function goLive(){ try { f.contentWindow.postMessage({ minto: 'golive' }, location.origin); } catch(e) {} }
+  // the slide is on screen during Slide Show → switch its poll on (short delay lets the page finish loading)
+  function maybeLive(){ if (view === 'read' && document.visibilityState !== 'hidden' && pick && pick.poll !== 'join') { goLive(); setTimeout(goLive, 1500); } }
+
+  window.addEventListener('message', function(e){
+    if (e.origin !== location.origin || !e.data || e.data.minto !== 'pick') return;
+    save({ code: String(e.data.code), poll: String(e.data.poll), title: e.data.title || '', event: e.data.event || '' });
+    show();
+  });
+  document.getElementById('b-change').onclick = function(){ save(null); f.removeAttribute('data-url'); show(); };
+  document.getElementById('b-live').onclick = goLive;
+  document.addEventListener('visibilitychange', maybeLive);
+
+  function start(){
+    show();
+    if (!inOffice) return;
+    try {
+      Office.context.document.getActiveViewAsync(function(r){ if (r.status === 'succeeded') { view = r.value; show(); maybeLive(); } });
+      Office.context.document.addHandlerAsync(Office.EventType.ActiveViewChanged, function(a){ view = a.activeView; show(); maybeLive(); });
+    } catch(e) {}
+  }
+  if (window.Office && Office.onReady) Office.onReady(function(info){ inOffice = !!(info && info.host); start(); });
+  else start();
+})();
+</script>
+</body>
+</html>

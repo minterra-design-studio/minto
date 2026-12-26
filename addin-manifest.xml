@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="ContentApp">
+  <Id>d2b4e4fc-48a9-4a84-8bb4-8507bf12d029</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Minterra Design Studio LLP</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="MINTO for PowerPoint"/>
+  <Description DefaultValue="Live polls, quizzes, word clouds and Q&amp;A from MINTO inside your slides. Each poll goes live automatically when its slide is shown."/>
+  <IconUrl DefaultValue="https://www.mintstudio.in/addin-icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://www.mintstudio.in/addin-icon-64.png"/>
+  <SupportUrl DefaultValue="https://www.mintstudio.in/#contact"/>
+  <AppDomains>
+    <AppDomain>https://www.mintstudio.in</AppDomain>
+    <AppDomain>https://vsjslpfqzhokdociupbo.supabase.co</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://www.mintstudio.in/addin.html"/>
+    <RequestedWidth>960</RequestedWidth>
+    <RequestedHeight>540</RequestedHeight>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <AllowSnapshot>true</AllowSnapshot>
+</OfficeApp>
