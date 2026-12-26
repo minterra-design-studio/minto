@@ -918,7 +918,7 @@ function footHTML(){
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Audience Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a><a data-scroll="features">Analytics</a></div>' +
     '<div><h4>Solutions</h4><a data-scroll="uses">Conferences</a><a data-scroll="uses">Workshops &amp; classes</a><a data-scroll="uses">Town halls</a><a data-scroll="uses">Webinars</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://www.minterra.in/" target="_blank" rel="noopener">Minterra Design Studio</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
-    '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us &amp; address</a></div>' +
+    '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
   '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>MINTO by Minterra Design Studio · Made in India</span></div><p class="tm-note">PowerPoint, Microsoft Teams, Google Slides, Google Meet, Keynote and Zoom are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
 }
 function wireChrome(root){
@@ -1103,7 +1103,6 @@ const LEGAL = {
   ]],
   contact: ['Contact Us', [
     ['Talk to us', '<p>For sales, plans for your organisation, support or billing questions, reach the MINTO team at:</p><ul><li><b>WhatsApp / phone:</b> <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a></li><li><b>Email:</b> <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a></li></ul>'],
-    ['Registered office', '<p><b>' + BIZ.legal + '</b><br>' + esc(BIZ.address) + '</p><p>LLPIN ' + BIZ.llpin + ' · GSTIN ' + BIZ.gstin + '</p>'],
     ['Billing and refunds', '<p>For a copy of an invoice or a refund request, email us with your account email and payment details. See our <a href="#refund">Refund &amp; Cancellation Policy</a>.</p>']
   ]],
   delivery: ['Service Delivery Policy', [
