@@ -847,7 +847,7 @@ function navHTML(){
   '</div></nav>';
 }
 const CONTACT = { phone:'+91 78923 44104', wa:'https://wa.me/917892344104', email:'info@minterra.in' };
-const BIZ = { legal:'Minterra Design Studio LLP', llpin:'ADB-0191', gstin:'29ACIFM3584B1Z3', city:'Bengaluru, Karnataka, India', web:'www.minterra.in', address:"No.23, 3rd 'A' Main Road, Opposite Road To Chikkabetahalli Masjid, AMS Layout Extension, Vidyaranyapura, Bengaluru, Karnataka 560097, India" };
+const BIZ = { legal:'Minterra Design Studio LLP', llpin:'ADB-0191', gstin:'29ACIFM3584B1Z3', city:'Bengaluru, Karnataka, India', web:'www.minterra.in' };
 const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
 const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
@@ -916,11 +916,11 @@ function shrinkLogo(file){
 }
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
-    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events. MINTO by Minterra Design Studio.</p></div>' +
+    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
-    '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a><a href="https://www.minterra.in/" target="_blank" rel="noopener">Minterra Design Studio</a><a href="https://minterracraft.com/" target="_blank" rel="noopener">Minterra Craft</a></div>' +
+    '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>MINTO by Minterra Design Studio · Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -977,15 +977,15 @@ views.home = () => {
 views.pricing = () => {
   const el = document.createElement('div');
   const PL = [
-    { n:'Basic',        m:{p:'₹0',     u:'100'},   y:{p:'₹0',      u:'100'},   cta:'Get started free', free:true },
-    { n:'Engage',       m:{p:'₹2,999', u:'200'},   y:{p:'₹29,999', u:'400'},   cta:'Choose plan' },
-    { n:'Professional', m:{p:'₹4,999', u:'400'},   y:{p:'₹49,999', u:'400'},   cta:'Choose plan', pop:true },
-    { n:'Premium',      m:{p:'₹9,999', u:'1,000'}, y:{p:'₹99,999', u:'1,000'}, cta:'Choose plan' }
+    { n:'Basic',        u:'100',   e:'₹0',      m:'₹0',     y:'₹0',      cta:'Get started free', free:true },
+    { n:'Engage',       u:'200',   e:'₹3,999',  m:'₹699',   y:'₹6,999',  cta:'Choose plan' },
+    { n:'Professional', u:'1,000', e:'₹11,999', m:'₹2,799', y:'₹27,999', cta:'Choose plan', pop:true },
+    { n:'Premium',      u:'2,000', e:'₹32,999', m:'₹8,499', y:'₹84,999', cta:'Choose plan' }
   ];
   const Y = '<span class="pr-yes" aria-label="Included">' + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>', N = '<span class="pr-no" aria-label="Not included">–</span>';
   const SOON = ' <span class="soon">Coming soon</span>';
   const ROWS = [
-    ['Audience Q&amp;A', Y, Y, Y, Y], ['Polls', '3 polls', 'Unlimited', 'Unlimited', 'Unlimited'],
+    ['Participants', '100', '200', '1,000', '2,000'], ['Audience Q&amp;A', Y, Y, Y, Y], ['Polls', '3 polls', 'Unlimited', 'Unlimited', 'Unlimited'],
     ['Quizzes', N, Y, Y, Y], ['Surveys', N, Y, Y, Y], ['Data exports', N, Y, Y, Y],
     ['Question moderation', N, N, Y, Y], ['Custom branding', N, N, Y, Y], ['Advanced privacy options' + SOON, N, N, Y, Y],
     ['Multiple rooms' + SOON, N, N, Y, Y], ['Participant SSO' + SOON, N, N, N, Y], ['Additional participants', N, N, N, 'Premium, upon request']
@@ -1002,7 +1002,7 @@ views.pricing = () => {
     (x.free ? '<a class="btn btn-ghost pr-btn" href="#host">' + x.cta + '</a>' : '<a class="btn btn-gold pr-btn" data-wa="' + i + '" href="' + CONTACT.wa + '">' + x.cta + '</a>') + '</div>';
   el.innerHTML = navHTML() + '<section class="blk pr"><div class="wrap">' +
     '<div class="pr-head"><div><h1>Simple pricing. Bigger engagement.</h1><p>Choose the right plan for your audience.</p></div>' +
-      '<div class="pr-switch"><div class="toggle pr-tg"><button data-b="m">Monthly</button><button data-b="y" class="on">Annual</button></div><span class="pr-free">2 months free</span></div></div>' +
+      '<div class="pr-switch"><div class="toggle pr-tg"><button data-b="e">Per event</button><button data-b="m">Monthly</button><button data-b="y" class="on">Yearly</button></div><span class="pr-free">2 months free</span></div></div>' +
     '<div class="pr-cards">' + PL.map(card).join('') + '</div>' +
     '<div class="pr-incl"><b>Every plan includes:</b>' +
       '<span>' + ic.qa + 'Live audience Q&amp;A</span><span>' + ic.poll + 'Interactive polls</span><span>' + ic.ppl + 'Word clouds &amp; ratings</span><span>' + ic.cup + 'Join from any phone — no app</span></div>' +
@@ -1016,19 +1016,21 @@ views.pricing = () => {
     '<section class="blk" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Frequently asked questions</h2></div><div class="faq">' +
       faq('Do participants need an account?','No. Attendees join from any browser by scanning the QR code or entering your 6-digit event code at ' + DOMAIN + '.') +
       faq('Can I use MINTO with my slides?','Yes. Open Present mode in a browser tab and switch to it during your talk, or share the screen in Zoom, Teams or Meet.') +
-      faq('What does “2 months free” mean?','Annual plans cost the same as 10 months of the monthly price, so you get 12 months for the price of 10.') +
-      faq('Can I get more than 1,000 participants?','Yes. Additional participants are available on Premium, upon request.') +
+      faq('What does “per event” mean?','You pay once and the plan is active for 7 days from payment — enough for an event, even a multi-day one. It does not renew.') +
+      faq('What does “2 months free” mean?','Yearly plans cost the same as 10 months of the monthly price, so you get 12 months for the price of 10.') +
+      faq('Can I get more than 2,000 participants?','Yes. Additional participants are available on Premium, upon request.') +
     '</div></div></section>' + footHTML();
   function faq(q, a){ return '<details><summary>' + q + '</summary><p>' + a + '</p></details>'; }
   function show(b){
     $$('.pr-tg button', el).forEach(x => x.classList.toggle('on', x.dataset.b === b));
-    PL.forEach((x, i) => { const v = x[b];
-      $('[data-pp="' + i + '"]', el).textContent = v.p;
-      $('[data-pu="' + i + '"]', el).textContent = PL[i].free ? 'free forever' : b === 'y' ? '/ year' : '/ month';
-      $('[data-pn="' + i + '"]', el).textContent = v.u; });
+    const UNIT = { e:'/ event', m:'/ month', y:'/ year' };
+    PL.forEach((x, i) => {
+      $('[data-pp="' + i + '"]', el).textContent = x[b];
+      $('[data-pu="' + i + '"]', el).textContent = x.free ? 'free forever' : UNIT[b];
+      $('[data-pn="' + i + '"]', el).textContent = x.u; });
     $('.pr-free', el).style.display = b === 'y' ? '' : 'none';
-    $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO ' + x.n + ' plan (' + (b === 'y' ? 'annual, ' + x.y.p + '/year' : 'monthly, ' + x.m.p + '/month') + '). Please share the details.'); });
-    $('#pr-note', el).textContent = (b === 'y' ? 'All prices are per year. Annual plans include 2 months free.' : 'All prices are per month. Choose an annual plan for 2 months free.') + ' Prices exclude 18% GST — you get a GST tax invoice.';
+    $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO ' + x.n + ' plan (' + PERIOD_NAME[b] + ', ' + x[b] + ' ' + UNIT[b] + '). Please share the details.'); });
+    $('#pr-note', el).textContent = ({ e:'Per event: pay once, the plan is active for 7 days.', m:'All prices are per month. Choose yearly for 2 months free.', y:'All prices are per year. Yearly plans include 2 months free.' })[b] + ' Prices exclude 18% GST — you get a GST tax invoice.';
   }
   wireChrome(el);
   $$('.pr-tg button', el).forEach(btn => btn.onclick = () => show(btn.dataset.b));
@@ -1051,7 +1053,7 @@ const LEGAL = {
   terms: ['Terms of Service', [
     ['About these terms', '<p>These terms apply when you use MINTO at ' + DOMAIN + ' (“MINTO”, “we”, “us”). MINTO is a product of <b>' + BIZ.legal + '</b> (LLPIN ' + BIZ.llpin + ', GSTIN ' + BIZ.gstin + '), ' + BIZ.city + '. By creating a host account or joining an event, you agree to them. If you use MINTO on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
     ['Accounts', '<ul><li>Hosts need an account with a valid email address and are responsible for keeping their password safe and for everything done in their account.</li><li>Participants join events without an account, using a code or QR code shared by the host.</li></ul>'],
-    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees; <b>18% GST is added</b> to the price and you receive a GST tax invoice from ' + BIZ.legal + '.</li><li>Paid plans are billed in advance for the chosen period (monthly or annual). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Features marked “coming soon” are not yet available and are not part of any plan until they are released.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
+    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees; <b>18% GST is added</b> to the price and you receive a GST tax invoice from ' + BIZ.legal + '.</li><li>Paid plans are billed in advance for the chosen period (per event — 7 days, monthly or yearly). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Features marked “coming soon” are not yet available and are not part of any plan until they are released.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
     ['Acceptable use', '<p>You agree not to use MINTO to post or collect unlawful, abusive, hateful or misleading content; to collect sensitive personal data from participants without their consent; to interfere with the service or other users; or to try to access data that is not yours. Hosts are responsible for the questions they publish and for moderating their events.</p>'],
     ['Your content', '<p>You keep ownership of the content you and your participants create (questions, answers, names, logos). You allow us to store and process it only to run the service for you. You confirm you have the right to use any logo or branding you upload.</p>'],
     ['Availability', '<p>We work to keep MINTO fast and available, but the service is provided “as is”, and we cannot guarantee it will be free of interruptions, especially where participants’ internet connections are poor. We may update or improve features over time.</p>'],
@@ -1077,13 +1079,13 @@ const LEGAL = {
   ]],
   delivery: ['Service Delivery Policy', [
     ['Digital service — nothing is shipped', '<p>MINTO is an online software service. There are no physical goods and nothing is shipped or delivered to an address.</p>'],
-    ['When you get access', '<ul><li>The <b>Basic</b> plan is available as soon as you create your free host account.</li><li><b>Paid plans</b> are switched on automatically in your host account as soon as your payment is confirmed, usually within a few minutes. The plan stays active for the month or year you paid for.</li><li>Your GST tax invoice is emailed to the address you give at checkout and can also be downloaded from your host dashboard.</li></ul>'],
+    ['When you get access', '<ul><li>The <b>Basic</b> plan is available as soon as you create your free host account.</li><li><b>Paid plans</b> are switched on automatically in your host account as soon as your payment is confirmed, usually within a few minutes. The plan stays active for the 7 days, month or year you paid for.</li><li>Your GST tax invoice is emailed to the address you give at checkout and can also be downloaded from your host dashboard.</li></ul>'],
     ['If something goes wrong', '<p>If your plan is not active within 24 hours of a successful payment, or you did not receive your invoice, contact us at <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> and we will fix it or refund you.</p>']
   ]],
   refund: ['Refund &amp; Cancellation Policy', [
     ['Free plan', '<p>The Basic plan is free. No payment is taken.</p>'],
     ['Paid plans', '<ul><li>Paid plans are billed in advance for the chosen period.</li><li><b>7-day refund:</b> if you are not satisfied, request a full refund within 7 days of payment, as long as you have not yet run a live event using paid-plan features.</li><li>After 7 days, or once a live event has been run on the paid plan, payments are non-refundable.</li></ul>'],
-    ['Cancelling', '<p>Plans do not renew automatically — each payment covers one month or one year. Your plan stays active until the end of the period you paid for, and you can simply choose not to renew.</p>'],
+    ['Cancelling', '<p>Plans do not renew automatically — each payment covers 7 days (per event), one month or one year. Your plan stays active until the end of the period you paid for, and you can simply choose not to renew.</p>'],
     ['Service problems', '<p>If an event could not run because of a fault on our side, contact us within 7 days and we will offer a credit or refund for that event.</p>'],
     ['Invoices', '<p>Every payment comes with a GST tax invoice from ' + BIZ.legal + ' (GSTIN ' + BIZ.gstin + '). If a refund is approved, the original invoice is marked as refunded and a credit note is issued.</p>'],
     ['How to request', '<p>Email <a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO refund request') + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> with your account email and payment details. Approved refunds are returned to the original payment method within 5–7 working days.</p>']
@@ -1093,7 +1095,7 @@ views.legal = kind => {
   const el = document.createElement('div'), L = LEGAL[kind];
   el.innerHTML = navHTML() + '<section class="blk" style="padding-top:44px"><div class="wrap legal"><span class="eyebrow">' + (kind === 'contact' ? 'Contact' : 'Legal') + '</span><h1>' + L[0] + '</h1>' + (kind === 'contact' ? '' : '<p class="upd">Last updated ' + LEGAL_UPDATED + '</p>') +
     L[1].map(x => '<h2>' + x[0] + '</h2>' + x[1]).join('') +
-    (kind === 'contact' ? '' : '<p class="note">' + BIZ.legal + ' · LLPIN ' + BIZ.llpin + ' · GSTIN ' + BIZ.gstin + '<br>' + esc(BIZ.address) + '<br>Questions about this page? Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp ' + CONTACT.phone + '.</p>') + '</div></section>' + footHTML();
+    (kind === 'contact' ? '' : '<p class="note">' + BIZ.legal + ' · LLPIN ' + BIZ.llpin + ' · GSTIN ' + BIZ.gstin + '<br>Questions about this page? Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp ' + CONTACT.phone + '.</p>') + '</div></section>' + footHTML();
   wireChrome(el);
   return {el, update(){ const m = $('#modeb', el); if (m) m.innerHTML = modeBadge(); }};
 };
@@ -1427,7 +1429,7 @@ async function orgPanel(box){
     try {
       const list = await must(sb.from('payments').select('id,plan,period,test_mode,total_paise,status,invoice_number,paid_at').eq('status', 'paid').order('paid_at', { ascending: false }));
       if (!list || !list.length) return;
-      box2.innerHTML = '<details><summary>Invoices (' + list.length + ')</summary><table class="inv-t">' + list.map(p => '<tr><td>' + esc(p.invoice_number || '') + (p.test_mode ? ' <span class="soon">Test</span>' : '') + '</td><td>' + esc(new Date(p.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })) + '</td><td>' + esc(PLAN_NAMES[p.plan] || p.plan) + ' · ' + (p.period === 'y' ? 'annual' : 'monthly') + '</td><td>' + inr(p.total_paise) + '</td><td><button class="linkbtn" data-inv="' + esc(p.id) + '" data-num="' + esc(p.invoice_number || '') + '">Download PDF</button></td></tr>').join('') + '</table></details>';
+      box2.innerHTML = '<details><summary>Invoices (' + list.length + ')</summary><table class="inv-t">' + list.map(p => '<tr><td>' + esc(p.invoice_number || '') + (p.test_mode ? ' <span class="soon">Test</span>' : '') + '</td><td>' + esc(new Date(p.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })) + '</td><td>' + esc(PLAN_NAMES[p.plan] || p.plan) + ' · ' + (PERIOD_NAME[p.period] || p.period) + '</td><td>' + inr(p.total_paise) + '</td><td><button class="linkbtn" data-inv="' + esc(p.id) + '" data-num="' + esc(p.invoice_number || '') + '">Download PDF</button></td></tr>').join('') + '</table></details>';
       box2.onclick = e => { const b = e.target.closest('[data-inv]'); if (b) downloadInvoice(b.dataset.inv, b.dataset.num); };
     } catch(e) {}
   }
@@ -1477,7 +1479,8 @@ async function orgPanel(box){
 
 /* ---------- payments (Razorpay) + GST invoices ---------- */
 const GST_STATES = {"01":"Jammu and Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand","06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim","12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya","18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh","24":"Gujarat","26":"Dadra and Nagar Haveli and Daman and Diu","27":"Maharashtra","29":"Karnataka","30":"Goa","31":"Lakshadweep","32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman and Nicobar Islands","36":"Telangana","37":"Andhra Pradesh","38":"Ladakh"};
-const PLAN_PRICES = { 'engage:m':299900, 'engage:y':2999900, 'professional:m':499900, 'professional:y':4999900, 'premium:m':999900, 'premium:y':9999900 };
+const PLAN_PRICES = { 'engage:e':399900, 'engage:m':69900, 'engage:y':699900, 'professional:e':1199900, 'professional:m':279900, 'professional:y':2799900, 'premium:e':3299900, 'premium:m':849900, 'premium:y':8499900 };
+const PERIOD_NAME = { e:'per event', m:'monthly', y:'yearly' }, PERIOD_SPAN = { e:'7 days', m:'1 month', y:'1 year' };
 const inr = p => '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function gstQuote(plan, period, st){
   const t = PLAN_PRICES[plan + ':' + period]; if (!t) return null;
@@ -1515,7 +1518,7 @@ async function downloadInvoice(id, num){
 // Opens the checkout for a plan. Hosts must be signed in; otherwise they sign in / sign up first and come back.
 async function startCheckout(plan, period){
   const cfg = await payConfig();
-  if (!cfg.enabled) { try { sessionStorage.removeItem('minto_checkout'); } catch(e) {} location.href = waLink('Hi, I would like to buy the MINTO ' + PLAN_NAMES[plan] + ' plan (' + (period === 'y' ? 'annual' : 'monthly') + ').'); return; }
+  if (!cfg.enabled) { try { sessionStorage.removeItem('minto_checkout'); } catch(e) {} location.href = waLink('Hi, I would like to buy the MINTO ' + PLAN_NAMES[plan] + ' plan (' + PERIOD_NAME[period] + ').'); return; }
   const s = await getSession();
   if (!isPermanent(s)) { try { sessionStorage.setItem('minto_checkout', plan + ':' + period); } catch(e) {} toast('Sign in or create your free host account to continue'); go('#host'); return; }
   try { sessionStorage.removeItem('minto_checkout'); } catch(e) {}
@@ -1523,7 +1526,7 @@ async function startCheckout(plan, period){
   const st0 = (lsGet('minto_bill_state') || '29');
   const saved = (() => { try { return JSON.parse(lsGet('minto_bill') || '{}'); } catch(e) { return {}; } })();
   host.innerHTML = '<div class="modal-bg"><div class="card modal ck"><button class="x-btn" id="ck-x" aria-label="Close" style="position:absolute;right:14px;top:14px">×</button>' +
-    '<span class="eyebrow">Checkout</span><h3 style="margin:6px 0 2px">MINTO ' + PLAN_NAMES[plan] + ' — ' + (period === 'y' ? 'annual' : 'monthly') + '</h3>' +
+    '<span class="eyebrow">Checkout</span><h3 style="margin:6px 0 2px">MINTO ' + PLAN_NAMES[plan] + ' — ' + PERIOD_NAME[period] + '</h3>' +
     '<p class="muted" style="font-size:13px">Billing details for your GST tax invoice.' + (cfg.test_mode ? ' <b style="color:var(--bad)">TEST MODE — no real money is charged.</b>' : '') + '</p>' +
     '<div class="ck-grid"><div><label class="lbl" for="ck-n">Your name *</label><input id="ck-n" maxlength="100" value="' + esc(saved.name || '') + '"></div>' +
     '<div><label class="lbl" for="ck-c">Organisation (optional)</label><input id="ck-c" maxlength="120" value="' + esc(saved.company || '') + '"></div>' +
@@ -1542,7 +1545,7 @@ async function startCheckout(plan, period){
   const sum = () => {
     const st = stateOf(); if ($('#ck-s', host).value !== st) $('#ck-s', host).value = st;
     const q = gstQuote(plan, period, st);
-    $('#ck-sum', host).innerHTML = '<div><span>' + PLAN_NAMES[plan] + ' plan (' + (period === 'y' ? '1 year' : '1 month') + ')</span><b>' + inr(q.taxable) + '</b></div>' +
+    $('#ck-sum', host).innerHTML = '<div><span>' + PLAN_NAMES[plan] + ' plan (' + PERIOD_SPAN[period] + ')</span><b>' + inr(q.taxable) + '</b></div>' +
       (q.igst ? '<div><span>IGST 18%</span><b>' + inr(q.igst) + '</b></div>' : '<div><span>CGST 9%</span><b>' + inr(q.cgst) + '</b></div><div><span>SGST 9%</span><b>' + inr(q.sgst) + '</b></div>') +
       '<div class="tot"><span>Total</span><b>' + inr(q.total) + '</b></div>';
     $('#ck-pay', host).textContent = 'Pay ' + inr(q.total);
