@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MINTO — Live polls, Q&amp;A and quizzes for events</title>
-<meta name="description" content="MINTO makes events interactive: live polls, quizzes, Q&amp;A, word clouds and surveys. Your audience joins from any phone with a code.">
+<title>MINTO.LIVE — Live polls, Q&amp;A and quizzes for events</title>
+<meta name="description" content="MINTO.LIVE makes events interactive: live polls, quizzes, Q&amp;A, word clouds and surveys. Your audience joins from any phone with a code.">
 <meta name="theme-color" content="#364330">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
@@ -52,6 +52,7 @@ label.lbl{display:block;font-size:13px;font-weight:600;color:var(--forest);margi
 .logo{display:flex;align-items:center;text-decoration:none;color:var(--forest)}
 .wm{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1;display:inline-flex;align-items:baseline}
 .wm-i{position:relative;display:inline-block}
+.wm-tld{font-weight:600;letter-spacing:-.01em;opacity:.9}.wm-tld i{font-style:normal;color:var(--gold);font-weight:800}
 .wm-i:after{content:"";position:absolute;left:50%;top:.01em;width:.21em;height:.21em;margin-left:-.105em;border-radius:50%;background:var(--gold)}
 .foot .wm,.present .wm{font-size:28px}
 .nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--forest)}
@@ -692,7 +693,7 @@ const DOMAIN = 'mintstudio.in';
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
 function go(h){ location.hash = h; }
 
-const WORDMARK = '<span class="wm" aria-label="minto">m<span class="wm-i">ı</span>nto</span>';
+const WORDMARK = '<span class="wm" aria-label="minto.live">m<span class="wm-i">ı</span>nto<span class="wm-tld"><i>.</i>live</span></span>';
 const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 22.5c0-7.5 5-12.5 13-12.5 0 7.8-5 12.5-12.3 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 22.5l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const I = {
   choice:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h7"/></svg>',
@@ -835,7 +836,7 @@ function resultsHTML(p, r, opts){
   return h;
 }
 function boardHTML(b){ return b && b.length ? b.slice(0, 10).map((r,i) => '<div class="lb-row"><span class="rk">' + (i+1) + '</span>' + esc(r.name) + ' <span class="muted" style="font-size:.8em">' + r.right + ' correct</span></div>').join('') : '<p class="muted">No scores yet.</p>'; }
-const notConnectedHTML = '<div class="card empty" style="max-width:560px;margin:40px auto"><b style="color:var(--forest)">MINTO isn’t connected to its database yet</b><p style="margin-top:8px">Add your Supabase URL and key to <code>config.js</code> (see README) to turn on events, polls and Q&amp;A.</p></div>';
+const notConnectedHTML = '<div class="card empty" style="max-width:560px;margin:40px auto"><b style="color:var(--forest)">MINTO.LIVE isn’t connected to its database yet</b><p style="margin-top:8px">Add your Supabase URL and key to <code>config.js</code> (see README) to turn on events, polls and Q&amp;A.</p></div>';
 
 /* ---------- chrome ---------- */
 function modeBadge(){ return sb ? '' : '<span class="mode-badge" title="Add your Supabase keys to config.js">Not connected</span>'; }
@@ -920,8 +921,8 @@ function footHTML(){
     '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a></div>' +
-    '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO is not affiliated with or endorsed by them.</p></div></footer>';
+    '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.LIVE.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' ' + BIZ.legal + ' · GSTIN ' + BIZ.gstin + '</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO.LIVE is not affiliated with or endorsed by them.</p></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -1010,12 +1011,12 @@ views.pricing = () => {
       ROWS.map(r => '<tr><td>' + r[0] + '</td>' + r.slice(1).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
     '<p class="pr-note"><span>i</span><em id="pr-note"></em></p>' +
     '<div class="pr-contact"><div><h3>Questions or a custom plan?</h3><p>Message us on WhatsApp or email and we’ll help you pick the right plan.</p></div>' +
-      '<div class="pr-cbtns"><a class="btn pr-wa" target="_blank" rel="noopener" href="' + waLink('Hi, I would like to know more about MINTO plans.') + '">' + ICON_WA + 'WhatsApp ' + CONTACT.phone + '</a>' +
-      '<a class="btn btn-ghost pr-mail" href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO plans enquiry') + '">' + ICON_MAIL + CONTACT.email + '</a></div></div>' +
+      '<div class="pr-cbtns"><a class="btn pr-wa" target="_blank" rel="noopener" href="' + waLink('Hi, I would like to know more about MINTO.LIVE plans.') + '">' + ICON_WA + 'WhatsApp ' + CONTACT.phone + '</a>' +
+      '<a class="btn btn-ghost pr-mail" href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE plans enquiry') + '">' + ICON_MAIL + CONTACT.email + '</a></div></div>' +
     '</div></section>' +
     '<section class="blk" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Frequently asked questions</h2></div><div class="faq">' +
       faq('Do participants need an account?','No. Attendees join from any browser by scanning the QR code or entering your 6-digit event code at ' + DOMAIN + '.') +
-      faq('Can I use MINTO with my slides?','Yes. Open Present mode in a browser tab and switch to it during your talk, or share the screen in Zoom, Teams or Meet.') +
+      faq('Can I use MINTO.LIVE with my slides?','Yes. Open Present mode in a browser tab and switch to it during your talk, or share the screen in Zoom, Teams or Meet.') +
       faq('What does “per event” mean?','You pay once and the plan is active for 7 days from payment — enough for an event, even a multi-day one. It does not renew.') +
       faq('How much do I save with yearly?','50% or more compared with paying monthly. The price is shown per month and charged once for the full year at checkout.') +
       faq('Can I get more than 2,000 participants?','Yes. Additional participants are available on Premium, upon request.') +
@@ -1030,7 +1031,7 @@ views.pricing = () => {
       $('[data-pn="' + i + '"]', el).textContent = x.u;
       $('[data-pmo="' + i + '"]', el).textContent = (b === 'y' && x.ym) ? 'billed yearly' : ''; });
     $('.pr-free', el).style.display = b === 'y' ? '' : 'none';
-    $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO ' + x.n + ' plan (' + PERIOD_NAME[b] + ', ' + ((b === 'y' && x.ym) ? x.ym + ' / month, billed yearly' : x[b] + ' ' + UNIT[b]) + '). Please share the details.'); });
+    $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO.LIVE ' + x.n + ' plan (' + PERIOD_NAME[b] + ', ' + ((b === 'y' && x.ym) ? x.ym + ' / month, billed yearly' : x[b] + ' ' + UNIT[b]) + '). Please share the details.'); });
     $('#pr-note', el).textContent = ({ e:'Per event: pay once, the plan is active for 7 days.', m:'All prices are per month. Choose yearly to save 50% or more.', y:'Yearly prices are shown per month and billed once for the full year — you save 50% or more compared with monthly.' })[b] + ' Prices exclude 18% GST — you get a GST tax invoice.';
   }
   wireChrome(el);
@@ -1052,34 +1053,34 @@ views.pricing = () => {
 const LEGAL_UPDATED = '26 December 2026';
 const LEGAL = {
   terms: ['Terms of Service', [
-    ['About these terms', '<p>These terms apply when you use MINTO at ' + DOMAIN + ' (“MINTO”, “we”, “us”). MINTO is a product of <b>' + BIZ.legal + '</b> (LLPIN ' + BIZ.llpin + ', GSTIN ' + BIZ.gstin + '), ' + BIZ.city + '. By creating a host account or joining an event, you agree to them. If you use MINTO on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
+    ['About these terms', '<p>These terms apply when you use MINTO.LIVE at ' + DOMAIN + ' (“MINTO.LIVE”, “we”, “us”). MINTO.LIVE is a product of <b>' + BIZ.legal + '</b> (LLPIN ' + BIZ.llpin + ', GSTIN ' + BIZ.gstin + '), ' + BIZ.city + '. By creating a host account or joining an event, you agree to them. If you use MINTO.LIVE on behalf of an organisation, you confirm you may accept these terms for it.</p>'],
     ['Accounts', '<ul><li>Hosts need an account with a valid email address and are responsible for keeping their password safe and for everything done in their account.</li><li>Participants join events without an account, using a code or QR code shared by the host.</li></ul>'],
-    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees; <b>18% GST is added</b> to the price and you receive a GST tax invoice from ' + BIZ.legal + '.</li><li>Paid plans are billed in advance for the chosen period (per event — 7 days, monthly or yearly). Each plan has limits, such as the number of participants per event, which MINTO applies automatically.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
-    ['Acceptable use', '<p>You agree not to use MINTO to post or collect unlawful, abusive, hateful or misleading content; to collect sensitive personal data from participants without their consent; to interfere with the service or other users; or to try to access data that is not yours. Hosts are responsible for the questions they publish and for moderating their events.</p>'],
+    ['Plans and payment', '<ul><li>Plans and prices are shown on our <a href="#pricing">pricing page</a>. Prices are in Indian rupees; <b>18% GST is added</b> to the price and you receive a GST tax invoice from ' + BIZ.legal + '.</li><li>Paid plans are billed in advance for the chosen period (per event — 7 days, monthly or yearly). Each plan has limits, such as the number of participants per event, which MINTO.LIVE applies automatically.</li><li>Refunds are covered by our <a href="#refund">Refund Policy</a>.</li></ul>'],
+    ['Acceptable use', '<p>You agree not to use MINTO.LIVE to post or collect unlawful, abusive, hateful or misleading content; to collect sensitive personal data from participants without their consent; to interfere with the service or other users; or to try to access data that is not yours. Hosts are responsible for the questions they publish and for moderating their events.</p>'],
     ['Your content', '<p>You keep ownership of the content you and your participants create (questions, answers, names, logos). You allow us to store and process it only to run the service for you. You confirm you have the right to use any logo or branding you upload.</p>'],
-    ['Availability', '<p>We work to keep MINTO fast and available, but the service is provided “as is”, and we cannot guarantee it will be free of interruptions, especially where participants’ internet connections are poor. We may update or improve features over time.</p>'],
-    ['Liability', '<p>To the extent permitted by law, our total liability for any claim relating to MINTO is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>'],
-    ['Ending your use', '<p>You can stop using MINTO and ask us to delete your account at any time. We may suspend accounts that break these terms.</p>'],
+    ['Availability', '<p>We work to keep MINTO.LIVE fast and available, but the service is provided “as is”, and we cannot guarantee it will be free of interruptions, especially where participants’ internet connections are poor. We may update or improve features over time.</p>'],
+    ['Liability', '<p>To the extent permitted by law, our total liability for any claim relating to MINTO.LIVE is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>'],
+    ['Ending your use', '<p>You can stop using MINTO.LIVE and ask us to delete your account at any time. We may suspend accounts that break these terms.</p>'],
     ['Law', '<p>These terms are governed by the laws of India, and the courts in Bengaluru, Karnataka have exclusive jurisdiction. We may update them; the date at the top shows the latest version.</p>'],
     ['Contact', '<p>Email <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a>.</p>']
   ]],
   privacy: ['Privacy Policy', [
-    ['Summary', '<p>MINTO is operated by ' + BIZ.legal + ', ' + BIZ.city + '. It collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
+    ['Summary', '<p>MINTO.LIVE is operated by ' + BIZ.legal + ', ' + BIZ.city + '. It collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
     ['What we collect', '<ul><li><b>Hosts:</b> email address and password (stored securely by our authentication provider), events, questions, settings and any organisation name, logo and colour you add.</li><li><b>Participants:</b> no account, email or phone number. A random anonymous ID is created in your browser, plus the display name you type (needed for quiz leaderboards), your votes, answers and any questions you post. Questions can be posted anonymously.</li><li><b>Technical data:</b> basic logs such as IP address and browser type, used for security and to keep the service running.</li></ul>'],
     ['How we use it', '<p>To run events (show results, leaderboards and questions), to keep accounts secure, to answer support requests, and to understand how visitors use our website (with Google Analytics) so we can improve it and measure our advertising.</p>'],
     ['Where it is stored', '<p>Event data is stored in a managed cloud database (Supabase) in the Mumbai region, India, and sent over encrypted HTTPS connections. The website is hosted on GitHub Pages.</p>'],
     ['Cookies and local storage', '<p>We use your browser’s local storage to keep you signed in and to remember your display name. Google Analytics sets cookies to measure visits to our website; it does not receive your event answers, questions or names.</p>'],
-    ['Who can see what', '<p>The host of an event can see the names, answers and questions submitted in that event. Other participants see what the host shows on screen. MINTO staff access data only to provide support or keep the service secure.</p>'],
+    ['Who can see what', '<p>The host of an event can see the names, answers and questions submitted in that event. Other participants see what the host shows on screen. MINTO.LIVE staff access data only to provide support or keep the service secure.</p>'],
     ['How long we keep it', '<p>Event data is kept until the host deletes the event or their account. Hosts can reset an event (deleting its answers and participants) at any time.</p>'],
     ['Your rights', '<p>You can ask us to access, correct or delete your personal data, in line with India’s Digital Personal Data Protection Act, 2023. Participants can also ask the event’s host. Contact <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>.</p>'],
     ['Changes', '<p>We may update this policy; the date at the top shows the latest version.</p>']
   ]],
   contact: ['Contact Us', [
-    ['Talk to us', '<p>For sales, plans for your organisation, support or billing questions, reach the MINTO team at:</p><ul><li><b>WhatsApp / phone:</b> <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a></li><li><b>Email:</b> <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a></li></ul>'],
+    ['Talk to us', '<p>For sales, plans for your organisation, support or billing questions, reach the MINTO.LIVE team at:</p><ul><li><b>WhatsApp / phone:</b> <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a></li><li><b>Email:</b> <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a></li></ul>'],
     ['Billing and refunds', '<p>For a copy of an invoice or a refund request, email us with your account email and payment details. See our <a href="#refund">Refund &amp; Cancellation Policy</a>.</p>']
   ]],
   delivery: ['Service Delivery Policy', [
-    ['Digital service — nothing is shipped', '<p>MINTO is an online software service. There are no physical goods and nothing is shipped or delivered to an address.</p>'],
+    ['Digital service — nothing is shipped', '<p>MINTO.LIVE is an online software service. There are no physical goods and nothing is shipped or delivered to an address.</p>'],
     ['When you get access', '<ul><li>The <b>Basic</b> plan is available as soon as you create your free host account.</li><li><b>Paid plans</b> are switched on automatically in your host account as soon as your payment is confirmed, usually within a few minutes. The plan stays active for the 7 days, month or year you paid for.</li><li>Your GST tax invoice is emailed to the address you give at checkout and can also be downloaded from your host dashboard.</li></ul>'],
     ['If something goes wrong', '<p>If your plan is not active within 24 hours of a successful payment, or you did not receive your invoice, contact us at <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> and we will fix it or refund you.</p>']
   ]],
@@ -1089,7 +1090,7 @@ const LEGAL = {
     ['Cancelling', '<p>Plans do not renew automatically — each payment covers 7 days (per event), one month or one year. Your plan stays active until the end of the period you paid for, and you can simply choose not to renew.</p>'],
     ['Service problems', '<p>If an event could not run because of a fault on our side, contact us within 7 days and we will offer a credit or refund for that event.</p>'],
     ['Invoices', '<p>Every payment comes with a GST tax invoice from ' + BIZ.legal + ' (GSTIN ' + BIZ.gstin + '). If a refund is approved, the original invoice is marked as refunded and a credit note is issued.</p>'],
-    ['How to request', '<p>Email <a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO refund request') + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> with your account email and payment details. Approved refunds are returned to the original payment method within 5–7 working days.</p>']
+    ['How to request', '<p>Email <a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE refund request') + '">' + CONTACT.email + '</a> or WhatsApp <a href="' + CONTACT.wa + '" target="_blank" rel="noopener">' + CONTACT.phone + '</a> with your account email and payment details. Approved refunds are returned to the original payment method within 5–7 working days.</p>']
   ]]
 };
 views.legal = kind => {
@@ -1453,10 +1454,10 @@ async function orgPanel(box){
         '<label class="lbl">Logo</label><div class="org-logo"><div class="org-logo-box">' + (draft.logo ? '<img src="' + esc(draft.logo) + '" alt="Logo">' : '<span class="muted">No logo yet</span>') + '</div>' +
           '<div><label class="btn btn-ghost btn-sm" for="org-f" style="cursor:pointer">' + (draft.logo ? 'Change logo' : 'Upload logo') + '</label><input type="file" id="org-f" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>' +
           (draft.logo ? ' <button class="linkbtn" id="org-rm" type="button">Remove</button>' : '') + '<p class="muted" style="font-size:12px;margin-top:6px">PNG with a transparent background works best.</p></div></div>' +
-        '<label class="lbl" for="org-c">Brand colour</label><div class="org-col"><input type="color" id="org-c" value="' + esc(draft.color || '#364330') + '"><span id="org-cv">' + esc(draft.color || 'MINTO green (default)') + '</span>' +
+        '<label class="lbl" for="org-c">Brand colour</label><div class="org-col"><input type="color" id="org-c" value="' + esc(draft.color || '#364330') + '"><span id="org-cv">' + esc(draft.color || 'MINTO.LIVE green (default)') + '</span>' +
           (draft.color ? '<button class="linkbtn" id="org-cr" type="button">Use default</button>' : '') + '</div>' +
       '</div><div><label class="lbl">Preview</label><div id="org-pv"></div></div></div>' +
-      '<p class="org-planline">' + (planHidesPowered(o.plan) ? '✓ “Powered by MINTO” is hidden on your ' + planName(o.plan) + ' plan.' : '“Powered by MINTO” is shown on the ' + planName(o.plan) + ' plan. <a href="#pricing">Upgrade to Professional</a> to remove it.') + '</p>' +
+      '<p class="org-planline">' + (planHidesPowered(o.plan) ? '✓ “Powered by MINTO.LIVE” is hidden on your ' + planName(o.plan) + ' plan.' : '“Powered by MINTO.LIVE” is shown on the ' + planName(o.plan) + ' plan. <a href="#pricing">Upgrade to Professional</a> to remove it.') + '</p>' +
       '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-gold" id="org-save" type="button">Save branding</button><button class="btn btn-ghost" id="org-cancel" type="button">Cancel</button></div></div>';
     const pv = () => { $('#org-pv', box).innerHTML = brandPreviewHTML(draft, o.plan); };
     pv();
@@ -1512,14 +1513,14 @@ function loadRazorpay(){
 async function downloadInvoice(id, num){
   try {
     const r = await payApi({ action: 'invoice', id }, true); const blob = await r.blob();
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'MINTO-invoice-' + String(num || 'invoice').replace(/\//g, '-') + '.pdf';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'MINTO.LIVE-invoice-' + String(num || 'invoice').replace(/\//g, '-') + '.pdf';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   } catch(e) { toast(errMsg(e)); }
 }
 // Opens the checkout for a plan. Hosts must be signed in; otherwise they sign in / sign up first and come back.
 async function startCheckout(plan, period){
   const cfg = await payConfig();
-  if (!cfg.enabled) { try { sessionStorage.removeItem('minto_checkout'); } catch(e) {} location.href = waLink('Hi, I would like to buy the MINTO ' + PLAN_NAMES[plan] + ' plan (' + PERIOD_NAME[period] + ').'); return; }
+  if (!cfg.enabled) { try { sessionStorage.removeItem('minto_checkout'); } catch(e) {} location.href = waLink('Hi, I would like to buy the MINTO.LIVE ' + PLAN_NAMES[plan] + ' plan (' + PERIOD_NAME[period] + ').'); return; }
   const s = await getSession();
   if (!isPermanent(s)) { try { sessionStorage.setItem('minto_checkout', plan + ':' + period); } catch(e) {} toast('Sign in or create your free host account to continue'); go('#host'); return; }
   try { sessionStorage.removeItem('minto_checkout'); } catch(e) {}
@@ -1527,7 +1528,7 @@ async function startCheckout(plan, period){
   const st0 = (lsGet('minto_bill_state') || '29');
   const saved = (() => { try { return JSON.parse(lsGet('minto_bill') || '{}'); } catch(e) { return {}; } })();
   host.innerHTML = '<div class="modal-bg"><div class="card modal ck"><button class="x-btn" id="ck-x" aria-label="Close" style="position:absolute;right:14px;top:14px">×</button>' +
-    '<span class="eyebrow">Checkout</span><h3 style="margin:6px 0 2px">MINTO ' + PLAN_NAMES[plan] + ' — ' + PERIOD_NAME[period] + '</h3>' +
+    '<span class="eyebrow">Checkout</span><h3 style="margin:6px 0 2px">MINTO.LIVE ' + PLAN_NAMES[plan] + ' — ' + PERIOD_NAME[period] + '</h3>' +
     '<p class="muted" style="font-size:13px">Billing details for your GST tax invoice.' + (cfg.test_mode ? ' <b style="color:var(--bad)">TEST MODE — no real money is charged.</b>' : '') + '</p>' +
     '<div class="ck-grid"><div><label class="lbl" for="ck-n">Your name *</label><input id="ck-n" maxlength="100" value="' + esc(saved.name || '') + '"></div>' +
     '<div><label class="lbl" for="ck-c">Organisation (optional)</label><input id="ck-c" maxlength="120" value="' + esc(saved.company || '') + '"></div>' +
@@ -1564,8 +1565,8 @@ async function startCheckout(plan, period){
       lsSet('minto_bill', JSON.stringify(billing));
       const order = await payApi({ action: 'order', plan, period, billing });
       const Rz = await loadRazorpay();
-      track('begin_checkout', { currency: 'INR', value: order.amount / 100, items: [{ item_name: 'MINTO ' + PLAN_NAMES[plan] + ' ' + period }] });
-      const rz = new Rz({ key: order.key, order_id: order.order_id, amount: order.amount, currency: 'INR', name: 'MINTO', description: order.description,
+      track('begin_checkout', { currency: 'INR', value: order.amount / 100, items: [{ item_name: 'MINTO.LIVE ' + PLAN_NAMES[plan] + ' ' + period }] });
+      const rz = new Rz({ key: order.key, order_id: order.order_id, amount: order.amount, currency: 'INR', name: 'MINTO.LIVE', description: order.description,
         prefill: { name: billing.name, email: billing.email }, notes: { plan, period }, theme: { color: '#364330' },
         modal: { ondismiss: () => { busy = false; btn.disabled = false; sum(); } },
         handler: async resp => {
@@ -1643,9 +1644,9 @@ views.host = () => {
     } catch(err) { $('#evlist', hb).innerHTML = '<div class="card empty">' + esc(errMsg(err)) + '</div>'; }
   }
   function loginForm(){
-    hb.innerHTML = '<div style="max-width:440px;margin:0 auto;text-align:center"><span class="eyebrow">Host dashboard</span><h2 style="font-size:32px;margin:12px 0 8px">' + (mode === 'in' ? 'Sign in to MINTO' : 'Create your free account') + '</h2><p class="muted" style="margin-bottom:24px">Hosts need an account. Participants never do.</p>' +
+    hb.innerHTML = '<div style="max-width:440px;margin:0 auto;text-align:center"><span class="eyebrow">Host dashboard</span><h2 style="font-size:32px;margin:12px 0 8px">' + (mode === 'in' ? 'Sign in to MINTO.LIVE' : 'Create your free account') + '</h2><p class="muted" style="margin-bottom:24px">Hosts need an account. Participants never do.</p>' +
       '<form class="card" id="lf" style="padding:26px;text-align:left"><label class="lbl" style="margin-top:0" for="le">Email</label><input id="le" type="email" autocomplete="email" required><label class="lbl" for="lp">Password</label><input id="lp" type="password" autocomplete="' + (mode === 'in' ? 'current-password' : 'new-password') + '" minlength="8" required><button class="btn btn-gold" style="width:100%;margin-top:18px" type="submit">' + (mode === 'in' ? 'Sign in' : 'Create account') + '</button>' +
-      '<p style="text-align:center;margin-top:14px;font-size:14px">' + (mode === 'in' ? 'New to MINTO? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Create an account</button>' : 'Already have an account? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Sign in</button>') + '</p>' +
+      '<p style="text-align:center;margin-top:14px;font-size:14px">' + (mode === 'in' ? 'New to MINTO.LIVE? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Create an account</button>' : 'Already have an account? <button type="button" class="linkbtn" id="sw" style="font-size:14px">Sign in</button>') + '</p>' +
       (mode === 'in' ? '<p style="text-align:center;font-size:13px"><button type="button" class="linkbtn" id="fp">Forgot password?</button></p>' : '<p class="muted" style="text-align:center;font-size:12px;margin-top:8px">By creating an account you agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>') + '</form></div>';
     $('#sw', hb).onclick = () => { mode = mode === 'in' ? 'up' : 'in'; loginForm(); };
     const fp = $('#fp', hb); if (fp) fp.onclick = async () => {
