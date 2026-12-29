@@ -675,7 +675,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 <body>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=20261224"></script>
+<script src="config.js?v=20261229"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
@@ -854,7 +854,15 @@ const waLink = msg => CONTACT.wa + '?text=' + encodeURIComponent(msg);
 const ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 /* ---------- analytics (Google Analytics 4 / Google Ads) — switched on by GA_ID in config.js ---------- */
-function track(name, params){ try { if (window.gtag) window.gtag('event', name, params || {}); } catch(e) {} }
+const FB_EVENTS = { sign_up: 'CompleteRegistration', purchase: 'Purchase', generate_lead: 'Contact' };
+function track(name, params){ try { if (window.gtag) window.gtag('event', name, params || {}); } catch(e) {}
+  try { const fe = FB_EVENTS[name]; if (fe && window.fbq) { const p = params || {}; const d = name === 'purchase' ? { value: p.value, currency: p.currency || 'INR' } : (name === 'sign_up' ? { status: 'registered' } : {}); window.fbq('track', fe, d, p.transaction_id ? { eventID: String(p.transaction_id) } : undefined); } } catch(e) {} }
+/* Meta Pixel — switched on by META_PIXEL_ID in config.js */
+(function(){ const pid = String(CFG.META_PIXEL_ID || '').trim(); if (!/^[0-9]{10,20}$/.test(pid)) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', pid); window.fbq('track', 'PageView');
+  window.addEventListener('hashchange', () => { try { window.fbq('track', 'PageView'); } catch(e) {} });
+})();
 (function(){
   const id = (CFG.GA_ID || '').trim(); if (!/^G-[A-Z0-9]+$/i.test(id)) return;
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(s);
@@ -1067,9 +1075,9 @@ const LEGAL = {
   privacy: ['Privacy Policy', [
     ['Summary', '<p>MINTO.LIVE is operated by ' + BIZ.legal + ', ' + BIZ.city + '. It collects only what it needs to run live polls, quizzes and Q&amp;A. We do not sell personal data.</p>'],
     ['What we collect', '<ul><li><b>Hosts:</b> email address and password (stored securely by our authentication provider), events, questions, settings and any organisation name, logo and colour you add.</li><li><b>Participants:</b> no account, email or phone number. A random anonymous ID is created in your browser, plus the display name you type (needed for quiz leaderboards), your votes, answers and any questions you post. Questions can be posted anonymously.</li><li><b>Technical data:</b> basic logs such as IP address and browser type, used for security and to keep the service running.</li></ul>'],
-    ['How we use it', '<p>To run events (show results, leaderboards and questions), to keep accounts secure, to answer support requests, and to understand how visitors use our website (with Google Analytics) so we can improve it and measure our advertising.</p>'],
+    ['How we use it', '<p>To run events (show results, leaderboards and questions), to keep accounts secure, to answer support requests, and to understand how visitors use our website (with Google Analytics and the Meta Pixel) so we can improve it and measure our advertising.</p>'],
     ['Where it is stored', '<p>Event data is stored in a managed cloud database (Supabase) in the Mumbai region, India, and sent over encrypted HTTPS connections. The website is hosted on GitHub Pages.</p>'],
-    ['Cookies and local storage', '<p>We use your browser’s local storage to keep you signed in and to remember your display name. Google Analytics sets cookies to measure visits to our website; it does not receive your event answers, questions or names.</p>'],
+    ['Cookies and local storage', '<p>We use your browser’s local storage to keep you signed in and to remember your display name. Google Analytics and the Meta Pixel (Facebook/Instagram) set cookies to measure visits and sign-ups from our ads; they do not receive your event answers, questions or names.</p>'],
     ['Who can see what', '<p>The host of an event can see the names, answers and questions submitted in that event. Other participants see what the host shows on screen. MINTO.LIVE staff access data only to provide support or keep the service secure.</p>'],
     ['How long we keep it', '<p>Event data is kept until the host deletes the event or their account. Hosts can reset an event (deleting its answers and participants) at any time.</p>'],
     ['Your rights', '<p>You can ask us to access, correct or delete your personal data, in line with India’s Digital Personal Data Protection Act, 2023. Participants can also ask the event’s host. Contact <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>.</p>'],
