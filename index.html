@@ -725,7 +725,7 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const clone = o => JSON.parse(JSON.stringify(o || {}));
 const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
-const DOMAIN = 'mintstudio.in';
+const DOMAIN = 'mintolive.in';
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
 function go(h){ location.hash = h; }
 
@@ -938,7 +938,7 @@ async function loadBrand(code){
 function applyBrand(root, b){ const v = b && brandVars(b.color); if (v) Object.entries(v).forEach(([k, x]) => root.style.setProperty(k, x)); }
 const hasBrand = b => !!(b && (b.name || b.logo));
 function brandMark(b, cls){ return hasBrand(b) ? '<span class="brand' + (cls ? ' ' + cls : '') + '">' + (b.logo ? '<img src="' + esc(b.logo) + '" alt="' + esc(b.name || 'Logo') + '">' : '') + (b.name ? '<b>' + esc(b.name) + '</b>' : '') + '</span>' : ''; }
-const POWERED = '<a class="powered" href="https://www.mintstudio.in" target="_blank" rel="noopener">Powered by ' + WORDMARK + '</a>';
+const POWERED = '<a class="powered" href="https://www.mintolive.in" target="_blank" rel="noopener">Powered by ' + WORDMARK + '</a>';
 function shrinkLogo(file){
   return new Promise((resolve, reject) => {
     if (!/^image\//.test(file.type)) return reject(new Error('Please choose an image file'));
