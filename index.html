@@ -1063,7 +1063,7 @@ views.pricing = () => {
       $('[data-pu="' + i + '"]', el).textContent = x.free ? 'free forever' : UNIT[b];
       $('[data-pn="' + i + '"]', el).textContent = x.u;
       $('[data-pmo="' + i + '"]', el).textContent = (b === 'y' && x.ym) ? 'billed yearly' : ''; });
-    $('.pr-free', el).style.display = b === 'y' ? '' : 'none';
+    $('.pr-free', el).style.visibility = b === 'y' ? 'visible' : 'hidden';
     $$('[data-wa]', el).forEach(a => { const x = PL[+a.dataset.wa]; a.href = waLink('Hi, I am interested in the MINTO.LIVE ' + x.n + ' plan (' + PERIOD_NAME[b] + ', ' + ((b === 'y' && x.ym) ? x.ym + ' / month, billed yearly' : x[b] + ' ' + UNIT[b]) + '). Please share the details.'); });
     $('#pr-note', el).textContent = ({ e:'Per event: pay once, the plan is active for 7 days.', m:'All prices are per month. Choose yearly to save 50% or more.', y:'Yearly prices are shown per month and billed once for the full year — the best value if you run events often.' })[b] + ' Prices exclude 18% GST — you get a GST tax invoice.';
   }
