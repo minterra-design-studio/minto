@@ -156,6 +156,11 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .foot a{display:block;text-decoration:none;font-size:14px;margin-bottom:10px;cursor:pointer}
 .foot a:hover{color:var(--gold)}
 .foot .logo{color:#fff;margin-bottom:14px}
+.foot .by-minterra{display:inline-flex;align-items:center;gap:12px;margin-top:18px;margin-bottom:0}
+.foot .by-minterra img{width:44px;height:44px;flex:0 0 auto}
+.foot .by-minterra span{font-size:12px;line-height:1.35;opacity:.8}
+.foot .by-minterra b{display:block;font-size:14px;color:#fff;font-weight:600;opacity:1}
+.foot .by-minterra:hover b{color:var(--gold)}
 .foot .tm-note{font-size:11.5px;opacity:.55;margin:12px 0 0;line-height:1.5}
 .foot .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -965,7 +970,7 @@ function shrinkLogo(file){
 }
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
-    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p></div>' +
+    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p><a class="by-minterra" href="https://www.minterra.in" target="_blank" rel="noopener"><img src="minterra-logo.png" alt="Minterra" width="44" height="44"><span>A product of<b>Minterra Design Studio</b></span></a></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.LIVE.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
