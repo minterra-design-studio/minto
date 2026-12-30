@@ -670,6 +670,30 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 }
 .s-grid .card{padding:24px}.s-card h3{margin:12px 0 6px;font-size:18px}.s-card p{margin:0;color:var(--muted,#5A6452)}
 .s-mock h3{margin-bottom:14px}
+
+/* owner analytics (#admin) */
+.adm-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.adm-kpi{padding:18px 20px}
+.adm-kpi .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.adm-kpi .v{font-size:30px;font-weight:800;color:var(--deep);margin-top:6px;line-height:1.1}
+.adm-kpi .s{font-size:13px;color:var(--muted);margin-top:4px}
+.adm-card{padding:20px 22px;margin-bottom:22px}
+.adm-card h3{font-size:18px;margin:0 0 14px;color:var(--deep)}
+.adm-chart{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px;border-bottom:1px solid var(--line)}
+.adm-chart .b{flex:1;background:var(--forest);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.adm-chart .b.g{background:var(--gold)}
+.adm-chart .b:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--deep);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;margin-bottom:4px;z-index:2}
+.adm-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.adm-tw{overflow-x:auto}
+.adm-t{width:100%;min-width:640px;border-collapse:collapse;table-layout:auto;font-size:14px}
+.adm-t th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.adm-t td{padding:10px;border-bottom:1px solid var(--line);color:var(--deep);vertical-align:top}
+.adm-t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-t th.n{text-align:right}
+.adm-pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sage);color:var(--forest);text-transform:capitalize}
+.adm-pill.paid{background:#EFE6D3;color:#7A5E2A}
+.adm-plans{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1612,11 +1636,12 @@ views.host = () => {
     const s = await getSession();
     if (!isPermanent(s)) return loginForm();
     try { if (sessionStorage.getItem('minto_checkout')) { go('#pricing'); return; } } catch(e) {}
-    hb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px"><div><span class="eyebrow">Host dashboard</span><h2 style="font-size:34px;margin-top:8px">Your events</h2><p class="muted" style="font-size:14px;margin-top:4px">Signed in as ' + esc(s.user.email || '') + ' · <button class="linkbtn" id="so">Sign out</button></p></div></div>' +
+    hb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px"><div><span class="eyebrow">Host dashboard</span><h2 style="font-size:34px;margin-top:8px">Your events</h2><p class="muted" style="font-size:14px;margin-top:4px">Signed in as ' + esc(s.user.email || '') + ' · <button class="linkbtn" id="so">Sign out</button><span id="admlink"></span></p></div></div>' +
       '<form class="card" id="newev" style="padding:22px;margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:12px;align-items:end"><div><label class="lbl" style="margin-top:0" for="evn">Event name</label><input id="evn" maxlength="80" placeholder="e.g. Design Summit 2027 — Day 1"></div><div><label class="lbl" style="margin-top:0" for="evd">Date</label><input id="evd" type="date"></div><button class="btn btn-gold" type="submit">Create event</button></form><div id="evlist"><div class="empty">Loading your events…</div></div>';
     if (window.innerWidth < 700) $('#newev', hb).style.gridTemplateColumns = '1fr';
     const ob = document.createElement('div'); ob.id = 'orgbox'; hb.insertBefore(ob, $('#newev', hb)); orgPanel(ob);
     $('#so', hb).onclick = async () => { await sb.auth.signOut(); show(); };
+    sb.rpc('is_site_admin').then(r => { if (r && r.data === true) { const a = $('#admlink', hb); if (a) a.innerHTML = ' · <a class="linkbtn" href="#admin">Analytics</a>'; } }, () => {});
     $('#newev', hb).onsubmit = async e => {
       e.preventDefault();
       const name = $('#evn', hb).value.trim(); if (!name) return toast('Give your event a name');
@@ -2207,6 +2232,67 @@ views.present = code => {
 
 /* ---------- router ---------- */
 let unsub = null;
+
+/* ---------- owner analytics: #admin (only accounts in site_admins can load data; the database checks it) ---------- */
+views.admin = () => {
+  const el = document.createElement('div');
+  el.innerHTML = navHTML() + '<section class="blk" style="padding-top:48px"><div class="wrap" id="ab"></div></section>' + footHTML();
+  wireChrome(el);
+  const ab = $('#ab', el);
+  const notFound = () => { ab.innerHTML = '<div class="empty" style="padding:60px 0;text-align:center"><h2 style="font-size:28px">Page not found</h2><p class="muted" style="margin-top:8px"><a href="#home">Go to the home page</a></p></div>'; };
+  if (!sb) { notFound(); return {el}; }
+  const n = v => Number(v || 0).toLocaleString('en-IN');
+  const rs = p => '₹' + Math.round(Number(p || 0) / 100).toLocaleString('en-IN');
+  const dt = v => v ? new Date(v).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  const dtt = v => v ? new Date(v).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
+  const PN = { basic: 'Basic', engage: 'Engage', professional: 'Professional', premium: 'Premium' };
+  let days = 30;
+  function chart(daily, key, money, gold){
+    const vals = daily.map(d => Number(d[key] || 0)); const max = Math.max(1, ...vals);
+    return '<div class="adm-chart">' + daily.map((d, i) => '<div class="b' + (gold ? ' g' : '') + '" style="height:' + Math.max(1, Math.round(vals[i] / max * 100)) + '%" data-t="' + esc(new Date(d.day + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })) + ': ' + (money ? rs(vals[i]) : n(vals[i])) + '"></div>').join('') + '</div>' +
+      '<div class="adm-axis"><span>' + esc(new Date(daily[0].day + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })) + '</span><span>Total ' + (money ? rs(vals.reduce((a, b) => a + b, 0)) : n(vals.reduce((a, b) => a + b, 0))) + '</span><span>Today</span></div>';
+  }
+  async function load(){
+    const s = await getSession();
+    if (!isPermanent(s)) { notFound(); return; }
+    let d;
+    try { d = await must(sb.rpc('admin_stats', { p_days: days })); }
+    catch(e) { notFound(); return; }
+    const T = d.totals || {}, P = d.plans || {};
+    const kpi = (k, v, sub) => '<div class="card adm-kpi"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+    ab.innerHTML =
+      '<div class="adm-top"><div><span class="eyebrow">Owner only</span><h2 style="font-size:34px;margin-top:8px">MINTO.LIVE analytics</h2><p class="muted" style="font-size:14px;margin-top:4px">Updated ' + esc(dtt(d.generated_at)) + ' · <button class="linkbtn" id="arf">Refresh</button></p></div>' +
+      '<div class="toggle" id="adays"><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div></div>' +
+      '<div class="adm-kpis">' +
+        kpi('Host accounts', n(T.hosts), '+' + n(T.hosts_7d) + ' this week · +' + n(T.hosts_today) + ' today') +
+        kpi('Events', n(T.events), '+' + n(T.events_7d) + ' this week') +
+        kpi('People joined', n(T.participants), '+' + n(T.participants_7d) + ' this week') +
+        kpi('Answers & votes', n(T.answers), n(T.questions) + ' Q&amp;A questions · ' + n(T.polls) + ' polls') +
+        kpi('Revenue (excl. GST)', rs(T.revenue_ex_gst), rs(T.revenue_month_ex_gst) + ' this month · ' + n(T.payments) + ' payment' + (T.payments == 1 ? '' : 's')) +
+        kpi('Collected (incl. GST)', rs(T.revenue_incl_gst), 'Live payments only') +
+      '</div>' +
+      '<div class="card adm-card"><h3>Plans right now</h3><div class="adm-plans">' + ['basic', 'engage', 'professional', 'premium'].map(k => '<span class="adm-pill' + (k !== 'basic' ? ' paid' : '') + '">' + PN[k] + ': ' + n(P[k]) + '</span>').join('') + '</div></div>' +
+      '<div class="card adm-card"><h3>People joining events — last ' + d.days + ' days</h3>' + chart(d.daily, 'participants') + '</div>' +
+      '<div class="card adm-card"><h3>New host sign-ups — last ' + d.days + ' days</h3>' + chart(d.daily, 'hosts', false, true) + '</div>' +
+      '<div class="card adm-card"><h3>Revenue excl. GST — last ' + d.days + ' days</h3>' + chart(d.daily, 'revenue', true, true) + '</div>' +
+      '<div class="card adm-card"><h3>Host accounts (newest first)</h3><div class="adm-tw"><table class="adm-t"><thead><tr><th>Email</th><th>Signed up</th><th>Last sign-in</th><th>Plan</th><th class="n">Events</th><th class="n">People</th></tr></thead><tbody>' +
+        (d.recent_hosts || []).map(h => '<tr><td>' + esc(h.email) + '</td><td>' + esc(dt(h.created_at)) + '</td><td>' + esc(dtt(h.last_sign_in_at)) + '</td><td><span class="adm-pill' + (h.plan !== 'basic' ? ' paid' : '') + '">' + esc(PN[h.plan] || h.plan) + '</span></td><td class="n">' + n(h.events) + '</td><td class="n">' + n(h.people) + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="card adm-card"><h3>Payments</h3><div class="adm-tw"><table class="adm-t"><thead><tr><th>Invoice</th><th>Customer</th><th>Plan</th><th>Paid on</th><th class="n">Excl. GST</th><th class="n">Total</th></tr></thead><tbody>' +
+        ((d.recent_payments || []).length ? d.recent_payments.map(p => '<tr><td>' + esc(p.invoice || '—') + '</td><td>' + esc(p.name || '') + '<br><span class="muted" style="font-size:12px">' + esc(p.email || '') + '</span></td><td>' + esc((PN[p.plan] || p.plan) + ' · ' + (PERIOD_NAME[p.period] || p.period)) + '</td><td>' + esc(dt(p.paid_at)) + '</td><td class="n">' + rs(p.ex_gst) + '</td><td class="n">' + rs(p.total) + '</td></tr>').join('') : '<tr><td colspan="6" class="muted">No payments yet</td></tr>') +
+      '</tbody></table></div></div>' +
+      '<div class="card adm-card"><h3>Biggest events</h3><div class="adm-tw"><table class="adm-t"><thead><tr><th>Event</th><th>Host</th><th>Created</th><th class="n">People</th><th class="n">Answers</th><th class="n">Q&amp;A</th></tr></thead><tbody>' +
+        (d.top_events || []).map(e => '<tr><td>' + esc(e.name || 'Untitled') + '<br><span class="muted" style="font-size:12px">#' + esc(e.code) + '</span></td><td>' + esc(e.host || '') + '</td><td>' + esc(dt(e.created_at)) + '</td><td class="n">' + n(e.people) + '</td><td class="n">' + n(e.answers) + '</td><td class="n">' + n(e.questions) + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<p class="muted" style="font-size:13px">Website visitors and ad results are in Google Analytics and Meta Ads Manager. Test payments are not counted.</p>';
+    $$('#adays button', ab).forEach(b => { b.classList.toggle('on', +b.dataset.d === days); b.onclick = () => { days = +b.dataset.d; load(); }; });
+    $('#arf', ab).onclick = load;
+  }
+  ab.innerHTML = '<div class="empty" style="padding:60px 0;text-align:center">Loading…</div>';
+  load();
+  return {el};
+};
+
 function route(){
   const h = location.hash.replace(/^#/, '');
   const m = h.match(/^(e|host|present)-(\d{6})$/);
@@ -2216,6 +2302,7 @@ function route(){
   else if (h === 'terms' || h === 'privacy' || h === 'refund' || h === 'contact' || h === 'delivery') v = views.legal(h);
   else if (h === 'join') v = views.join();
   else if (h === 'host') v = views.host();
+  else if (h === 'admin') v = views.admin();
   else { v = views.home(); a = ''; }
   if (current && current.destroy) current.destroy();
   if (unsub) unsub();
