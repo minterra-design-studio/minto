@@ -695,6 +695,17 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .adm-pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sage);color:var(--forest);text-transform:capitalize}
 .adm-pill.paid{background:#EFE6D3;color:#7A5E2A}
 .adm-plans{display:flex;gap:10px;flex-wrap:wrap}
+
+/* small-screen fixes (30 Dec 2026) */
+.foot .grid > *{min-width:0}
+.foot a,.foot p{overflow-wrap:anywhere}
+@media (max-width:480px){
+  .foot .grid{gap:24px 18px}
+  .nav .wrap{gap:8px}
+  .nav-right{gap:6px}
+  .nav-right .btn{padding-left:12px;padding-right:12px;font-size:13px}
+  .nav .logo .wm{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -1280,9 +1291,9 @@ views.e = code => {
     const isMe = r => !!(st && st.k && r.k === st.k);
     const L = st && st.last;
     let h = '<div class="pb"><h2 class="pb-h">Fastest correct answers</h2><p class="muted" style="margin:-4px 0 12px;font-size:13px">' + (qnum ? 'Question ' + qnum : 'This question') + '</p>';
-    h += L ? (L.correct ? '<div class="qz-msg ok">✓ You got it right in ' + L.t + 's</div>' : '<div class="qz-msg bad">✗ You missed this one — next question coming</div>') : '';
+    h += L ? (L.correct ? '<div class="qz-msg ok">✓ You got it right in ' + Number(L.t).toFixed(1) + 's</div>' : '<div class="qz-msg bad">✗ You missed this one — next question coming</div>') : '';
     if (!qb.length) h += '<p class="muted" style="margin-top:14px">No one got this one right.</p>';
-    else h += '<div class="pb-rows">' + qb.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">⚡ ' + r.t + 's</span></div>').join('') + '</div>';
+    else h += '<div class="pb-rows">' + qb.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">⚡ ' + Number(r.t).toFixed(1) + 's</span></div>').join('') + '</div>';
     if (st && st.rank) h += '<p class="pb-you">Overall you’re <b>#' + st.rank + '</b>' + (st.players ? ' of ' + st.players : '') + ' · ' + (st.right || 0) + ' correct</p>';
     return h + '</div>';
   }
@@ -1299,7 +1310,7 @@ views.e = code => {
     if (fin && meRank && meRank <= 3) h += '<div class="pb-win">🎉 You finished #' + meRank + ' — you’re a winner!</div>';
     h += '<div class="pb-me"><div><b>' + (meRank ? '#' + meRank : '–') + '</b><span>your rank' + (st && st.players ? ' of ' + st.players : '') + '</span></div><div><b>' + ((st && st.right) || 0) + (total ? '/' + total : '') + '</b><span>correct</span></div></div>';
     if (!b.length) h += '<p class="muted" style="margin-top:14px">No one has scored yet.</p>';
-    else h += '<div class="pb-rows">' + b.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">✓ ' + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">⏱ ' + (r.avg != null ? r.avg + 's avg' : mm(r.secs)) + '</span></div>').join('') + '</div>';
+    else h += '<div class="pb-rows">' + b.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">✓ ' + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">⏱ ' + (r.avg != null ? Number(r.avg).toFixed(1) + 's avg' : mm(r.secs)) + '</span></div>').join('') + '</div>';
     if (meRank > 8) h += '<p class="pb-you">You’re <b>#' + meRank + '</b> — keep going!</p>';
     return h + '</div>';
   }
@@ -1919,14 +1930,16 @@ views.hostEvent = code => {
       (ps.length ? ps.map(p => { const n = (H.results[p.id] || {}).n || 0; return '<tr><td>' + esc(p.title) + '</td><td>' + TYPES[p.type].name + '</td><td>' + n + '</td><td>' + (st.participants ? Math.min(100, Math.round(n / st.participants * 100)) : 0) + '%</td></tr>'; }).join('') : '<tr><td colspan="4" class="muted">No interactions yet.</td></tr>') + '</tbody></table></div>' +
       (ps.some(p => p.type === 'quiz') ? '<div class="card" style="padding:22px;margin-top:18px"><h3 style="font-size:18px;margin-bottom:12px">Quiz leaderboard</h3>' + boardHTML(H.board) + '</div>' : '');
   }
+  const hideAdActions = () => { const c = $('#ad-copy', el); const box = c && c.parentElement; if (box) [...box.children].forEach(x => { if (x.id !== 'ad-conn') x.style.display = 'none'; }); };
   (async () => {
     const s = await getSession();
-    if (!isPermanent(s)) { $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Sign in to manage this event</b><p style="margin:8px 0 18px">Only the host’s account can open the dashboard.</p><a class="btn btn-gold" href="#host">Sign in</a></div>'; return; }
+    if (!isPermanent(s)) { hideAdActions(); $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Sign in to manage this event</b><p style="margin:8px 0 18px">Only the host’s account can open the dashboard.</p><a class="btn btn-gold" href="#host">Sign in</a></div>'; return; }
     loop = hostLoop(code, d => {
-      if (!d) { $('#ad-missing', el).innerHTML = '<div class="empty"><b style="color:var(--forest)">Event not found</b><p style="margin:8px 0 18px">It may have been removed.</p><a class="btn btn-gold" href="#host">Back to my events</a></div>'; loop.stop(); return; }
+      if (!d) { $('#ad-missing', el).innerHTML = '<div class="empty"><b style="color:var(--forest)">Event not found</b><p style="margin:8px 0 18px">It may have been removed.</p><a class="btn btn-gold" href="#host">Back to my events</a></div>'; loop.stop(); hideAdActions(); return; }
       H = d; const c = $('#ad-conn', el); c.textContent = '● Live'; c.className = 'mode-badge live hide-m'; render();
     }, e => {
-      const c = $('#ad-conn', el); c.textContent = 'Reconnecting…'; c.className = 'mode-badge hide-m';
+      const c = $('#ad-conn', el); const noAccess = /host/i.test(errMsg(e)); c.textContent = noAccess ? 'No access' : 'Reconnecting…'; c.className = 'mode-badge hide-m';
+      if (noAccess && !H) { try { loop.stop(); } catch(_) {} hideAdActions(); }
       if (!H) $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Can’t open this event</b><p style="margin:8px 0 18px">' + esc(/host/i.test(errMsg(e)) ? 'This event belongs to another host account.' : errMsg(e)) + '</p><a class="btn btn-gold" href="#host">Back to my events</a></div>';
     });
   })();
@@ -2084,12 +2097,12 @@ views.present = code => {
   }
   function slidoBoard(b, fin, total){
     if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + (r.avg != null ? r.avg + 's avg' : mmss(r.secs)) + '</span></div>').join('');
+    const rows = b.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + (r.avg != null ? Number(r.avg).toFixed(1) + 's avg' : mmss(r.secs)) + '</span></div>').join('');
     return '<div class="slb">' + trophy() + (fin ? '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<h1 class="sm">Leaderboard — top 8</h1>') + '<div class="rows">' + rows + '</div></div>';
   }
   function slidoQBoard(qb, qnum){
     if (!qb.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one got this one right</h1></div>';
-    const rows = qb.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_T + r.t + 's</span></div>').join('');
+    const rows = qb.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_T + Number(r.t).toFixed(1) + 's</span></div>').join('');
     return '<div class="slb">' + trophy() + '<h1 class="sm">Fastest correct answers' + (qnum ? ' — Question ' + qnum : '') + '</h1><div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
@@ -2238,13 +2251,14 @@ views.present = code => {
     if (bar) bar.style.width = Math.max(0, Math.min(100, rem / (q.p.time_limit || 20) * 100)) + '%';
     if (isHost && rem <= -0.3 && autoDone !== q.p.id) { autoDone = q.p.id; ctl('results'); }
   }, 200);
+  const onGuest = d => { S = stamp(d); if (!S) { $('#pz-card', el).innerHTML = '<div class="pz-center"><h1>Event not found</h1><p>Check the event code and try again.</p></div>'; return; } draw(); };
   (async () => {
     try {
       const s = await getSession();
       if (isPermanent(s)) {
         src = hostLoop(code, d => { if (d) { isHost = true; d = Object.assign({}, d, { questions: (d.questions || []).filter(x => !x.hidden) }); } S = stamp(d); if (!S) { $('#pz-card', el).innerHTML = '<div class="pz-center"><h1>Event not found</h1></div>'; return; } draw(); },
-          e => { if (/host/i.test(errMsg(e)) && src) { src.stop(); isHost = false; src = liveFeed(code, d => { S = stamp(d); draw(); }); } });
-      } else { await ensureGuest(); src = liveFeed(code, d => { S = stamp(d); draw(); }); }
+          e => { if (/host/i.test(errMsg(e)) && src) { src.stop(); isHost = false; src = liveFeed(code, onGuest); } });
+      } else { await ensureGuest(); src = liveFeed(code, onGuest); }
     } catch(e) { $('#pz-card', el).innerHTML = '<div class="pz-center"><h1>Couldn’t connect</h1><p>' + esc(errMsg(e)) + '</p></div>'; }
   })();
   return { el, destroy(){ src && src.stop(); clearInterval(tick); document.removeEventListener('keydown', onKey); } };
