@@ -1940,7 +1940,7 @@ views.hostEvent = code => {
     }, e => {
       const c = $('#ad-conn', el); const noAccess = /host/i.test(errMsg(e)); c.textContent = noAccess ? 'No access' : 'Reconnecting…'; c.className = 'mode-badge hide-m';
       if (noAccess && !H) { try { loop.stop(); } catch(_) {} hideAdActions(); }
-      if (!H) $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Can’t open this event</b><p style="margin:8px 0 18px">' + esc(/host/i.test(errMsg(e)) ? 'This event belongs to another host account.' : errMsg(e)) + '</p><a class="btn btn-gold" href="#host">Back to my events</a></div>';
+      if (!H) $('#ad-missing', el).innerHTML = '<div class="card empty"><b style="color:var(--forest)">Can’t open this event</b><p style="margin:8px 0 18px">' + esc(/host/i.test(errMsg(e)) ? 'This event doesn’t exist, or it belongs to another host account.' : errMsg(e)) + '</p><a class="btn btn-gold" href="#host">Back to my events</a></div>';
     });
   })();
   return { el, destroy(){ loop && loop.stop(); } };
