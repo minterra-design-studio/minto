@@ -1276,18 +1276,30 @@ views.e = code => {
     }
   }
   function scoreBoxes(st){ return st ? '<div class="qz-score"><div><b>' + (st.right || 0) + '</b><span>correct</span></div><div><b>' + (st.rank ? '#' + st.rank : '–') + '</b><span>rank of ' + (st.players || 0) + '</span></div></div>' : '<p class="muted" style="margin:14px 0">Loading your score…</p>'; }
+  function phoneQBoard(qb, st, qnum){
+    const isMe = r => !!(st && st.k && r.k === st.k);
+    const L = st && st.last;
+    let h = '<div class="pb"><h2 class="pb-h">Fastest correct answers</h2><p class="muted" style="margin:-4px 0 12px;font-size:13px">' + (qnum ? 'Question ' + qnum : 'This question') + '</p>';
+    h += L ? (L.correct ? '<div class="qz-msg ok">✓ You got it right in ' + L.t + 's</div>' : '<div class="qz-msg bad">✗ You missed this one — next question coming</div>') : '';
+    if (!qb.length) h += '<p class="muted" style="margin-top:14px">No one got this one right.</p>';
+    else h += '<div class="pb-rows">' + qb.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">⚡ ' + r.t + 's</span></div>').join('') + '</div>';
+    if (st && st.rank) h += '<p class="pb-you">Overall you’re <b>#' + st.rank + '</b>' + (st.players ? ' of ' + st.players : '') + ' · ' + (st.right || 0) + ' correct</p>';
+    return h + '</div>';
+  }
   function phoneBoard(b, fin, total, st, nm){
     const mm = t => { t = Math.max(0, +t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
     const cols = ['#C8A96E','#364330','#E85D4A','#3B82C4','#F2C94C','#7BAE7F'];
     let cf = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = 46 + (i % 3) * 6; cf += '<i style="left:' + (50 + Math.cos(a) * r).toFixed(1) + '%;top:' + (48 + Math.sin(a) * r * .8).toFixed(1) + '%;background:' + cols[i % 6] + ';transform:rotate(' + i * 37 + 'deg);animation-delay:' + (i % 5) * .3 + 's"></i>'; }
     const cup = '<div class="pb-tro">' + cf + '<svg viewBox="0 0 120 120"><defs><linearGradient id="ptg" x1="0" x2="1"><stop offset="0" stop-color="#E9CF8F"/><stop offset=".5" stop-color="#F6DE9C"/><stop offset="1" stop-color="#C8A96E"/></linearGradient></defs><path d="M30 22h-12c0 18 8 28 20 30M90 22h12c0 18-8 28-20 30" fill="none" stroke="#C8A96E" stroke-width="7" stroke-linecap="round"/><path d="M28 14h64v20c0 22-14 38-32 38S28 56 28 34z" fill="url(#ptg)"/><rect x="54" y="70" width="12" height="16" fill="#C8A96E"/><path d="M40 86h40l4 12H36z" fill="#A88B52"/><rect x="34" y="98" width="52" height="8" rx="2" fill="#E9CF8F"/><circle cx="60" cy="38" r="14" fill="#F1F1EE" stroke="#fff" stroke-width="2"/><text x="60" y="44" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#5A6452">1</text></svg></div>';
     const meRank = st && st.rank ? st.rank : 0;
+    const isMe = r => !!(st && st.k && r.k === st.k);
     let h = '<div class="pb">' + cup;
     h += fin ? (b.length ? '<h2 class="pb-h">Congratulations, ' + esc(b[0].name) + '!</h2>' : '<h2 class="pb-h">Quiz finished!</h2>') : '<h2 class="pb-h">Leaderboard</h2>';
+    if (fin) h += '<p class="muted" style="margin:-4px 0 10px;font-size:13px">Ranked by correct answers, then average answer time</p>';
     if (fin && meRank && meRank <= 3) h += '<div class="pb-win">🎉 You finished #' + meRank + ' — you’re a winner!</div>';
     h += '<div class="pb-me"><div><b>' + (meRank ? '#' + meRank : '–') + '</b><span>your rank' + (st && st.players ? ' of ' + st.players : '') + '</span></div><div><b>' + ((st && st.right) || 0) + (total ? '/' + total : '') + '</b><span>correct</span></div></div>';
     if (!b.length) h += '<p class="muted" style="margin-top:14px">No one has scored yet.</p>';
-    else h += '<div class="pb-rows">' + b.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (meRank === i + 1 ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (meRank === i + 1 ? ' <small>(you)</small>' : '') + '</span><span class="c">✓ ' + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">⏱ ' + mm(r.secs) + '</span></div>').join('') + '</div>';
+    else h += '<div class="pb-rows">' + b.slice(0, 8).map((r, i) => '<div class="pb-row' + (i < 3 ? ' r' + (i + 1) : '') + (isMe(r) ? ' me' : '') + '" style="animation-delay:' + i * .06 + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (isMe(r) ? ' <small>(you)</small>' : '') + '</span><span class="c">✓ ' + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">⏱ ' + (r.avg != null ? r.avg + 's avg' : mm(r.secs)) + '</span></div>').join('') + '</div>';
     if (meRank > 8) h += '<p class="pb-you">You’re <b>#' + meRank + '</b> — keep going!</p>';
     return h + '</div>';
   }
@@ -1300,7 +1312,7 @@ views.e = code => {
     if (ph === 'reveal' || ph === 'leaderboard' || ph === 'final') loadStat(key);
     const st = myStat[key];
     const vr = vote && S.results ? S.results[p.id] : null;
-    const sig = key + ':' + (vote ? JSON.stringify(vr) : '') + ':' + (mine !== undefined ? mine : '') + ':' + expired + ':' + (p && p.reveal) + ':' + JSON.stringify(st || null) + ':' + (ph === 'leaderboard' || ph === 'final' ? JSON.stringify(S.board) : '') + ':' + my.name;
+    const sig = key + ':' + (vote ? JSON.stringify(vr) : '') + ':' + (mine !== undefined ? mine : '') + ':' + expired + ':' + (p && p.reveal) + ':' + JSON.stringify(st || null) + ':' + (ph === 'leaderboard' || ph === 'final' ? JSON.stringify(S.board) + JSON.stringify(S.qboard || []) : '') + ':' + my.name;
     if (sig === qzSig) return; qzSig = sig;
     const nm = esc(my.name || 'there');
     const top = p && q.idx >= 0 ? '<div class="qz-top"><span>Question ' + (q.idx + 1) + ' of ' + q.total + '</span><span>' + esc(S.event.name) + '</span></div>' : '';
@@ -1350,7 +1362,8 @@ views.e = code => {
       h += mine === undefined ? '<div class="qz-msg bad">You didn’t answer this one.</div>' : ok ? '<div class="qz-msg ok">✓ Correct!</div>' : '<div class="qz-msg bad">✗ Not quite.</div>';
       h += scoreBoxes(st);
     } else if (ph === 'leaderboard' || ph === 'final') {
-      h += phoneBoard(S.board || [], ph === 'final', q.nAsked || (S.quiz || []).length, st, nm);
+      const perQ = ph === 'leaderboard' && p && p.type === 'quiz';
+      h += perQ ? phoneQBoard(S.qboard || [], st, q.idx >= 0 ? q.idx + 1 : 0) : phoneBoard(S.board || [], ph === 'final', q.nAsked || (S.quiz || []).length, st, nm);
     }
     h += '</div>';
     box.innerHTML = h;
@@ -2071,8 +2084,13 @@ views.present = code => {
   }
   function slidoBoard(b, fin, total){
     if (!b.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one has scored yet</h1></div>';
-    const rows = b.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + mmss(r.secs) + '</span></div>').join('');
+    const rows = b.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_OK + (r.right || 0) + '/' + (total || 0) + '</span><span class="c">' + IC_T + (r.avg != null ? r.avg + 's avg' : mmss(r.secs)) + '</span></div>').join('');
     return '<div class="slb">' + trophy() + (fin ? '<h1>Congratulations, ' + esc(b[0].name) + '!</h1>' : '<h1 class="sm">Leaderboard — top 8</h1>') + '<div class="rows">' + rows + '</div></div>';
+  }
+  function slidoQBoard(qb, qnum){
+    if (!qb.length) return '<div class="slb" style="justify-content:center">' + trophy() + '<h1>No one got this one right</h1></div>';
+    const rows = qb.slice(0, 8).map((r, i) => '<div class="row' + (i < 3 ? ' r' + (i + 1) : '') + '" style="animation-delay:' + (i * 0.07) + 's"><span class="md">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="c">' + IC_T + r.t + 's</span></div>').join('');
+    return '<div class="slb">' + trophy() + '<h1 class="sm">Fastest correct answers' + (qnum ? ' — Question ' + qnum : '') + '</h1><div class="rows">' + rows + '</div></div>';
   }
   window.__mintoResizeFn = () => { if (!document.body.contains(el)) return; drawnSig = ''; try { draw(); } catch(e){} };
   if (!window.__mintoResize) { window.__mintoResize = true; let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => window.__mintoResizeFn && window.__mintoResizeFn(), 250); }); }
@@ -2158,9 +2176,10 @@ views.present = code => {
       if (ph === 'leaderboard' || ph === 'final') {
         $('#pz-title', el).innerHTML = ICON_TROPHY + ' ' + (ph === 'final' ? 'Quiz results' : 'Leaderboard');
         $('#pz-cnt', el).textContent = (st.participants || 0) + ' 👤';
-        const b = S.board || [];
-        const sig = ph + ':' + JSON.stringify(b); if (sig === drawnSig) return; drawnSig = sig;
-        card.innerHTML = slidoBoard(b, ph === 'final', q.nAsked || q.nQuiz);
+        const b = S.board || [], perQ = ph === 'leaderboard' && !!(q.p && q.p.type === 'quiz');
+        if (perQ) $('#pz-title', el).innerHTML = ICON_TROPHY + ' Fastest answers';
+        const sig = ph + ':' + perQ + ':' + JSON.stringify(b) + JSON.stringify(S.qboard || []); if (sig === drawnSig) return; drawnSig = sig;
+        card.innerHTML = perQ ? slidoQBoard(S.qboard || [], q.idx >= 0 ? q.idx + 1 : 0) : slidoBoard(b, ph === 'final', q.nAsked || q.nQuiz);
         return;
       }
       if (q.p && !q.isQuiz) {
