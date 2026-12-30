@@ -6,7 +6,8 @@
 <title>MINTO.LIVE — Live polls, Q&amp;A and quizzes for events</title>
 <meta name="description" content="MINTO.LIVE makes events interactive: live polls, quizzes, Q&amp;A, word clouds and surveys. Your audience joins from any phone with a code.">
 <meta name="theme-color" content="#364330">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
@@ -155,6 +156,9 @@ footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32
 .foot h4{color:#fff;font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
 .foot a{display:block;text-decoration:none;font-size:14px;margin-bottom:10px;cursor:pointer}
 .foot a:hover{color:var(--gold)}
+.nav-logo{gap:10px}
+.nav-logo .mt-mark{width:40px;height:40px;flex:0 0 auto;border-radius:10px}
+@media (max-width:480px){.nav-logo .mt-mark{width:32px;height:32px}}
 .foot .logo{color:#fff;margin-bottom:14px}
 .foot .by-minterra{display:inline-flex;align-items:center;gap:12px;margin-top:18px;margin-bottom:0}
 .foot .by-minterra img{width:44px;height:44px;flex:0 0 auto}
@@ -886,7 +890,7 @@ const notConnectedHTML = '<div class="card empty" style="max-width:560px;margin:
 function modeBadge(){ return sb ? '' : '<span class="mode-badge" title="Add your Supabase keys to config.js">Not connected</span>'; }
 function navHTML(){
   return '<nav class="nav"><div class="wrap">' +
-    '<a class="logo" href="#home">' + WORDMARK + '</a>' +
+    '<a class="logo nav-logo" href="#home"><img class="mt-mark" src="minterra-mark.png" alt="Minterra" width="40" height="40">' + WORDMARK + '</a>' +
     '<div class="nav-links" id="navlinks"><a data-scroll="features">Features</a><a href="#pricing">Pricing</a><a href="#join">Join event</a><a href="#host">My events</a></div>' +
     '<div class="nav-right"><span class="hide-m" id="modeb">' + modeBadge() + '</span><a class="btn btn-ghost btn-sm hide-m" href="#join">Join as participant</a><a class="btn btn-gold btn-sm" href="#host">Get started free</a></div>' +
     '<button class="menu-btn" id="menubtn" aria-label="Menu">☰</button>' +
@@ -970,7 +974,7 @@ function shrinkLogo(file){
 }
 function footHTML(){
   return '<footer class="foot"><div class="wrap"><div class="grid">' +
-    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p><a class="by-minterra" href="https://www.minterra.in" target="_blank" rel="noopener"><img src="minterra-logo.png" alt="Minterra" width="44" height="44"><span>A product of<b>Minterra Design Studio</b></span></a></div>' +
+    '<div><a class="logo" href="#home">' + WORDMARK + '</a><p style="font-size:14px;max-width:300px">Live polls and Q&amp;A for events.</p></div>' +
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.LIVE.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
