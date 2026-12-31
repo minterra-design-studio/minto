@@ -150,6 +150,8 @@ section.blk{padding:88px 0}
 .cta-band{background:var(--deep);color:#fff;border-radius:24px;padding:64px;text-align:center}
 .cta-band h2{color:#fff;font-size:38px;margin-bottom:14px}
 .cta-band p{opacity:.8;margin-bottom:28px;font-size:17px}
+.cta-band .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+.cta-band .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 
 footer.foot{background:var(--deep);color:rgba(255,255,255,.78);padding:64px 0 32px;margin-top:88px}
 .foot .grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:36px}
@@ -978,7 +980,7 @@ function footHTML(){
     '<div><h4>Product</h4><a data-scroll="features">Live polls</a><a data-scroll="features">Q&amp;A</a><a data-scroll="features">Quizzes</a><a data-scroll="features">Word cloud</a><a data-scroll="features">Surveys</a></div>' +
     '<div><h4>Company</h4><a href="#pricing">Pricing</a><a href="#join">Join an event</a><a href="#host">Host dashboard</a></div>' +
     '<div><h4>Contact</h4><a href="' + waLink('Hi, I would like to know more about MINTO.LIVE.') + '" target="_blank" rel="noopener" style="white-space:nowrap">WhatsApp: ' + CONTACT.phone + '</a><a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('MINTO.LIVE enquiry') + '">' + CONTACT.email + '</a><a href="#contact">Contact us</a></div>' +
-  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO.LIVE</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></span><span>Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO.LIVE is not affiliated with or endorsed by them.</p></div></footer>';
+  '</div><div class="bottom"><span>© ' + new Date().getFullYear() + ' MINTO.LIVE</span><span class="legal-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a><a href="minto-live-brochure.pdf?v=20261231" target="_blank" rel="noopener" download="MINTO.LIVE Brochure.pdf">Brochure (PDF)</a></span><span>Made in India</span></div><p class="tm-note">Zoom, Microsoft Teams and Google Meet are trademarks of their respective owners. MINTO.LIVE is not affiliated with or endorsed by them.</p></div></footer>';
 }
 function wireChrome(root){
   $$('[data-scroll]', root).forEach(a => a.addEventListener('click', () => {
@@ -1024,7 +1026,7 @@ views.home = () => {
     '<div class="steps"><div class="step"><h3>Create an event</h3><p>Sign up free and add your questions.</p></div><div class="step"><h3>Share the code</h3><p>Show the code or QR on screen.</p></div><div class="step"><h3>See answers live</h3><p>Results appear on screen as people answer.</p></div></div>' +
   '</div></section>' +
 
-  '<section class="blk"><div class="wrap"><div class="cta-band"><h2>Try it free today</h2><p>Free for up to 50 participants.</p><a class="btn btn-gold" href="#host">Get started free</a></div></div></section>' +
+  '<section class="blk"><div class="wrap"><div class="cta-band"><h2>Try it free today</h2><p>Free for up to 50 participants.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#host">Get started free</a><a class="btn btn-ghost brochure-btn" href="minto-live-brochure.pdf?v=20261231" target="_blank" rel="noopener" download="MINTO.LIVE Brochure.pdf">Download brochure (PDF)</a></div></div></div></section>' +
   footHTML();
 
   wireChrome(el);
